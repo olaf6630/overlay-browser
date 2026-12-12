@@ -59,7 +59,7 @@ IPC channels, grouped by subject:
 | Subject | Channels |
 | --- | --- |
 | State and navigation | `state:load`, `nav:home`, `nav:settings`, `win:visible`, `app:foreground` |
-| Lists and sites | `lists:save`, `lists:pin`, `site:open`, `site:openNew`, `site:title`, `site:icon`, `site:zoom`, `cookies:clear` |
+| Lists and sites | `lists:save`, `lists:pin`, `site:open`, `site:openNew`, `site:title`, `site:icon`, `site:zoom`, `tab:menu`, `cookies:clear` |
 | Settings | `settings:set`, `settings:changed`, `language:set`, `shortcut:set`, `shortcut:suspend` |
 | Predefined lists | `presets:find`, `presets:applied` |
 | Bookmarks | `bookmarks:sources`, `bookmarks:read`, `bookmarks:file`, `bookmarks:export` |
@@ -125,7 +125,7 @@ Kept out of `main.js` and the overlay page so that they can be unit tested:
 - `accelerator.js`: `parseAccelerator` (the shortcut as the keyboard hook sees it); `acceleratorLabel` (as it is shown: Settings page, tray tooltip, messages, with the Super key named as on each OS, Win/Cmd/Super, the saved value unchanged); also loaded by `index.html` as `OverlayAccelerator`.
 - `downloads.js`: `shownFileName` (a downloaded file's name as the confirmation shows it), `isRunnableFile` (programs, scripts, installers and shortcuts, confirmed with a warning).
 - `data-dir.js`: `userDataDir` (the data folder of the packages, of the app run from the sources, of a test), `seedDevData` (the first development folder, from the packaged app's preferences).
-- `context-menu.js`: `contextMenuItems`, which items the context menu has, turned into the menu by `main.js`.
+- `context-menu.js`: `contextMenuItems` and `tabMenuItems`, which items the context menus of the pages and of the tabs have, turned into the menus by `main.js`.
 - `permissions.js`: `permissionDecision` (allow, deny or ask the user, for the permissions asked by the site pages), `permissionGranted` (the synchronous checks), `linkScheme` and `requestingHost` (shown in the confirmation of a link to another application).
 
 New modules must be added to `build.files` in `package.json`.

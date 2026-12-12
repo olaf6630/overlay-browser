@@ -1,0 +1,169 @@
+// Context menu of the sites' tabs, and the keyboard on the tabs.
+const { test, expect } = require('@playwright/test');
+const { launch, startServer, site, list } = require('./helpers');
+
+let server;
+test.beforeAll(async () => { server = await startServer(); });
+test.afterAll(async () => { await server.close(); });
+
+let o;
+test.afterEach(async () => { await o?.close(); o = null; });
+
+const tabs = (page) => page.locator('#tabs .tab');
+
+// Replaces the native menu: each one shown is recorded in global.testMenus
+// instead, to be answered with choose().
+const recordMenus = (app) => app.evaluate(({ Menu }) => {
+  global.testMenus = [];
+  const build = Menu.buildFromTemplate.bind(Menu);
+  Menu.buildFromTemplate = (template) => {
+    const menu = build(template);
+    menu.popup = (options) => { global.testMenus.push({ template, options }); };
+    return menu;
+  };
+});
+const menuCount = (app) => app.evaluate(() => global.testMenus.length);
+// Waits for the `n`th menu: its items, the disabled ones in parentheses.
+async function menuItems(app, n) {
+  await expect.poll(() => menuCount(app)).toBe(n);
+  return app.evaluate(() => global.testMenus.at(-1).template
+    .map((i) => (i.type ? '-' : i.enabled ? i.label : `(${i.label})`)));
+}
+// Clicks an item of the last menu (null: closes it), in the order of some
+// systems: the menu is closed first, then the click arrives.
+const choose = (app, label) => app.evaluate((_e, label) => {
+  const { template, options } = global.testMenus.at(-1);
+  options.callback();
+  if (label) template.find((i) => i.label === label).click();
+}, label);
+const webviewUrls = (app) => app.evaluate(({ webContents }) => webContents.getAllWebContents()
+  .filter((w) => w.getType() === 'webview').map((w) => w.getURL()).sort());
+
+// Two tabs, the first one open.
+async function start(prefs = {}) {
+  const a = site(server.url('/A'), 'A'), b = site(server.url('/B'), 'B');
+  o = await launch({ prefs: { lists: [list(null, [a, b], { activeTab: a.id })], ...prefs } });
+  await o.inSite(a.url, (d) => d.title);
+  await recordMenus(o.app);
+  return { ...o, a, b };
+}
+
+test('items enabled according to the tab\'s page', async () => {
+  const { page, app, b } = await start();
+  await tabs(page).nth(0).click({ button: 'right' });
+  expect(await menuItems(app, 1)).toEqual(['Reload', 'Copy link', '-', '(Close page)', 'Remove tab']);
+  await choose(app, null);
+  // Never opened, and the right click does not open it.
+  await tabs(page).nth(1).click({ button: 'right' });
+  expect(await menuItems(app, 2)).toEqual(['(Reload)', 'Copy link', '-', '(Close page)', 'Remove tab']);
+  await choose(app, null);
+  await expect(tabs(page).nth(0)).toHaveClass(/active/);
+  // Open and not the current one.
+  await tabs(page).nth(1).click();
+  await o.inSite(b.url, (d) => d.title);
+  await tabs(page).nth(0).click({ button: 'right' });
+  expect(await menuItems(app, 3)).toEqual(['Reload', 'Copy link', '-', 'Close page', 'Remove tab']);
+  await choose(app, null);
+  // Not on the fixed tabs. On macOS a right click selects the word under
+  // the pointer, and a selection has its own menu: only those of the tabs
+  // are counted.
+  await page.locator('#home-btn').click({ button: 'right' });
+  await page.waitForTimeout(300);
+  expect(await app.evaluate(() => global.testMenus
+    .filter(({ template }) => template.some((i) => i.label === 'Remove tab')).length)).toBe(3);
+});
+
+test('Reload, Close page and Remove tab', async () => {
+  const { page, app, a, b } = await start();
+  await o.inSite(a.url, (d) => { d.body.dataset.mark = '1'; });
+  await tabs(page).nth(0).click({ button: 'right' });
+  await menuItems(app, 1);
+  await choose(app, 'Reload');
+  await expect.poll(() => o.inSite(a.url, (d) => d.body.dataset.mark ?? null)).toBe(null);
+
+  // The page closed is reopened where it was, not on the site's address.
+  await o.inSite(a.url, (d) => { d.defaultView.history.pushState(null, '', '/A/deeper'); });
+  await tabs(page).nth(1).click();
+  await o.inSite(b.url, (d) => d.title);
+  await tabs(page).nth(0).click({ button: 'right' });
+  await menuItems(app, 2);
+  await choose(app, 'Close page');
+  await expect.poll(() => webviewUrls(app)).toEqual([b.url]);
+  await expect(tabs(page)).toHaveCount(2);
+  await tabs(page).nth(0).click();
+  await expect.poll(() => webviewUrls(app)).toEqual([server.url('/A/deeper'), b.url]);
+
+  await tabs(page).nth(1).click({ button: 'right' });
+  await menuItems(app, 3);
+  await choose(app, 'Remove tab');
+  await expect(page.locator('#dialog')).toBeVisible();
+  await expect(tabs(page)).toHaveCount(2);
+  await page.locator('#dialog-ok').click();
+  await expect(tabs(page)).toHaveCount(1);
+});
+
+test('Copy link copies the site\'s address, which is not logged', async () => {
+  const { page, app, a } = await start();
+  // The clipboard is the user's: replaced.
+  await app.evaluate(({ clipboard }) => { clipboard.writeText = (text) => { global.testCopied = text; }; });
+  await o.inSite(a.url, (d) => { d.defaultView.history.pushState(null, '', '/A/deeper'); });
+  await tabs(page).nth(0).click({ button: 'right' });
+  await menuItems(app, 1);
+  await choose(app, 'Copy link');
+  await expect.poll(() => app.evaluate(() => global.testCopied)).toBe(a.url);
+  const log = () => require('fs').readFileSync(require('path').join(o.dir, 'overlay.log'), 'utf8');
+  await expect.poll(log).toContain('tab menu: copyLink, site 1/2');
+  expect(log()).not.toContain(server.base);
+});
+
+test('keyboard: arrows between the tabs, Enter opens, Shift+F10 opens the menu', async () => {
+  const { page, app } = await start();
+  await page.locator('#browse-btn').focus();
+  await page.keyboard.press('Tab');
+  await expect(tabs(page).nth(0)).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(tabs(page).nth(1)).toBeFocused();
+  await expect(tabs(page).nth(0)).toHaveClass(/active/);
+
+  await page.keyboard.press('Shift+F10');
+  expect(await menuItems(app, 1)).toEqual(['(Reload)', 'Copy link', '-', '(Close page)', 'Remove tab']);
+  // Below the tab, not at the pointer.
+  const box = await tabs(page).nth(1).boundingBox();
+  const at = await app.evaluate(() => { const { x, y } = global.testMenus.at(-1).options; return { x, y }; });
+  expect(at).toEqual({ x: Math.round(box.x), y: Math.round(box.y + box.height) });
+  // Not removed: the focus goes back to the tab.
+  await choose(app, 'Remove tab');
+  await expect(page.locator('#dialog')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(tabs(page).nth(1)).toBeFocused();
+
+  await page.keyboard.press('Enter');
+  await expect(tabs(page).nth(1)).toHaveClass(/active/);
+  await expect(tabs(page).nth(1)).toBeFocused();
+  await page.keyboard.press('Home');
+  await expect(tabs(page).nth(0)).toBeFocused();
+});
+
+test('the overlay does not hide on blur while the menu is open', async () => {
+  const { page, app } = await start({ settings: { hideOnBlur: true } });
+  // The focus as the main process sees it is set by the test.
+  await app.evaluate(({ BrowserWindow }) => {
+    const [win] = BrowserWindow.getAllWindows();
+    global.testFocused = true;
+    win.isFocused = () => global.testFocused;
+    win.focus = () => { global.testFocused = true; };
+  });
+  const blur = () => app.evaluate(({ BrowserWindow }) => {
+    global.testFocused = false;
+    BrowserWindow.getAllWindows()[0].emit('blur');
+  });
+  const visible = () => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].isVisible());
+  await tabs(page).nth(1).click({ button: 'right' });
+  await menuItems(app, 1);
+  await blur();
+  expect(await visible()).toBe(true);
+  // A command chosen: the overlay takes the focus back.
+  await choose(app, 'Remove tab');
+  await expect.poll(() => app.evaluate(() => global.testFocused)).toBe(true);
+  expect(await visible()).toBe(true);
+});

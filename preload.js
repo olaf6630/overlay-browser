@@ -17,6 +17,7 @@ contextBridge.exposeInMainWorld('overlay', {
   suspendShortcut: (suspended) => ipcRenderer.invoke('shortcut:suspend', suspended),
   setSetting: (key, value) => ipcRenderer.invoke('settings:set', key, value),
   setLanguage: (language) => ipcRenderer.invoke('language:set', language),
+  tabMenu: (tab) => ipcRenderer.invoke('tab:menu', tab),
   memory: () => ipcRenderer.invoke('memory:get'),
   clearCookies: (domain) => ipcRenderer.invoke('cookies:clear', domain),
   openAboutLink: (link) => ipcRenderer.invoke('about:open', link),

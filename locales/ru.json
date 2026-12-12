@@ -17,6 +17,11 @@
   "edit.copyLink": "Копировать ссылку",
   "edit.copyImage": "Копировать изображение",
 
+  "tab.reload": "Обновить",
+  "tab.copyLink": "Копировать ссылку",
+  "tab.closePage": "Закрыть страницу",
+  "tab.remove": "Удалить вкладку",
+
   "bar.home": "Главная",
   "bar.browse": "Обзор",
   "bar.browseTitle": "Свободный просмотр: открыть любой адрес",

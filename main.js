@@ -7,7 +7,7 @@ const bookmarks = require('./bookmarks');
 const { OPACITY_RANGE, UNLOAD_RANGE, isValidSetting, loadSettings } = require('./settings');
 const { newestRelease } = require('./versions');
 const { parseAccelerator, acceleratorLabel } = require('./accelerator');
-const { contextMenuItems } = require('./context-menu');
+const { contextMenuItems, tabMenuItems } = require('./context-menu');
 const { isLocalUrl, popupTitle } = require('./urls');
 const { userDataDir, seedDevData } = require('./data-dir');
 const { permissionDecision, permissionGranted, linkScheme, requestingHost } = require('./permissions');
@@ -510,6 +510,7 @@ let hiddenPopups = [];
 
 function hideWindow(reason = 'other') {
   log(`hide (${reason}): ${Date.now() - shownAt} ms after show`);
+  tabMenu?.menu.closePopup(win);   // it would stay on the screen
   platformCall('beforeHide');
   hiddenPopups = win.getChildWindows().filter((w) => w.isVisible());
   for (const w of hiddenPopups) w.hide();
@@ -555,6 +556,8 @@ function onOverlayBlur(blurred) {
 // `blurred`: the window that lost the focus, the one to give it back to.
 function hideOnBlur(blurred) {
   if (!prefs.settings.hideOnBlur || !win.isVisible() || overlayFocused() || dialogOpen) return;
+  // Checked again when the menu closes (see 'context menu of the tabs').
+  if (tabMenu) { tabMenu.blurred = blurred; return; }
   let owns = null;
   try {
     owns = platform.ownsForeground(win);
@@ -919,6 +922,48 @@ app.on('web-contents-created', (_e, contents) => {
   });
 });
 
+// ---------- context menu of the tabs ----------
+//
+// Menu of a site's tab, opened by the page (right click, Shift+F10, Menu
+// key), which gets back the command chosen, or null, and runs it; only the
+// link is copied here. Which items: tabMenuItems in context-menu.js.
+// Where the menu takes the focus, the overlay must not hide while it is
+// open. Once it is closed, a moment later so that the focus settles, the
+// overlay takes the focus back if a command was chosen, otherwise it hides
+// if the focus went elsewhere (a click on another window).
+const MENU_CLOSE_SETTLE = 100;
+let tabMenu = null;   // { menu, blurred: the window that lost the focus meanwhile }
+
+// `loaded`, `shown`: see tabMenuItems; `url`: the site's address; `at`:
+// { x, y } in the page when opened with the keyboard, otherwise null (the
+// menu opens at the pointer).
+function showTabMenu({ loaded, shown, url, at }) {
+  return new Promise((resolve) => {
+    let chosen = false;
+    const choose = (key) => {
+      chosen = true;
+      if (key === 'copyLink' && /^https?:/i.test(url)) clipboard.writeText(url);
+      resolve(key);
+    };
+    const menu = Menu.buildFromTemplate(tabMenuItems({ loaded, shown }).map((i) => (
+      i.type ? i : { label: t(`tab.${i.key}`), enabled: i.enabled, click: () => choose(i.key) })));
+    const open = { menu, blurred: null };
+    tabMenu = open;
+    menu.popup({
+      window: win,
+      ...(at && { x: Math.round(at.x), y: Math.round(at.y), sourceType: 'keyboard' }),
+      // It can come before the click on the item: the wait is for it too.
+      callback: () => setTimeout(() => {
+        resolve(null);
+        if (tabMenu === open) tabMenu = null;
+        if (!open.blurred || win.isDestroyed() || !win.isVisible() || overlayFocused()) return;
+        if (chosen) win.focus();
+        else hideOnBlur(open.blurred);
+      }, MENU_CLOSE_SETTLE),
+    });
+  });
+}
+
 // ---------- Chrome client hints (Google sign-in) ----------
 //
 // Google refuses the sign-in in "embedded browsers" ("This browser or app
@@ -1167,6 +1212,7 @@ handle('state:load', () => ({
   updates: UPDATES_ENABLED,    // false: no check for new versions, the option is hidden
   update: updateState(),       // newer version to tell about, or null
 }));
+handle('tab:menu', (_e, tab) => showTabMenu(tab));
 handle('settings:set', (_e, key, value) => setSetting(key, value));
 // From the page (settings:set) or the tray menu (hideOnBlur).
 function setSetting(key, value) {
