@@ -49,7 +49,7 @@ The app's own requests, for the title of a site being added and for the update c
 - **No partition of their own for the site pages.** The site pages share the default session with the overlay page. A dedicated partition would log every user out: cookies can be copied, but localStorage and IndexedDB cannot. The gain would be small, since the overlay page has a `file://` origin that the sites cannot read. Only the app's own requests were moved out (`ownFetch`).
 - **Favicons are downloaded with the site's cookies** (`fetchIcon`). The page is already open, so the site learns nothing new. Without the cookies, the favicons of sites behind a bot check or a login would not load.
 - **Cookie encryption is one-way.** Once a package has encrypted the cookies, an executable without the fuse can no longer read them. That includes 1.0.0 and `npm start`. For this reason `npm start` uses its own data folder, `overlay-browser-dev`.
-- **The asar integrity fuses are not on yet.** `onlyLoadAppFromAsar` and `enableEmbeddedAsarIntegrityValidation` protect only a signed executable: whoever can change the asar can also change an unsigned executable. They come with code signing (#6).
+- **The asar integrity fuses are not on yet.** `onlyLoadAppFromAsar` and `enableEmbeddedAsarIntegrityValidation` protect only a signed executable: whoever can change the asar can also change an unsigned executable. They come with code signing (#40; on macOS they also need #41).
 - **The site pages present themselves as Chrome** (`chrome-hints.js`, user agent without `Electron/`). Without it, Google refuses "Continue with Google" in an embedded browser. Its code runs in every page, so it must stay minimal. See "Google login" in [features.md](features.md); its declaration is #12.
 - **DevTools and Electron's default menu stay available** for now (#2).
 
@@ -59,7 +59,9 @@ The app's own requests, for the title of a site being added and for the update c
 | --- | --- |
 | No Safe Browsing: known malware, phishing and scam sites open without warning | #5 (HaGeZi TIF), #4 (full ad, tracker and malware blocker) |
 | No automatic updates: a user who ignores the notice keeps an old Chromium | #7 |
-| Packages not signed; no checksums | #6 |
+| No checksums of the packages | #6 |
+| Windows packages not signed; asar integrity fuses off | #40 |
+| macOS app not signed with a Developer ID nor notarized | #41 |
 | GitHub Actions pinned by tag; native modules (`uiohook-napi`, `koffi`) with version ranges | #8 |
 | Dependencies and Electron checked by hand | #9 |
 | Moderate vulnerabilities in the build tools; `tar` override to remove | #10 |
