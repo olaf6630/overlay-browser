@@ -167,6 +167,43 @@ test('Open page in default browser: only http(s) addresses', async () => {
   expect(log()).not.toContain('secret');
 });
 
+test('menu of the Browse tab: its page\'s current address', async () => {
+  const { page, app } = await start();
+  await app.evaluate(({ clipboard }) => { clipboard.writeText = (text) => { global.testCopied = text; }; });
+  const browse = page.locator('#browse-btn');
+  // Nothing opened yet.
+  await browse.click({ button: 'right' });
+  expect(await menuItems(app, 1)).toEqual(['(Reload)', '(Open page in default browser)', '(Copy link)']);
+  await choose(app, null);
+  await expect(tabs(page).nth(0)).toHaveClass(/active/);
+
+  await browse.click();
+  await page.locator('#nav-url').fill(server.url('/Found'));
+  await page.locator('#nav-url').press('Enter');
+  await o.inSite(server.url('/Found'), (d) => { d.body.dataset.mark = '1'; d.defaultView.history.pushState(null, '', '/Found/deeper'); });
+  const all = ['Reload', 'Open page in default browser', 'Copy link'];
+  await browse.click({ button: 'right' });
+  expect(await menuItems(app, 2)).toEqual(all);
+  await choose(app, 'Copy link');
+  await expect.poll(() => app.evaluate(() => global.testCopied)).toBe(server.url('/Found/deeper'));
+  // Also from another tab, which stays the current one; with the keyboard.
+  await tabs(page).nth(0).click();
+  await browse.focus();
+  await page.keyboard.press('Shift+F10');
+  expect(await menuItems(app, 3)).toEqual(all);
+  await choose(app, 'Open page in default browser');
+  await expect.poll(() => app.evaluate(() => global.overlayTest.openedInBrowser)).toEqual([server.url('/Found/deeper')]);
+  await expect(tabs(page).nth(0)).toHaveClass(/active/);
+  await browse.click({ button: 'right' });
+  await menuItems(app, 4);
+  await choose(app, 'Reload');
+  await expect.poll(() => o.inSite(server.url('/Found'), (d) => d.body.dataset.mark ?? null)).toBe(null);
+
+  const log = () => require('fs').readFileSync(require('path').join(o.dir, 'overlay.log'), 'utf8');
+  await expect.poll(log).toContain('tab menu: reload, Browse');
+  expect(log()).not.toContain(server.base);
+});
+
 test('keyboard: arrows between the tabs, Enter opens, Shift+F10 opens the menu', async () => {
   const { page, app } = await start();
   await page.locator('#browse-btn').focus();

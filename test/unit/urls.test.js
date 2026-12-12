@@ -73,6 +73,9 @@ test('tabPageUrl: the current page, the last visited if closed, otherwise the si
   assert.equal(tabPageUrl({ current: null, last, site }), last);
   assert.equal(tabPageUrl({ current: '', last: undefined, site }), site);
   assert.equal(tabPageUrl({ site }), site);
+  // The Browse tab has no address of its own.
+  assert.equal(tabPageUrl({ current, site: null }), current);
+  assert.equal(tabPageUrl({ current: 'about:blank', site: null }), null);
   // Not http(s): the site's address.
   for (const url of ['about:blank', 'blob:https://a.com/id', 'data:text/plain,x', 'file:///x']) {
     assert.equal(tabPageUrl({ current: url, site }), site, url);

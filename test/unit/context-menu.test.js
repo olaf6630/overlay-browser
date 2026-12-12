@@ -67,6 +67,15 @@ test('menu of a tab: what needs the page is disabled without it, the current tab
   assert.deepEqual(enabled({ loaded: false, shown: false }), ['openExternal', 'copyLink', 'remove']);
 });
 
+test('menu of the Browse tab: only the commands on its page', () => {
+  const items = (state) => tabMenuItems({ browse: true, ...state }).map((i) => [i.key, i.enabled]);
+  assert.deepEqual(items({ loaded: true, shown: true, hasAddress: true }), [['reload', true], ['openExternal', true], ['copyLink', true]]);
+  // Page closed to free memory.
+  assert.deepEqual(items({ loaded: false, hasAddress: true }), [['reload', false], ['openExternal', true], ['copyLink', true]]);
+  // Never opened.
+  assert.deepEqual(items({ loaded: false, hasAddress: false }), [['reload', false], ['openExternal', false], ['copyLink', false]]);
+});
+
 test('every item has its label', () => {
   for (const i of tabMenuItems({})) if (i.key) assert.ok(en[`tab.${i.key}`], `tab.${i.key}`);
   const all = contextMenuItems(params({ isEditable: false, mediaType: 'image', hasImageContents: true, linkURL: 'https://a.example/' }), site)

@@ -872,25 +872,29 @@ tabsEl.addEventListener('keydown', (e) => {
   e.preventDefault();
 });
 
-// Context menu of a site's tab: a native menu shown by main.js, which
-// answers with the command chosen (null: none). `keyboard`: opened with
-// the keyboard, below the tab instead of at the pointer.
+// Context menu of a site's tab or of the Browse tab: a native menu shown by
+// main.js, which answers with the command chosen (null: none). `keyboard`:
+// opened with the keyboard, below the tab instead of at the pointer.
 async function openTabMenu(id, keyboard) {
-  const tab = tabOf(id);
+  const browse = id === BROWSE;
+  const tab = browse ? browseBtn : tabOf(id);
   if (!tab || dragging || closeDialog) return;
   const { left, bottom } = tab.getBoundingClientRect();
-  const { url } = findSite(id);
-  let current = null;
-  try { current = webviews.get(id)?.getURL(); } catch { /* not ready yet */ }
+  const site = browse ? null : findSite(id).url;
+  const wv = webviews.get(id);
+  let current;
+  try { current = wv?.getURL(); } catch { current = wv.src; /* not ready yet */ }
+  const pageUrl = tabPageUrl({ current, last: lastUrls.get(id), site });
   const command = await window.overlay.tabMenu({
     loaded: webviews.has(id),
     shown: id === active,
-    url,
-    pageUrl: tabPageUrl({ current, last: lastUrls.get(id), site: url }),
+    browse,
+    url: browse ? pageUrl : site,
+    pageUrl,
     at: keyboard ? { x: left, y: bottom } : null,
   });
   // Meanwhile the site may have been removed or its page closed.
-  if (!command || !findSite(id)) return;
+  if (!command || !(browse || findSite(id))) return;
   logAction(`tab menu: ${command}, ${tabRef(id)}`);
   if (command === 'reload') {
     try { webviews.get(id)?.reload(); } catch { /* not ready yet: it is loading */ }
@@ -1885,6 +1889,16 @@ window.addEventListener('focus', () => {
 
 homeBtn.onclick = () => activate(null);
 browseBtn.onclick = () => activate(BROWSE);
+// As on the sites' tabs (renderTabs and the keys of tabsEl).
+browseBtn.oncontextmenu = (e) => {
+  e.preventDefault();
+  openTabMenu(BROWSE, e.button !== 2 && !e.ctrlKey);
+};
+browseBtn.onkeydown = (e) => {
+  if (!window.overlay.isMac || e.key !== 'F10' || !e.shiftKey || e.ctrlKey || e.altKey || e.metaKey) return;
+  e.preventDefault();
+  openTabMenu(BROWSE, true);
+};
 settingsBtn.onclick = () => activate(SETTINGS);
 window.overlay.onSettings(() => activate(SETTINGS));
 $('add-tab').onclick = promptAddTab;

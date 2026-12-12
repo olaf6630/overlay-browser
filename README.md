@@ -63,7 +63,7 @@ The top bar has the fixed tabs **Home**, **Browse** and **Settings**, then one t
 
 - A tab takes its name and icon from its site's page.
 - Each tab keeps its page: when you switch to another tab and come back, you'll find the page exactly where you left it.
-- Right-click a tab to reload it, open its page in your default browser (with that browser's own logins), copy its site's link, close its page to free memory, or remove it from the list. With the keyboard: Tab to reach the tabs, the arrows to move between them, Enter to open one, Shift+F10 or the Menu key for its menu.
+- Right-click a tab to reload it, open its page in your default browser (with that browser's own logins), copy its site's link, close its page to free memory, or remove it from the list. With the keyboard: Tab to reach the tabs, the arrows to move between them, Enter to open one, Shift+F10 or the Menu key for its menu. The **Browse** tab has a menu too, to reload its page, open it in your default browser or copy its link.
 - Pages you are not looking at are closed after a while to free memory (30 minutes by default, from 5 to 60 in the Settings): opening the tab again reloads the last address visited.
 
 ### Managing the lists

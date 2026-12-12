@@ -47,11 +47,20 @@ function contextMenuItems(params, { overlayPage, platform }) {
   return items;
 }
 
-// Items of the menu of a site's tab (see 'context menu of the tabs' in
+// Items of the menu of a site's tab or of the Browse tab (see 'context menu of the tabs' in
 // main.js), labels tab.<key>: { key, enabled } or { type: 'separator' }.
 // `loaded`: the tab has its page open; `shown`: it is the current tab,
-// whose page cannot be closed.
-function tabMenuItems({ loaded, shown }) {
+// whose page cannot be closed. `browse`: the Browse tab, always present and
+// without an address of its own: only the commands on its page, whose
+// address may be missing (`hasAddress`).
+function tabMenuItems({ loaded, shown, browse, hasAddress }) {
+  if (browse) {
+    return [
+      { key: 'reload', enabled: !!loaded },
+      { key: 'openExternal', enabled: !!hasAddress },
+      { key: 'copyLink', enabled: !!hasAddress },
+    ];
+  }
   return [
     { key: 'reload', enabled: !!loaded },
     { key: 'openExternal', enabled: true },

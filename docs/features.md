@@ -51,6 +51,7 @@ Contents: [Window, shortcut and tray](#window-shortcut-and-tray) · [Site lists]
 - Start page `settings.browseStart` (field with an "×" that empties it); empty = none: the empty page then shows as an example ("Try for example: …") the name of the current list's application, not for the general list, as a link that searches it with the chosen engine (`renderBrowseSuggest`); the "back to the start page" button then closes the page and shows the empty one again.
 - "Pin" turns the page, with its history, into a new tab of the current list (after the site's tab, at the end from the Browse tab), `pinPage`. When its page is the address of one of the current list's tabs (`pageMatch`: ignoring http/https, `www.`, the final `/` and the fragment; also after in-page navigations), that tab is highlighted and Pin is disabled.
 - The pages it opens in a new tab stay in it.
+- Context menu of the tab, opened as on the sites' tabs (`openTabMenu`, see [Site tabs](#site-tabs)): only Reload, Open page in default browser and Copy link. The last two use the page's current address (the last one visited when the page was closed to free memory) and are disabled when there is none.
 
 ## Page menu ("…")
 

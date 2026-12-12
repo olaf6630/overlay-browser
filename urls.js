@@ -82,7 +82,7 @@
   // Address opened in the system browser for a site's tab: `current`, the
   // address of its page when loaded; `last`, the last page visited when it
   // was closed to free memory; otherwise, or when that is not http(s)
-  // (about:blank...), the site's own address.
+  // (about:blank...), the site's own address (null for the Browse tab).
   function tabPageUrl({ current, last, site }) {
     const url = current || last;
     return /^https?:/i.test(url ?? '') ? url : site;
