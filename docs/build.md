@@ -12,6 +12,10 @@ electron-builder, configuration in `package.json` (`build`; the files shipped ar
 - `dist:linux`: AppImage, built on Linux.
 - `dist:mac`: DMG arm64 + x64, ad-hoc signed, built on macOS; icon `build/icon-mac.png`, 512 px.
 
+## Checksums
+
+The release workflow attaches to the draft release a `SHA256SUMS.txt` with the SHA-256 of each package, and puts in its notes how to check them (`NOTES` in `release.yml`, before the generated notes): keep that section when rewriting the notes. The spaces in the file names are replaced with dots before computing them, as GitHub does with the attached files, so that the names in the list are those of the downloads.
+
 ## Overridden dependencies
 
 `overrides` in `package.json` forces a version of a build tool's dependency, for vulnerabilities fixed only in a major version that the tool does not accept yet:

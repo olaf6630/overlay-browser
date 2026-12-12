@@ -8,7 +8,7 @@ Keep wikis, calculators, maps and databases within reach while you play, without
 
 ## Installation
 
-Download the file for your system from the [**Releases**](https://github.com/siculo/overlay-browser/releases) page (the latest one is at the top).
+Download the file for your system from the [**Releases**](https://github.com/siculo/overlay-browser/releases) page (the latest one is at the top). To check that a download is intact, compare its SHA-256 checksum with the one in the release's `SHA256SUMS.txt`: the release notes say how.
 
 ### Windows
 

@@ -35,6 +35,7 @@ The app's own requests, for the title of a site being added and for the update c
 ### Packages
 
 - **Electron fuses:** the executable cannot be used as a Node interpreter, and ignores `NODE_OPTIONS` and `--inspect`. Cookies are encrypted on disk. `npm run check:fuses` checks them in the release workflow. See "Electron fuses" in [build.md](build.md).
+- **Checksums of the packages:** each GitHub release has a `SHA256SUMS.txt`. It reveals corrupted downloads and altered copies from other sites, but it is not a signature: whoever can change the release can change it too. See "Checksums" in [build.md](build.md).
 - **Install scripts:** `allowScripts` in `package.json` lets only known packages run install scripts.
 - **Build tools:** vulnerable versions with no fix in the major version accepted by the tool are forced with `overrides`. See "Overridden dependencies" in [build.md](build.md).
 
@@ -59,7 +60,6 @@ The app's own requests, for the title of a site being added and for the update c
 | --- | --- |
 | No Safe Browsing: known malware, phishing and scam sites open without warning | #5 (HaGeZi TIF), #4 (full ad, tracker and malware blocker) |
 | No automatic updates: a user who ignores the notice keeps an old Chromium | #7 |
-| No checksums of the packages | #6 |
 | Windows packages not signed; asar integrity fuses off | #40 |
 | macOS app not signed with a Developer ID nor notarized | #41 |
 | GitHub Actions pinned by tag; native modules (`uiohook-napi`, `koffi`) with version ranges | #8 |

@@ -1,7 +1,8 @@
 # Builds the packages for Windows, Linux and macOS when a version tag (v*) is
 # pushed, and attaches them to a draft GitHub release (marked as pre-release
-# when the version has a suffix, e.g. v1.0.0-beta.1). The draft is published
-# by hand after checking the notes.
+# when the version has a suffix, e.g. v1.0.0-beta.1), with their SHA-256
+# checksums (SHA256SUMS.txt). The draft is published by hand after checking
+# the notes.
 name: Release
 
 on:
@@ -64,15 +65,40 @@ jobs:
           path: packages
           merge-multiple: true
 
+      # GitHub replaces the spaces in the names of the attached files with
+      # dots: done here first, so that the names in SHA256SUMS.txt are those
+      # of the downloaded files.
+      - name: Checksums
+        working-directory: packages
+        run: |
+          for f in *' '*; do
+            [ -e "$f" ] || continue
+            mv -- "$f" "${f// /.}"
+          done
+          sha256sum -- * > ../SHA256SUMS.txt
+          cat ../SHA256SUMS.txt
+
+      # NOTES goes before the generated notes.
       - name: Create draft release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
+          NOTES: |
+            ## Check the download (optional)
+
+            `SHA256SUMS.txt` lists the SHA-256 checksum of each file. Compute the one of the file you downloaded and compare it with its line in the list (upper or lower case makes no difference):
+
+            - **Windows** (PowerShell): `Get-FileHash <file>`
+            - **Linux**: `sha256sum <file>`
+            - **macOS**: `shasum -a 256 <file>`
+
+            If they differ, the file is corrupted or is not the one published here: do not open it.
         run: |
           prerelease=""
           case "$TAG" in *-*) prerelease="--prerelease" ;; esac
-          gh release create "$TAG" packages/* \
+          gh release create "$TAG" packages/* SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" \
             --title "Overlay Browser ${TAG#v}" \
             --draft $prerelease \
+            --notes "$NOTES" \
             --generate-notes
