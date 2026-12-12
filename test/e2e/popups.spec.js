@@ -25,7 +25,7 @@ async function openSite(url) {
 // being closed may still be listed, destroyed, on Windows).
 const windows = () => o.app.evaluate(({ BrowserWindow }) => {
   const all = BrowserWindow.getAllWindows().filter((w) => !w.isDestroyed() && !w.webContents.isDestroyed());
-  const main = all.find((w) => w.webContents.getURL().startsWith('file:'));
+  const main = all.find((w) => w.webContents.getURL().startsWith('app:'));
   return all.filter((w) => w !== main).map((w) => ({
     childOfOverlay: w.getParentWindow() === main,
     onTop: w.isAlwaysOnTop(),

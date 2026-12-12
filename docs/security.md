@@ -17,6 +17,7 @@ Read it before changing anything listed here: removing a defense can look like a
 The overlay page (`index.html`) is the only page with the bridge to the main process (`preload.js`), so it must never run anything but the app's own code.
 
 - **It never navigates and opens no windows** (`protectOverlayWindow`). A link or a file dropped on it, a form, or a script changing `location` is blocked. See "Window, shortcut and tray" in [features.md](features.md).
+- **It has an address of its own**, `app://overlay/index.html`, not a `file://` one (`overlay-page.js`, 'overlay page' in `main.js`). The protocol serves only the files in a list, and exists only in the page's own session, so a site cannot load the page or its files, not even in a frame. Links of the sites to `app:` are blocked.
 - **Its Content-Security-Policy** allows only the app's own scripts, styles and images: no inline scripts, no remote code. See "Processes and IPC" in [architecture.md](architecture.md). A CSP violation fails any UI test.
 - **Every IPC channel answers the overlay page only** (`fromOverlay`). A message from any other frame is refused and logged. See [architecture.md](architecture.md).
 - **The menu of the tabs** (`tab:menu`) takes from the page the tab's state and the site's address, and only http(s) addresses are copied; its items and labels are chosen by `main.js`.
@@ -35,7 +36,7 @@ The app's own requests, for the title of a site being added and for the update c
 
 ### Packages
 
-- **Electron fuses:** the executable cannot be used as a Node interpreter, and ignores `NODE_OPTIONS` and `--inspect`. Cookies are encrypted on disk. `npm run check:fuses` checks them in the release workflow. See "Electron fuses" in [build.md](build.md).
+- **Electron fuses:** the executable cannot be used as a Node interpreter, and ignores `NODE_OPTIONS` and `--inspect`. `file://` pages get no extra privileges. Cookies are encrypted on disk. `npm run check:fuses` checks them in the release workflow. See "Electron fuses" in [build.md](build.md).
 - **Checksums of the packages:** each GitHub release has a `SHA256SUMS.txt`. It reveals corrupted downloads and altered copies from other sites, but it is not a signature: whoever can change the release can change it too. See "Checksums" in [build.md](build.md).
 - **Install scripts:** `allowScripts` in `package.json` lets only known packages run install scripts.
 - **Build tools:** vulnerable versions with no fix in the major version accepted by the tool are forced with `overrides`. See "Overridden dependencies" in [build.md](build.md).
@@ -47,8 +48,7 @@ The app's own requests, for the title of a site being added and for the update c
 
 ## Decisions
 
-- **`grantFileProtocolExtraPrivileges` stays on.** Turned off, `loadFile` cannot load `index.html` from `app.asar`, and the packaged app starts empty. The tests run without fuses and do not see it. Turning it off needs the page served from a custom protocol (#11).
-- **No partition of their own for the site pages.** The site pages share the default session with the overlay page. A dedicated partition would log every user out: cookies can be copied, but localStorage and IndexedDB cannot. The gain would be small, since the overlay page has a `file://` origin that the sites cannot read. Only the app's own requests were moved out (`ownFetch`).
+- **The site pages stay in the default session**, and the overlay page has one of its own, in memory. Moving the sites to a dedicated partition instead would log every user out: cookies can be copied, but localStorage and IndexedDB cannot. The app's own requests have a session of their own too (`ownFetch`).
 - **Favicons are downloaded with the site's cookies** (`fetchIcon`). The page is already open, so the site learns nothing new. Without the cookies, the favicons of sites behind a bot check or a login would not load.
 - **Cookie encryption is one-way.** Once a package has encrypted the cookies, an executable without the fuse can no longer read them. That includes 1.0.0 and `npm start`. For this reason `npm start` uses its own data folder, `overlay-browser-dev`.
 - **The asar integrity fuses are not on yet.** `onlyLoadAppFromAsar` and `enableEmbeddedAsarIntegrityValidation` protect only a signed executable: whoever can change the asar can also change an unsigned executable. They come with code signing (#40; on macOS they also need #41).
@@ -66,7 +66,6 @@ The app's own requests, for the title of a site being added and for the update c
 | GitHub Actions pinned by tag; native modules (`uiohook-napi`, `koffi`) with version ranges | #8 |
 | Dependencies and Electron checked by hand | #9 |
 | Moderate vulnerabilities in the build tools; `tar` override to remove | #10 |
-| Overlay page on `file://` | #11 |
 | Chrome presentation and anti-cheat risk not declared | #12 |
 
 Some of these defenses depend on the OS: a link or file dropped on a window, for example. The tests cannot simulate those cases, so they are checked by hand. See "Manual checks" in [test/README.md](../test/README.md).

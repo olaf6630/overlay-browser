@@ -1,6 +1,5 @@
-const { app, BrowserWindow, clipboard, dialog, globalShortcut, ipcMain, Menu, nativeImage, net, screen, session, shell, Tray, webContents } = require('electron');
+const { app, BrowserWindow, clipboard, dialog, globalShortcut, ipcMain, Menu, nativeImage, net, protocol, screen, session, shell, Tray, webContents } = require('electron');
 const fs = require('fs');
-const { pathToFileURL } = require('url');
 const path = require('path');
 const platform = require('./platform');
 const bookmarks = require('./bookmarks');
@@ -12,6 +11,7 @@ const { isLocalUrl, popupTitle } = require('./urls');
 const { userDataDir, seedDevData } = require('./data-dir');
 const { permissionDecision, permissionGranted, linkScheme, requestingHost } = require('./permissions');
 const { shownFileName, isRunnableFile } = require('./downloads');
+const { PAGE_SCHEME, PAGE_URL, pageFile } = require('./overlay-page');
 const crypto = require('crypto');
 
 platform.configureApp(app);
@@ -341,7 +341,7 @@ async function fetchTitle(url) {
 
 // Downloads a page's favicon (http(s)) and returns it as a data: URL, or
 // null. Done here, not by the overlay page: an <img> in the overlay
-// (file://) is cross-site for the site, and the favicons sent with
+// (app://) is cross-site for the site, and the favicons sent with
 // `Cross-Origin-Resource-Policy: same-site` (e.g. starcitizen.tools) or
 // protected against hotlinking would not load. Same session as the site
 // pages, with their cookies: the page is already open, so the site learns
@@ -1135,18 +1135,20 @@ function setupDownloads() {
 }
 
 function setupPermissions() {
-  const ses = session.defaultSession;
-  ses.setPermissionRequestHandler((contents, permission, callback, details) => {
-    const decision = permissionDecision(permission, details);
-    if (decision === 'ask') {
-      confirmExternalLink(contents, details).then(callback);
-      return;
-    }
-    if (decision === 'deny') log(`permission: ${permission} denied`);
-    callback(decision === 'allow');
-  });
-  ses.setPermissionCheckHandler((_contents, permission) => permissionGranted(permission));
-  ses.setDevicePermissionHandler(() => false);
+  // The overlay page's session too: there as well the default is to grant all.
+  for (const ses of [session.defaultSession, pageSession()]) {
+    ses.setPermissionRequestHandler((contents, permission, callback, details) => {
+      const decision = permissionDecision(permission, details);
+      if (decision === 'ask') {
+        confirmExternalLink(contents, details).then(callback);
+        return;
+      }
+      if (decision === 'deny') log(`permission: ${permission} denied`);
+      callback(decision === 'allow');
+    });
+    ses.setPermissionCheckHandler((_contents, permission) => permissionGranted(permission));
+    ses.setDevicePermissionHandler(() => false);
+  }
 }
 
 // ---------- IPC ----------
@@ -1158,12 +1160,10 @@ function setupPermissions() {
 // bookmarks or the cookies. A refused message is an error: it must never
 // happen. The window never navigates either (see 'overlay window').
 
-const OVERLAY_URL = pathToFileURL(path.join(__dirname, 'index.html')).href;
-
 function fromOverlay(event) {
   const frame = event.senderFrame;
   return !!win && !win.isDestroyed() && event.sender === win.webContents &&
-    !!frame && frame === event.sender.mainFrame && frame.url.split('#')[0] === OVERLAY_URL;
+    !!frame && frame === event.sender.mainFrame && frame.url.split('#')[0] === PAGE_URL;
 }
 
 function refused(channel) {
@@ -1609,12 +1609,51 @@ handle('shortcut:suspend', (_e, suspended) => {
   if (!suspended && shortcut) tryRegister(shortcut);
 });
 
+// ---------- overlay page ----------
+//
+// The page and its files come from a protocol of the app (overlay-page.js),
+// in place of file://. It exists only in the page's own session, in memory
+// (the page stores nothing): the site pages, in the default session with
+// their cookies, cannot load it nor show it in a frame. A <webview> does
+// not inherit this session: without a partition it uses the default one.
+// The files are read with fs, which knows app.asar whatever the fuses.
+const pageSession = () => session.fromPartition('overlay-page');
+
+// Before the app is ready: 'standard' gives the page an origin (the 'self'
+// of its Content-Security-Policy) and relative addresses.
+protocol.registerSchemesAsPrivileged([{ scheme: PAGE_SCHEME, privileges: { standard: true, secure: true } }]);
+
+function setupOverlayPage() {
+  // Off: a session in memory would download the dictionaries again at every
+  // start, for fields that hold only names and addresses.
+  pageSession().setSpellCheckerEnabled(false);
+  // The page has nothing to download (e.g. Alt+click on one of its links).
+  pageSession().on('will-download', (event) => {
+    event.preventDefault();
+    logError('overlay page: download blocked');
+  });
+  pageSession().protocol.handle(PAGE_SCHEME, async (request) => {
+    const asked = pageFile(request.url);
+    if (!asked) {
+      logError('overlay page: file refused, not one of the page');
+      return Response.error();
+    }
+    try {
+      const body = await fs.promises.readFile(path.join(__dirname, asked.file));
+      return new Response(body, { headers: { 'content-type': asked.type } });
+    } catch (err) {
+      logError(`overlay page: cannot read ${asked.file} (${err?.code || 'unknown'})`);
+      return Response.error();
+    }
+  });
+}
+
 // ---------- overlay window ----------
 //
 // The overlay's page has the bridge (preload.js) to the main process: the
 // window must never show anything else. It never navigates (a link or a
 // file dropped on it, a form, a script changing location: index.html is
-// loaded by loadFile, which is not a navigation of the page, and its "#"
+// loaded by loadURL, which is not a navigation of the page, and its "#"
 // links stay in the page) and opens no windows. The site pages are
 // <webview>s, with their own webContents, not affected.
 function protectOverlayWindow() {
@@ -1649,6 +1688,7 @@ function start() {
   setupClientHints();
   setupPermissions();
   setupDownloads();
+  setupOverlayPage();
   log('verbose log on');   // with the verbose log, the session line is written at startup
 
   win = new BrowserWindow({
@@ -1662,12 +1702,13 @@ function start() {
     icon: ICON_PATH,
     webPreferences: {
       webviewTag: true,
+      session: pageSession(),
       preload: path.join(__dirname, 'preload.js'),
     },
   });
   win.setAlwaysOnTop(true, ...platform.topLevel);
   protectOverlayWindow();
-  win.loadFile('index.html');
+  win.loadURL(PAGE_URL).catch(() => { /* logged by did-fail-load */ });
   win.on('blur', () => onOverlayBlur(win));
   trackBounds(win);
   platform.init(win);

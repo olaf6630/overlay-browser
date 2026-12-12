@@ -26,9 +26,9 @@ The release workflow attaches to the draft release a `SHA256SUMS.txt` with the S
 
 Switches written into the Electron executable when packaging (`build.electronFuses` in `package.json`): they apply to the packages only, not to `npm start` nor to the tests, which run on the Electron of `node_modules`.
 
-- Off: `runAsNode` (`ELECTRON_RUN_AS_NODE` ignored: the executable cannot be used as a Node interpreter), `enableNodeOptionsEnvironmentVariable` (`NODE_OPTIONS` ignored), `enableNodeCliInspectArguments` (`--inspect` ignored: Playwright cannot drive a package).
+- Off: `runAsNode` (`ELECTRON_RUN_AS_NODE` ignored: the executable cannot be used as a Node interpreter), `enableNodeOptionsEnvironmentVariable` (`NODE_OPTIONS` ignored), `enableNodeCliInspectArguments` (`--inspect` ignored: Playwright cannot drive a package), `grantFileProtocolExtraPrivileges` (no extra privileges for `file://` pages). With the last one off `loadFile` does not load a page from `app.asar`: the overlay page is served from `app://` (see [architecture.md](architecture.md)), its files read with `fs`.
 - On: `enableCookieEncryption`: the cookies on disk are encrypted with the system's keys (DPAPI on Windows, Keychain on macOS, the desktop's keyring on Linux, else a fixed key). One-way: the cookies saved in clear by an earlier version are still read and encrypted when written again; an executable without the fuse (an earlier version, `npm start`) can no longer read them. For this `npm start` uses its own data folder, `overlay-browser-dev` (see the preferences file in [architecture.md](architecture.md)).
-- Left as Electron sets them: `grantFileProtocolExtraPrivileges` (turned off, the overlay's page, loaded with `loadFile` from `app.asar`, does not load: it would need a custom protocol in place of `file://`), `onlyLoadAppFromAsar` and `enableEmbeddedAsarIntegrityValidation` (protect only with a signed executable).
+- Left as Electron sets them: `onlyLoadAppFromAsar` and `enableEmbeddedAsarIntegrityValidation` (protect only with a signed executable).
 
 `npm run check:fuses` (`test/check-fuses.js`) compares the fuses of the packages in `dist/` with `package.json`; the release workflow runs it after each build.
 
