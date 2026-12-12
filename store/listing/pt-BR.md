@@ -35,13 +35,12 @@ Dica: jogos em tela cheia exclusiva podem cobrir qualquer janela. Se o overlay n
 
 ## What's new in this version
 
-Atualização de segurança.
-- Os downloads pedem confirmação indicando o site e o arquivo, com um aviso para programas e instaladores; depois você escolhe onde salvá-los.
-- Os sites não podem mais usar câmera, microfone, localização, notificações e dispositivos.
-- Os links que abrem outros aplicativos (por exemplo steam: ou mailto:) pedem confirmação antes.
-- As janelas pop-up dos sites mostram no título o endereço do site que as abriu, para reconhecer páginas de login falsas. No máximo 5 pop-ups abertos ao mesmo tempo.
-- As solicitações do próprio app (títulos dos sites, verificação de atualizações) não enviam mais os cookies dos sites.
-- Electron atualizado para a versão 45.6.2.
+A importação de favoritos encontra mais navegadores e mais favoritos.
+- Agora o Firefox instalado pela Microsoft Store também é encontrado.
+- Agora aparecem também os perfis criados com o novo gerenciador de perfis do Firefox.
+- Se você entrou no Chrome com uma conta do Google, os favoritos salvos na conta também são importados, não só os do computador.
+- Agora aparecem também o Chrome Beta, Dev e Canary, e os perfis do Chrome e de navegadores semelhantes que ficam em pastas com nomes personalizados.
+- Se ainda faltar um navegador, o log detalhado (Configurações, Diagnóstico) ajuda a descobrir o motivo. Ele nunca contém seus favoritos.
 
 ## Product features
 

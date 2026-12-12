@@ -35,13 +35,12 @@ Astuce : les jeux en plein écran exclusif peuvent recouvrir toutes les fenêtre
 
 ## What's new in this version
 
-Mise à jour de sécurité.
-- Les téléchargements demandent une confirmation indiquant le site et le fichier, avec un avertissement pour les programmes et les installateurs ; vous choisissez ensuite où les enregistrer.
-- Les sites ne peuvent plus utiliser la caméra, le micro, la localisation, les notifications ni les périphériques.
-- Les liens qui ouvrent d'autres applications (par exemple steam: ou mailto:) demandent d'abord une confirmation.
-- Les fenêtres popup des sites affichent dans leur titre l'adresse du site qui les a ouvertes, pour repérer les fausses pages de connexion. 5 popups ouvertes au maximum en même temps.
-- Les requêtes propres à l'application (titres des sites, recherche de mises à jour) n'envoient plus les cookies des sites.
-- Electron mis à jour en version 45.6.2.
+L'importation des favoris trouve plus de navigateurs et plus de favoris.
+- Firefox installé depuis le Microsoft Store est maintenant trouvé.
+- Les profils créés avec le nouveau gestionnaire de profils de Firefox apparaissent maintenant.
+- Si vous êtes connecté à Chrome avec un compte Google, les favoris enregistrés dans le compte sont aussi importés, pas seulement ceux de l'ordinateur.
+- Chrome Beta, Dev et Canary apparaissent maintenant, ainsi que les profils de Chrome et de navigateurs similaires placés dans des dossiers aux noms personnalisés.
+- S'il manque encore un navigateur, le journal détaillé (Paramètres, Diagnostic) aide à comprendre pourquoi. Il ne contient jamais vos favoris.
 
 ## Product features
 
