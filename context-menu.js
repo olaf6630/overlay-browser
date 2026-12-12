@@ -54,6 +54,7 @@ function contextMenuItems(params, { overlayPage, platform }) {
 function tabMenuItems({ loaded, shown }) {
   return [
     { key: 'reload', enabled: !!loaded },
+    { key: 'openExternal', enabled: true },
     { key: 'copyLink', enabled: true },
     { type: 'separator' },
     { key: 'closePage', enabled: !!loaded && !shown },

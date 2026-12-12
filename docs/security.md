@@ -21,6 +21,7 @@ The overlay page (`index.html`) is the only page with the bridge to the main pro
 - **Its Content-Security-Policy** allows only the app's own scripts, styles and images: no inline scripts, no remote code. See "Processes and IPC" in [architecture.md](architecture.md). A CSP violation fails any UI test.
 - **Every IPC channel answers the overlay page only** (`fromOverlay`). A message from any other frame is refused and logged. See [architecture.md](architecture.md).
 - **The menu of the tabs** (`tab:menu`) takes from the page the tab's state and the site's address, and only http(s) addresses are copied; its items and labels are chosen by `main.js`.
+- **Addresses opened in the system browser** (`openInSystemBrowser`): http(s) only, checked by `main.js`, because the system would open any other address with whatever application handles it. For the About links (`about:open`) the page sends only a name; for a tab (`tab:menu`) it sends the page's address, which is opened only if the user chooses the command in the native menu.
 
 ### Site pages and popups
 

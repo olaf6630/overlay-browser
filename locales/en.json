@@ -18,6 +18,7 @@
   "edit.copyImage": "Copy image",
 
   "tab.reload": "Reload",
+  "tab.openExternal": "Open page in default browser",
   "tab.copyLink": "Copy link",
   "tab.closePage": "Close page",
   "tab.remove": "Remove tab",

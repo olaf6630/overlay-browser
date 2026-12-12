@@ -1,4 +1,4 @@
-const { normalizeUrl, samePage, sameHost, cookieDomain } = OverlayUrls;
+const { normalizeUrl, samePage, sameHost, cookieDomain, tabPageUrl } = OverlayUrls;
 const $ = (id) => document.getElementById(id);
 const homeBtn = $('home-btn'), tabsEl = $('tabs'), leftBtn = $('left'), rightBtn = $('right');
 const home = $('home'), listsEl = $('lists'), views = $('views');
@@ -879,10 +879,14 @@ async function openTabMenu(id, keyboard) {
   const tab = tabOf(id);
   if (!tab || dragging || closeDialog) return;
   const { left, bottom } = tab.getBoundingClientRect();
+  const { url } = findSite(id);
+  let current = null;
+  try { current = webviews.get(id)?.getURL(); } catch { /* not ready yet */ }
   const command = await window.overlay.tabMenu({
     loaded: webviews.has(id),
     shown: id === active,
-    url: findSite(id).url,
+    url,
+    pageUrl: tabPageUrl({ current, last: lastUrls.get(id), site: url }),
     at: keyboard ? { x: left, y: bottom } : null,
   });
   // Meanwhile the site may have been removed or its page closed.

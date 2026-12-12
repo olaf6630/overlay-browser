@@ -8,7 +8,7 @@ Diagnostic log `userData/overlay.log`: only what happens in the app, never the k
 - sites by position in their list, lists by application;
 - address settings as set/empty;
 - for the cookie deletion, the tab and the count, never the domain;
-- for the context menu of a tab, the command and the tab, never the address (also for Copy link).
+- for the context menu of a tab, the command and the tab, never the address (also for Copy link and Open page in default browser).
 
 A change of what the app stores or sends over the network goes in `store/privacy.md` too.
 
@@ -16,7 +16,9 @@ A change of what the app stores or sends over the network goes in `store/privacy
 
 Errors and crashes are always logged (`logError`), preceded once per session by the `session` line: start time, version, platform, and the current settings.
 
-Also always logged, since they must never happen: `overlay page: failed to load (<reason>)` (the overlay stays empty), `overlay page: navigation blocked` and `overlay page: new window blocked` (the overlay's window asked to show something else), `overlay page: file refused, not one of the page`, `overlay page: cannot read <file> (<code>)` (a file of the app, by name) and `overlay page: download blocked`, `ipc: <channel> refused, not from the overlay page` (an IPC message not sent by the overlay's page), `site page: webview refused (...)` (a webview not added by the overlay's page or not on an http(s) address), `<site page|popup>: navigation to a local address blocked`. Without the address.
+Also always logged, since they must never happen: `overlay page: failed to load (<reason>)` (the overlay stays empty), `overlay page: navigation blocked` and `overlay page: new window blocked` (the overlay's window asked to show something else), `overlay page: file refused, not one of the page`, `overlay page: cannot read <file> (<code>)` (a file of the app, by name) and `overlay page: download blocked`, `ipc: <channel> refused, not from the overlay page` (an IPC message not sent by the overlay's page), `site page: webview refused (...)` (a webview not added by the overlay's page or not on an http(s) address), `<site page|popup>: navigation to a local address blocked`, `system browser: address refused, not http(s)`. Without the address.
+
+A page that the system browser could not open is logged as `system browser: ERROR opening a page`, without the system's message, which could contain the address. On Linux the failure may not be reported at all (`xdg-open` is not waited for).
 
 ## Detailed log
 

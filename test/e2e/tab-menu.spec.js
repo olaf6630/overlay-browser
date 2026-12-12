@@ -51,18 +51,18 @@ async function start(prefs = {}) {
 test('items enabled according to the tab\'s page', async () => {
   const { page, app, b } = await start();
   await tabs(page).nth(0).click({ button: 'right' });
-  expect(await menuItems(app, 1)).toEqual(['Reload', 'Copy link', '-', '(Close page)', 'Remove tab']);
+  expect(await menuItems(app, 1)).toEqual(['Reload', 'Open page in default browser', 'Copy link', '-', '(Close page)', 'Remove tab']);
   await choose(app, null);
   // Never opened, and the right click does not open it.
   await tabs(page).nth(1).click({ button: 'right' });
-  expect(await menuItems(app, 2)).toEqual(['(Reload)', 'Copy link', '-', '(Close page)', 'Remove tab']);
+  expect(await menuItems(app, 2)).toEqual(['(Reload)', 'Open page in default browser', 'Copy link', '-', '(Close page)', 'Remove tab']);
   await choose(app, null);
   await expect(tabs(page).nth(0)).toHaveClass(/active/);
   // Open and not the current one.
   await tabs(page).nth(1).click();
   await o.inSite(b.url, (d) => d.title);
   await tabs(page).nth(0).click({ button: 'right' });
-  expect(await menuItems(app, 3)).toEqual(['Reload', 'Copy link', '-', 'Close page', 'Remove tab']);
+  expect(await menuItems(app, 3)).toEqual(['Reload', 'Open page in default browser', 'Copy link', '-', 'Close page', 'Remove tab']);
   await choose(app, null);
   // Not on the fixed tabs. On macOS a right click selects the word under
   // the pointer, and a selection has its own menu: only those of the tabs
@@ -116,6 +116,57 @@ test('Copy link copies the site\'s address, which is not logged', async () => {
   expect(log()).not.toContain(server.base);
 });
 
+test('Open page in default browser: the page\'s current address, the last visited or the site\'s', async () => {
+  const { page, app, a, b } = await start();
+  const opened = () => app.evaluate(() => global.overlayTest.openedInBrowser);
+  const open = async (tab, n) => {
+    await tabs(page).nth(tab).click({ button: 'right' });
+    await menuItems(app, n);
+    await choose(app, 'Open page in default browser');
+    await expect.poll(async () => (await opened()).length).toBe(n);
+    return (await opened()).at(-1);
+  };
+  // Loaded: where the page is now, not the site's address.
+  await o.inSite(a.url, (d) => { d.defaultView.history.pushState(null, '', '/A/deeper'); });
+  expect(await open(0, 1)).toBe(server.url('/A/deeper'));
+  // Never opened: the site's address; the page is not loaded nor shown.
+  expect(await open(1, 2)).toBe(b.url);
+  await expect(tabs(page).nth(0)).toHaveClass(/active/);
+  expect(await webviewUrls(app)).toEqual([server.url('/A/deeper')]);
+  // Closed to free memory: the last page visited.
+  await tabs(page).nth(1).click();
+  await o.inSite(b.url, (d) => d.title);
+  await tabs(page).nth(0).click({ button: 'right' });
+  await menuItems(app, 3);
+  await choose(app, 'Close page');
+  await expect.poll(() => webviewUrls(app)).toEqual([b.url]);
+  await tabs(page).nth(0).click({ button: 'right' });
+  await menuItems(app, 4);
+  await choose(app, 'Open page in default browser');
+  await expect.poll(opened).toEqual([server.url('/A/deeper'), b.url, server.url('/A/deeper')]);
+  expect(await webviewUrls(app)).toEqual([b.url]);
+
+  const log = () => require('fs').readFileSync(require('path').join(o.dir, 'overlay.log'), 'utf8');
+  await expect.poll(log).toContain('tab menu: openExternal, site 2/2');
+  expect(log()).not.toContain(server.base);
+});
+
+test('Open page in default browser: only http(s) addresses', async () => {
+  const { page, app } = await start();
+  const log = () => require('fs').readFileSync(require('path').join(o.dir, 'overlay.log'), 'utf8');
+  const refused = () => log().split('system browser: address refused, not http(s)').length - 1;
+  const urls = ['file:///C:/secret.txt', 'steam://run/1', 'not an address', undefined];
+  for (const [i, pageUrl] of urls.entries()) {
+    const answer = page.evaluate((pageUrl) => window.overlay.tabMenu({ loaded: true, shown: true, url: '', pageUrl, at: null }), pageUrl);
+    await menuItems(app, i + 1);
+    await choose(app, 'Open page in default browser');
+    await answer;
+    await expect.poll(refused).toBe(i + 1);
+  }
+  expect(await app.evaluate(() => global.overlayTest.openedInBrowser)).toEqual([]);
+  expect(log()).not.toContain('secret');
+});
+
 test('keyboard: arrows between the tabs, Enter opens, Shift+F10 opens the menu', async () => {
   const { page, app } = await start();
   await page.locator('#browse-btn').focus();
@@ -126,7 +177,7 @@ test('keyboard: arrows between the tabs, Enter opens, Shift+F10 opens the menu',
   await expect(tabs(page).nth(0)).toHaveClass(/active/);
 
   await page.keyboard.press('Shift+F10');
-  expect(await menuItems(app, 1)).toEqual(['(Reload)', 'Copy link', '-', '(Close page)', 'Remove tab']);
+  expect(await menuItems(app, 1)).toEqual(['(Reload)', 'Open page in default browser', 'Copy link', '-', '(Close page)', 'Remove tab']);
   // Below the tab, not at the pointer.
   const box = await tabs(page).nth(1).boundingBox();
   const at = await app.evaluate(() => { const { x, y } = global.testMenus.at(-1).options; return { x, y }; });
@@ -166,4 +217,21 @@ test('the overlay does not hide on blur while the menu is open', async () => {
   await choose(app, 'Remove tab');
   await expect.poll(() => app.evaluate(() => global.testFocused)).toBe(true);
   expect(await visible()).toBe(true);
+});
+
+test('the focus is left to the system browser, and the overlay hides on blur', async () => {
+  const { page, app } = await start({ settings: { hideOnBlur: true } });
+  await app.evaluate(({ BrowserWindow }) => {
+    const [win] = BrowserWindow.getAllWindows();
+    global.testFocusCalls = 0;
+    global.overlayTest.platform.ownsForeground = () => false;   // the browser has it
+    win.isFocused = () => false;
+    win.focus = () => { global.testFocusCalls++; };
+  });
+  await tabs(page).nth(1).click({ button: 'right' });
+  await menuItems(app, 1);
+  await app.evaluate(({ BrowserWindow }) => { BrowserWindow.getAllWindows()[0].emit('blur'); });
+  await choose(app, 'Open page in default browser');
+  await expect.poll(() => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].isVisible())).toBe(false);
+  expect(await app.evaluate(() => global.testFocusCalls)).toBe(0);
 });

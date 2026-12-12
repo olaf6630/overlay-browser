@@ -61,10 +61,10 @@ test('image: copy image, after the link items', () => {
 
 test('menu of a tab: what needs the page is disabled without it, the current tab is not closed', () => {
   const enabled = (state) => tabMenuItems(state).filter((i) => i.enabled).map((i) => i.key);
-  assert.deepEqual(keys(tabMenuItems({ loaded: true, shown: false })), ['reload', 'copyLink', '-', 'closePage', 'remove']);
-  assert.deepEqual(enabled({ loaded: true, shown: false }), ['reload', 'copyLink', 'closePage', 'remove']);
-  assert.deepEqual(enabled({ loaded: true, shown: true }), ['reload', 'copyLink', 'remove']);
-  assert.deepEqual(enabled({ loaded: false, shown: false }), ['copyLink', 'remove']);
+  assert.deepEqual(keys(tabMenuItems({ loaded: true, shown: false })), ['reload', 'openExternal', 'copyLink', '-', 'closePage', 'remove']);
+  assert.deepEqual(enabled({ loaded: true, shown: false }), ['reload', 'openExternal', 'copyLink', 'closePage', 'remove']);
+  assert.deepEqual(enabled({ loaded: true, shown: true }), ['reload', 'openExternal', 'copyLink', 'remove']);
+  assert.deepEqual(enabled({ loaded: false, shown: false }), ['openExternal', 'copyLink', 'remove']);
 });
 
 test('every item has its label', () => {

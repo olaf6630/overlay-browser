@@ -79,6 +79,15 @@
     return !!ha && ha === host(b);
   }
 
+  // Address opened in the system browser for a site's tab: `current`, the
+  // address of its page when loaded; `last`, the last page visited when it
+  // was closed to free memory; otherwise, or when that is not http(s)
+  // (about:blank...), the site's own address.
+  function tabPageUrl({ current, last, site }) {
+    const url = current || last;
+    return /^https?:/i.test(url ?? '') ? url : site;
+  }
+
   // Schemes a site page or popup never navigates to (main.js,
   // 'web-contents-created'): local files, the browser's internal pages and
   // the overlay's own (app:, overlay-page.js).
@@ -110,5 +119,5 @@
     return u.protocol;
   }
 
-  return { normalizeUrl, addressOrSearch, pageKey, samePage, sameHost, cookieDomain, isLocalUrl, popupTitle };
+  return { normalizeUrl, addressOrSearch, pageKey, samePage, sameHost, cookieDomain, tabPageUrl, isLocalUrl, popupTitle };
 }));
