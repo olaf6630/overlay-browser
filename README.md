@@ -31,6 +31,7 @@ Download **`Overlay Browser-x.y.z-x86_64.AppImage`**, make it executable (`chmod
 
 Download **`Overlay Browser-x.y.z-arm64.dmg`** (Apple Silicon) or **`-x64.dmg`** (Intel), open it and drag the app into *Applications*. The app is not signed by an Apple developer, so on first launch macOS refuses to open it: go to *System Settings → Privacy & Security* and click **Open Anyway** (or run `xattr -dr com.apple.quarantine "/Applications/Overlay Browser.app"` in the Terminal).
 
+- macOS asks to let the app access the *Keychain*: allow it. The app keeps there the key that encrypts the cookies of the sites, so that your logins are not saved in clear on the disk.
 - The app has no Dock icon: it lives in the **menu bar**, at the top right. Clicking the icon opens its menu.
 - The window also appears over fullscreen apps and games, without taking the active application's place: when it hides, the keyboard goes back to the game.
 - If you choose a function key as the combination, remember that by default F1–F12 control brightness, volume and so on: press them together with **fn**, or enable *System Settings → Keyboard → Use F1, F2, etc. keys as standard function keys*.
