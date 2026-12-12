@@ -35,13 +35,12 @@ Suggerimento: i giochi a schermo intero "esclusivo" possono coprire qualsiasi fi
 
 ## What's new in this version
 
-Aggiornamento di sicurezza.
-- I download chiedono conferma indicando il sito e il file, con un avviso per programmi e installer; poi scegli tu dove salvarli.
-- I siti non possono più usare fotocamera, microfono, posizione, notifiche e dispositivi.
-- I link che aprono altre applicazioni (ad esempio steam: o mailto:) chiedono prima conferma.
-- Le finestre popup dei siti mostrano nel titolo l'indirizzo del sito che le ha aperte, per riconoscere le pagine di accesso false. Al massimo 5 popup aperti insieme.
-- Le richieste dell'app (titoli dei siti, controllo aggiornamenti) non inviano più i cookie dei siti.
-- Electron aggiornato alla versione 45.6.2.
+L'importazione dei bookmark trova più browser e più bookmark.
+- Ora viene trovato anche Firefox installato dal Microsoft Store.
+- Ora compaiono anche i profili creati con il nuovo gestore dei profili di Firefox.
+- Se in Chrome hai eseguito l'accesso con un account Google, vengono importati anche i bookmark salvati nell'account, non solo quelli sul computer.
+- Ora compaiono anche Chrome Beta, Dev e Canary, e i profili di Chrome e browser simili che si trovano in cartelle con nomi personalizzati.
+- Se un browser manca ancora, il log dettagliato (Impostazioni, Diagnostica) aiuta a capire perché. Non contiene mai i tuoi bookmark.
 
 ## Product features
 

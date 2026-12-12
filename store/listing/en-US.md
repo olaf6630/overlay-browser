@@ -35,13 +35,12 @@ Tip: games in exclusive fullscreen mode may cover any window. If the overlay doe
 
 ## What's new in this version
 
-Security update.
-- Downloads ask for confirmation, naming the site and the file, with a warning for programs and installers; then you choose where to save them.
-- Sites can no longer use the camera, microphone, location, notifications or devices.
-- Links that open other applications (such as steam: or mailto:) ask for confirmation first.
-- Site popups show the address of the site that opened them in their title, so fake login pages are easier to spot. At most 5 popups can be open at once.
-- The app's own requests (site titles, update check) no longer send the sites' cookies.
-- Electron updated to 45.6.2.
+The bookmark import finds more browsers and more bookmarks.
+- Firefox installed from the Microsoft Store is now found.
+- Profiles created with Firefox's new profile manager are now listed.
+- If you are signed in to Chrome with a Google account, the bookmarks saved in the account are imported too, not only those on the computer.
+- Chrome Beta, Dev and Canary are now listed, and so are the profiles of Chrome and similar browsers kept in folders with custom names.
+- If a browser is still missing, the detailed log (Settings, Diagnostics) helps to find out why. It never contains your bookmarks.
 
 ## Product features
 

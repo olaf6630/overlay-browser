@@ -35,13 +35,12 @@ Tipp: Spiele im exklusiven Vollbildmodus können jedes Fenster verdecken. Wenn d
 
 ## What's new in this version
 
-Sicherheitsupdate.
-- Downloads müssen bestätigt werden, mit Angabe von Website und Datei und einer Warnung bei Programmen und Installern; danach wählst du den Speicherort.
-- Websites können Kamera, Mikrofon, Standort, Benachrichtigungen und Geräte nicht mehr verwenden.
-- Links, die andere Anwendungen öffnen (z. B. steam: oder mailto:), müssen zuerst bestätigt werden.
-- Popup-Fenster von Websites zeigen im Titel die Adresse der Website, die sie geöffnet hat, damit gefälschte Anmeldeseiten leichter zu erkennen sind. Höchstens 5 Popups gleichzeitig.
-- Die eigenen Anfragen der App (Website-Titel, Update-Prüfung) senden keine Cookies der Websites mehr.
-- Electron auf Version 45.6.2 aktualisiert.
+Der Lesezeichen-Import findet mehr Browser und mehr Lesezeichen.
+- Aus dem Microsoft Store installiertes Firefox wird jetzt gefunden.
+- Profile, die mit der neuen Profilverwaltung von Firefox erstellt wurden, werden jetzt angezeigt.
+- Wenn du in Chrome mit einem Google-Konto angemeldet bist, werden auch die im Konto gespeicherten Lesezeichen importiert, nicht nur die auf dem Computer.
+- Chrome Beta, Dev und Canary werden jetzt angezeigt, ebenso Profile von Chrome und ähnlichen Browsern in Ordnern mit eigenen Namen.
+- Fehlt ein Browser weiterhin, hilft das ausführliche Protokoll (Einstellungen, Diagnose), den Grund zu finden. Es enthält nie deine Lesezeichen.
 
 ## Product features
 
