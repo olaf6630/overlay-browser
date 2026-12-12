@@ -119,7 +119,7 @@ References · [List data](../index.js#L8) · [Webview creation](../index.js#L140
 
 Kept out of `main.js` and the overlay page so that they can be unit tested:
 
-- `urls.js`: the page's addresses, loaded by `index.html` with a `<script>` as `OverlayUrls`: `normalizeUrl`, `addressOrSearch`, `pageKey` used by `pageMatch`, `samePage`, `sameHost`, `cookieDomain`; also used by `main.js` for `isLocalUrl` (the addresses the site pages never navigate to) and `popupTitle` (the title of the site popups, their page's origin).
+- `urls.js`: the page's addresses, loaded by `index.html` with a `<script>` as `OverlayUrls`: `normalizeUrl`, `addressOrSearch`, `pageKey` used by `pageMatch`, `samePage`, `sameHost`, `cookieDomain`, `tabPageUrl` (the address opened in the system browser for a tab); also used by `main.js` for `isLocalUrl` (the addresses the site pages never navigate to) and `popupTitle` (the title of the site popups, their page's origin).
 - `settings.js`: `DEFAULT_SETTINGS`, ranges, `ACCENTS`, `SEARCH_ENGINES`, `isValidSetting`, `loadSettings`.
 - `versions.js`: `parseVersion`, `compareVersions`, `newestRelease` (which GitHub release is offered).
 - `accelerator.js`: `parseAccelerator` (the shortcut as the keyboard hook sees it); `acceleratorLabel` (as it is shown: Settings page, tray tooltip, messages, with the Super key named as on each OS, Win/Cmd/Super, the saved value unchanged); also loaded by `index.html` as `OverlayAccelerator`.

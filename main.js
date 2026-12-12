@@ -922,30 +922,51 @@ app.on('web-contents-created', (_e, contents) => {
   });
 });
 
+// ---------- system browser ----------
+//
+// Opens a page chosen by the user in the system's default browser; http(s)
+// addresses only, since the system would open any other with whatever
+// application handles it. Not opened by the UI tests, which find the
+// address in overlayTest.openedInBrowser. The error's message is not
+// logged: it could contain the address.
+function openInSystemBrowser(url) {
+  if (!URL.canParse(url) || !/^https?:$/.test(new URL(url).protocol)) {
+    logError('system browser: address refused, not http(s)');
+    return;
+  }
+  if (TEST_DIR) { global.overlayTest.openedInBrowser.push(url); return; }
+  shell.openExternal(url).catch(() => logError('system browser: ERROR opening a page'));
+}
+
 // ---------- context menu of the tabs ----------
 //
-// Menu of a site's tab, opened by the page (right click, Shift+F10, Menu
-// key), which gets back the command chosen, or null, and runs it; only the
-// link is copied here. Which items: tabMenuItems in context-menu.js.
+// Menu of a site's tab or of the Browse tab, opened by the page (right
+// click, Shift+F10, Menu key), which gets back the command chosen, or null,
+// and runs it; only the link is copied and the page opened in the system
+// browser here. Which items: tabMenuItems in context-menu.js.
 // Where the menu takes the focus, the overlay must not hide while it is
 // open. Once it is closed, a moment later so that the focus settles, the
 // overlay takes the focus back if a command was chosen, otherwise it hides
-// if the focus went elsewhere (a click on another window).
+// if the focus went elsewhere (a click on another window). Not after opening
+// the page in the system browser: the focus is the browser's.
 const MENU_CLOSE_SETTLE = 100;
 let tabMenu = null;   // { menu, blurred: the window that lost the focus meanwhile }
 
-// `loaded`, `shown`: see tabMenuItems; `url`: the site's address; `at`:
-// { x, y } in the page when opened with the keyboard, otherwise null (the
-// menu opens at the pointer).
-function showTabMenu({ loaded, shown, url, at }) {
+// `loaded`, `shown`, `browse`: see tabMenuItems; `url`: the address to copy
+// (the site's, for Browse the page's); `pageUrl`: the one of the page
+// (tabPageUrl in urls.js), null if Browse has none; `at`: { x, y } in
+// the page when opened with the keyboard, otherwise null (the menu opens at
+// the pointer).
+function showTabMenu({ loaded, shown, browse, url, pageUrl, at }) {
   return new Promise((resolve) => {
-    let chosen = false;
+    let chosen = null;
     const choose = (key) => {
-      chosen = true;
+      chosen = key;
+      if (key === 'openExternal') openInSystemBrowser(pageUrl);
       if (key === 'copyLink' && /^https?:/i.test(url)) clipboard.writeText(url);
       resolve(key);
     };
-    const menu = Menu.buildFromTemplate(tabMenuItems({ loaded, shown }).map((i) => (
+    const menu = Menu.buildFromTemplate(tabMenuItems({ loaded, shown, browse, hasAddress: !!pageUrl }).map((i) => (
       i.type ? i : { label: t(`tab.${i.key}`), enabled: i.enabled, click: () => choose(i.key) })));
     const open = { menu, blurred: null };
     tabMenu = open;
@@ -957,7 +978,7 @@ function showTabMenu({ loaded, shown, url, at }) {
         resolve(null);
         if (tabMenu === open) tabMenu = null;
         if (!open.blurred || win.isDestroyed() || !win.isVisible() || overlayFocused()) return;
-        if (chosen) win.focus();
+        if (chosen && chosen !== 'openExternal') win.focus();
         else hideOnBlur(open.blurred);
       }, MENU_CLOSE_SETTLE),
     });
@@ -1755,6 +1776,8 @@ if (TEST_DIR) {
     foregroundApp: null,
     show: () => showWindow('test'),
     hide: () => hideWindow('test'),
+    openedInBrowser: [],   // addresses, see openInSystemBrowser
+    platform,              // to replace what depends on the real focus
     prefs: () => prefs,
     // The keyboard hook's state (the hook itself is not started in tests).
     hook: () => ({ available: !!uiohook, suspended: hookSuspended, combo: hookCombo }),

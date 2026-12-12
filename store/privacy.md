@@ -1,6 +1,6 @@
 # Overlay Browser privacy policy
 
-*Effective date: December 9, 2026*
+*Effective date: December 12, 2026*
 
 Overlay Browser is a web browser that stays on top of games. It is free,
 open-source software made by an individual developer, Fabrizio Di Giuseppe.
@@ -63,8 +63,9 @@ versions, delete the app's data folder (see the
   [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)).
   It can be turned off in the settings.
 
-Links to the project's pages (in the *About* window) open in your default
-browser.
+Links to the project's pages (in the *About* window), and the pages you choose
+to open there, open in your default browser, which follows its own privacy
+policy.
 
 ## Children
 

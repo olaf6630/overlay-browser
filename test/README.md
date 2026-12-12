@@ -66,7 +66,8 @@ its comparison is unit tested (`check-fuses.test.js`).
 Not covered (needs a real system): the global shortcut and the keyboard
 hook in a game, focus given back to the game, the foreground app detection
 itself (`platform/*`), edge snapping, the tray icon, the Google login, a
-link to another application actually opened after the confirmation.
+link to another application actually opened after the confirmation, a page
+actually opened in the system browser.
 
 ## Manual checks
 
@@ -79,6 +80,7 @@ When changing one of the areas below, or when updating Electron to a new major v
 | Overlay page (`protectOverlayWindow`) | Drag a link from another browser, then a file from the file manager, onto the Home or the Settings | The overlay stays on its page; the log has `overlay page: navigation blocked` |
 | Overlay page (`overlay-page.js`, fuses) | Start a package, not `npm start`, on the three systems | The Home shows with its logo and style, a site opens in its tab; the log has no `overlay page: failed to load` |
 | Site pages (`will-navigate`, `isLocalUrl`) | Drag a file (`.html`, PDF) onto a site page that does not handle drops | The page stays where it is; the log has `site page: navigation to a local address blocked` |
+| Open page in default browser (`openInSystemBrowser`) | Choose it from a tab's menu, also over a full-screen game, with "hide when it loses focus" on and then off | The page opens and the browser comes to the front; the overlay hides with the option on, stays on top with it off |
 | Site pages (reverse check) | Drag a link onto a page that accepts drops, such as Google Docs | The link is inserted in the document |
 | Cookie encryption (fuses) | With a package, not `npm start`: start it on the data folder of the previous version (back it up first), then reload sites where you are logged in | The logins are still valid. macOS: the request to access the Keychain is expected (see "Electron fuses" in [docs/build.md](../docs/build.md)); the logins are valid after allowing it |
 | Popups | "Continue with Google" from a site | The popup's title shows `accounts.google.com`; the login completes |

@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { normalizeUrl, addressOrSearch, pageKey, samePage, sameHost, cookieDomain, isLocalUrl, popupTitle } = require('../../urls');
+const { normalizeUrl, addressOrSearch, pageKey, samePage, sameHost, cookieDomain, tabPageUrl, isLocalUrl, popupTitle } = require('../../urls');
 
 // Node's URL parser refuses spaces in a host, Chromium's takes them
 // (escaped): the case of "not an address" in the page is in the UI tests
@@ -65,6 +65,21 @@ test('cookieDomain: host without www., empty for other schemes', () => {
   assert.equal(cookieDomain('about:blank'), '');
   assert.equal(cookieDomain('file:///x'), '');
   assert.equal(cookieDomain('garbage'), '');
+});
+
+test('tabPageUrl: the current page, the last visited if closed, otherwise the site', () => {
+  const site = 'https://a.com/', current = 'https://a.com/now', last = 'http://a.com/last';
+  assert.equal(tabPageUrl({ current, last, site }), current);
+  assert.equal(tabPageUrl({ current: null, last, site }), last);
+  assert.equal(tabPageUrl({ current: '', last: undefined, site }), site);
+  assert.equal(tabPageUrl({ site }), site);
+  // The Browse tab has no address of its own.
+  assert.equal(tabPageUrl({ current, site: null }), current);
+  assert.equal(tabPageUrl({ current: 'about:blank', site: null }), null);
+  // Not http(s): the site's address.
+  for (const url of ['about:blank', 'blob:https://a.com/id', 'data:text/plain,x', 'file:///x']) {
+    assert.equal(tabPageUrl({ current: url, site }), site, url);
+  }
 });
 
 test('isLocalUrl: local files and internal pages, not the web nor other applications', () => {
