@@ -64,10 +64,13 @@ test('items enabled according to the tab\'s page', async () => {
   await tabs(page).nth(0).click({ button: 'right' });
   expect(await menuItems(app, 3)).toEqual(['Reload', 'Copy link', '-', 'Close page', 'Remove tab']);
   await choose(app, null);
-  // Not on the fixed tabs.
+  // Not on the fixed tabs. On macOS a right click selects the word under
+  // the pointer, and a selection has its own menu: only those of the tabs
+  // are counted.
   await page.locator('#home-btn').click({ button: 'right' });
   await page.waitForTimeout(300);
-  expect(await menuCount(app)).toBe(3);
+  expect(await app.evaluate(() => global.testMenus
+    .filter(({ template }) => template.some((i) => i.label === 'Remove tab')).length)).toBe(3);
 });
 
 test('Reload, Close page and Remove tab', async () => {
