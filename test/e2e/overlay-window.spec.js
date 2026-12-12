@@ -20,7 +20,7 @@ test('the overlay page cannot be navigated away nor open windows', async () => {
   o = await launch();
   const { page } = o;
   const start = page.url();
-  expect(start).toMatch(/\/index\.html$/);
+  expect(start).toBe('app://overlay/index.html');
 
   await page.evaluate((url) => { location.href = url; }, server.url('/Elsewhere'));
   await expect.poll(logText).toContain('overlay page: navigation blocked');
@@ -105,10 +105,69 @@ test('the overlay page runs no inline or remote scripts and loads no remote imag
   }))).toEqual({ hidden: 'none', logo: true, webview: 'flex' });
 });
 
+test('only the files of the page are served, and only to the overlay page', async () => {
+  const url = server.url('/Start');
+  o = await launch({ prefs: { lists: [list(null, [site(url, 'Start')])] } });
+  const status = (address) => o.app.evaluate(async ({ session }, a) => {
+    const ses = session.fromPartition('overlay-page');
+    return ses.fetch(a).then((r) => r.status, () => 'refused');
+  }, address);
+  expect(await status('app://overlay/index.js')).toBe(200);
+  expect(await status('app://overlay/main.js')).toBe('refused');
+  expect(await status('app://overlay/..%2fpackage.json')).toBe('refused');
+  await expect.poll(logText).toContain('overlay page: file refused, not one of the page');
+
+  // A site: neither an image nor a frame of the app; its session (the
+  // default one, with the logins) does not know the protocol.
+  await o.page.locator('#tabs .tab').first().click();
+  const seen = await o.inSite(url, async (document) => {
+    const image = await new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve('loaded');
+      img.onerror = () => resolve('blocked');
+      img.src = 'app://overlay/assets/logo.png';
+    });
+    const script = await new Promise((resolve) => {
+      const el = document.createElement('script');
+      el.onload = () => resolve('loaded');
+      el.onerror = () => resolve('blocked');
+      el.src = 'app://overlay/urls.js';
+      document.head.append(el);
+    });
+    document.body.append(Object.assign(document.createElement('iframe'), { src: 'app://overlay/index.html' }));
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    return { image, script };
+  });
+  expect(seen).toEqual({ image: 'blocked', script: 'blocked' });
+  const sites = await o.app.evaluate(({ webContents, session }) => ({
+    handled: session.defaultSession.protocol.isProtocolHandled('app'),
+    webviews: webContents.getAllWebContents().filter((w) => w.getType() === 'webview').map((w) => ({
+      defaultSession: w.session === session.defaultSession,
+      frames: w.mainFrame.framesInSubtree.filter((f) => f.url.startsWith('app:')).length,
+    })),
+  }));
+  expect(sites).toEqual({ handled: false, webviews: [{ defaultSession: true, frames: 0 }] });
+});
+
+// The overlay page's session is in memory: the sites must not end up in it,
+// or every login would be lost when the app closes.
+test('the cookies of a site are kept when the app restarts', async () => {
+  const url = server.url('/Start');
+  o = await launch({ prefs: { lists: [list(null, [site(url, 'Start')])] } });
+  await o.page.locator('#tabs .tab').first().click();
+  await o.inSite(url, (document) => { document.cookie = 'login=kept; max-age=3600; path=/'; });
+  await o.app.evaluate(({ session }) => session.defaultSession.cookies.flushStore());
+  const { dir } = o;
+  await o.close({ keepDir: true });
+  o = await launch({ dir });
+  await o.page.locator('#tabs .tab').first().click();
+  expect(await o.inSite(url, (document) => document.cookie)).toContain('login=kept');
+});
+
 test('a failed load of the overlay page is logged as an error, without the address', async () => {
   o = await launch();
   await o.app.evaluate(({ BrowserWindow }) => {
-    BrowserWindow.getAllWindows()[0].webContents.emit('did-fail-load', {}, -6, 'ERR_FILE_NOT_FOUND', 'file:///secret/index.html', true);
+    BrowserWindow.getAllWindows()[0].webContents.emit('did-fail-load', {}, -6, 'ERR_FILE_NOT_FOUND', 'app://secret/index.html', true);
   });
   await expect.poll(logText).toContain('overlay page: failed to load (ERR_FILE_NOT_FOUND)');
   expect(logText()).not.toContain('secret');

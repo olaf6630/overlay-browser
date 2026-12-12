@@ -13,9 +13,10 @@ test('package.json sets the fuses decided, all known to @electron/fuses', () => 
     enableNodeOptionsEnvironmentVariable: false,
     enableNodeCliInspectArguments: false,
     enableCookieEncryption: true,
+    grantFileProtocolExtraPrivileges: false,
   });
   const allOff = wire({ RunAsNode: false, EnableNodeOptionsEnvironmentVariable: false, EnableNodeCliInspectArguments: false,
-    EnableCookieEncryption: true });
+    EnableCookieEncryption: true, GrantFileProtocolExtraPrivileges: false });
   assert.deepEqual(fuseMismatches(pkg.build.electronFuses, allOff, FuseV1Options, FuseState), []);
 });
 

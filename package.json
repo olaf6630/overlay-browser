@@ -48,6 +48,7 @@
       "permissions.js",
       "data-dir.js",
       "downloads.js",
+      "overlay-page.js",
       "platform/**/*",
       "index.html",
       "index.js",
@@ -61,7 +62,8 @@
       "runAsNode": false,
       "enableNodeOptionsEnvironmentVariable": false,
       "enableNodeCliInspectArguments": false,
-      "enableCookieEncryption": true
+      "enableCookieEncryption": true,
+      "grantFileProtocolExtraPrivileges": false
     },
     "win": {
       "target": [

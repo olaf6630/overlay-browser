@@ -80,11 +80,12 @@
   }
 
   // Schemes a site page or popup never navigates to (main.js,
-  // 'web-contents-created'): local files and the browser's internal pages.
+  // 'web-contents-created'): local files, the browser's internal pages and
+  // the overlay's own (app:, overlay-page.js).
   // A list of the refused schemes, not of the allowed ones: the links to
   // other applications (steam:, mailto:...) must reach their confirmation
   // (permissions.js), and some sites show documents from blob: addresses.
-  const LOCAL_SCHEMES = ['file', 'filesystem', 'view-source', 'chrome', 'chrome-untrusted',
+  const LOCAL_SCHEMES = ['app', 'file', 'filesystem', 'view-source', 'chrome', 'chrome-untrusted',
     'chrome-extension', 'chrome-search', 'devtools'];
 
   function isLocalUrl(url) {

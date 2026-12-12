@@ -11,11 +11,12 @@ const ALLOWED = new Set(['fullscreen', 'clipboard-sanitized-write']);
 // Link schemes never handed to the system, even if the user would confirm:
 // local files, network shares (on Windows they can send the user's network
 // credentials to the server), Windows handlers used to run code from a
-// page ("Follina"), and the schemes the overlay opens itself.
+// page ("Follina"), the schemes the overlay opens itself and the one of its
+// own page (overlay-page.js).
 const BLOCKED_SCHEMES = new Set([
   'file', 'smb', 'cifs', 'nfs', 'afp', 'webdav',
   'ms-msdt', 'search-ms', 'search', 'ms-officecmd',
-  'http', 'https', 'javascript', 'data', 'blob', 'about',
+  'http', 'https', 'javascript', 'data', 'blob', 'about', 'app',
 ]);
 
 // Scheme of an address, lowercase and without ":", or null.
