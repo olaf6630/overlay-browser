@@ -6,7 +6,8 @@ npm run test:unit   # unit tests only (a second)
 npm run test:e2e    # UI tests only (the real app, ~20 s)
 ```
 
-They also run on Windows, Linux and macOS on GitHub at every push
+They also run on Windows, Linux and macOS on GitHub on pushes to
+`release/**` and on pull requests, or started by hand for other branches
 (`.github/workflows/test.yml`); when a UI test fails there, the
 `test-results-<OS>` artifact of the run has a screenshot and a Playwright
 trace (`npx playwright show-trace trace.zip`) of the failure.

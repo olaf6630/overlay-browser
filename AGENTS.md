@@ -52,7 +52,7 @@ Read the relevant document when the task needs it, not up front:
 | `store/` | Microsoft Store submission material. |
 | `test/` | Unit tests (`test/unit/`) and UI tests (`test/e2e/`). |
 | `docs/` | Documentation, see [Documentation](#documentation). |
-| `.github/workflows/` | `test.yml` (tests at every push), release workflow (on `v*` tags), `store.yml` (manual AppX build). |
+| `.github/workflows/` | `test.yml` (tests on pushes to `release/**` and on pull requests), release workflow (on `v*` tags), `store.yml` (manual AppX build). |
 
 ## Branches and releases
 
@@ -66,7 +66,7 @@ Read the relevant document when the task needs it, not up front:
 
 - `npm test`: unit tests with `node:test` (`test/unit/`) and UI tests with Playwright on the real app (`test/e2e/`). Details in `test/README.md`.
 - A JavaScript error in the overlay page, or a violation of its Content-Security-Policy, fails any UI test.
-- They run on Windows, Linux (xvfb) and macOS by `.github/workflows/test.yml` at every push.
+- They run on Windows, Linux (xvfb) and macOS by `.github/workflows/test.yml` on pushes to `release/**` and on pull requests; for other branches, `main` included, start it by hand (`gh workflow run test.yml --ref <branch>`).
 
 ## Build
 

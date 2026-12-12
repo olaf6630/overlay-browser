@@ -1,5 +1,6 @@
 # Unit tests and UI tests (see test/README.md) on Windows, Linux and macOS,
-# at every push and pull request: a change made on one system is checked
+# at every push to a release branch and pull request (by hand for the other
+# branches, main included): a change made on one system is checked
 # on the others too.
 name: Test
 
