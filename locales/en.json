@@ -17,6 +17,11 @@
   "edit.copyLink": "Copy link",
   "edit.copyImage": "Copy image",
 
+  "tab.reload": "Reload",
+  "tab.copyLink": "Copy link",
+  "tab.closePage": "Close page",
+  "tab.remove": "Remove tab",
+
   "bar.home": "Home",
   "bar.browse": "Browse",
   "bar.browseTitle": "Free browsing: open any address",

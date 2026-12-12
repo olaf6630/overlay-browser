@@ -19,6 +19,7 @@ The overlay page (`index.html`) is the only page with the bridge to the main pro
 - **It never navigates and opens no windows** (`protectOverlayWindow`). A link or a file dropped on it, a form, or a script changing `location` is blocked. See "Window, shortcut and tray" in [features.md](features.md).
 - **Its Content-Security-Policy** allows only the app's own scripts, styles and images: no inline scripts, no remote code. See "Processes and IPC" in [architecture.md](architecture.md). A CSP violation fails any UI test.
 - **Every IPC channel answers the overlay page only** (`fromOverlay`). A message from any other frame is refused and logged. See [architecture.md](architecture.md).
+- **The menu of the tabs** (`tab:menu`) takes from the page the tab's state and the site's address, and only http(s) addresses are copied; its items and labels are chosen by `main.js`.
 
 ### Site pages and popups
 

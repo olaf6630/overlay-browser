@@ -298,8 +298,8 @@ function markIdle() {
   }
 }
 
-// Closes the page of a site, remembering where it was. `byHand`: from the
-// Settings page (see closePages) instead of after the delay.
+// Closes the page of a site, remembering where it was. `byHand`: by the
+// user (see closePages) instead of after the delay.
 function unloadPage(id, byHand = false) {
   let url = null;
   try { url = webviews.get(id)?.getURL(); } catch { /* not ready yet */ }
@@ -308,9 +308,9 @@ function unloadPage(id, byHand = false) {
   if (url && /^https?:/i.test(url)) lastUrls.set(id, url);
 }
 
-// Closes pages by hand (Settings page, memory section): like after the
-// delay, their tab loads again the last page visited. On the Settings
-// page no page is in use, so any of them can be closed.
+// Closes pages by hand (Settings page, memory section, and context menu of
+// the tabs): like after the delay, their tab loads again the last page
+// visited. The page in use is not closed (on the Settings page none is).
 function closePages(ids) {
   ids = ids.filter((id) => webviews.has(id) && !inUse(id));
   if (!ids.length) return;
@@ -467,7 +467,7 @@ let matchId = null;
 function markMatch(id) {
   if (id !== matchId) {
     matchId = id;
-    if (id) tabsEl.querySelector(`.tab[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    if (id) tabOf(id)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
   for (const tab of tabsEl.children) tab.classList.toggle('match', !!id && tab.dataset.id === id);
 }
@@ -693,7 +693,8 @@ function makeSortable(item, selector, axis, scroller, onDrop) {
   const shift = (d) => (d ? (X ? `translateX(${d}px)` : `translateY(${d}px)`) : '');
 
   item.addEventListener('pointerdown', (down) => {
-    if (down.button !== 0 || dragging || down.target.closest('button, input, .close')) return;
+    // On macOS Ctrl+click is the right click (context menu of the tabs).
+    if (down.button !== 0 || (window.overlay.isMac && down.ctrlKey) || dragging || down.target.closest('button, input, .close')) return;
     const container = item.parentElement;
     const items = () => [...container.children].filter((c) => c.matches(selector));
     const start = coord(down), startOff = off(item), startScroll = scroll();
@@ -795,15 +796,29 @@ function renderTabs() {
   homeBtn.classList.toggle('active', active === null);
   settingsBtn.classList.toggle('active', active === SETTINGS);
   browseBtn.classList.toggle('active', active === BROWSE);
-  tabsEl.replaceChildren(...currentList().sites.map((site) => {
+  const { sites } = currentList();
+  // The focus given with the keyboard survives the render.
+  const focused = tabsEl.querySelector('.tab:focus-visible')?.dataset.id;
+  // One tab only is reached with the Tab key, the arrows move from there.
+  const reachable = [focused, active].find((id) => sites.some((s) => s.id === id)) ?? sites[0]?.id;
+  tabsEl.replaceChildren(...sites.map((site) => {
     const tab = el('div', 'tab');
     tab.dataset.id = site.id;
     tab.classList.toggle('active', site.id === active);
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-selected', site.id === active);
+    tab.tabIndex = site.id === reachable ? 0 : -1;
     makeSortable(tab, '.tab', 'x', tabsEl, (ids) => reorderSites(currentList(), ids));
     tab.title = siteName(site);
     tab.onclick = () => activate(site.id);
     // Middle click on the tab: close it, as in browsers.
     tab.onauxclick = (e) => { if (e.button === 1) confirmRemove(site.id); };
+    // Right click, and Shift+F10 or the Menu key on the focused tab (no
+    // button); on macOS also Ctrl+click.
+    tab.oncontextmenu = (e) => {
+      e.preventDefault();
+      openTabMenu(site.id, e.button !== 2 && !e.ctrlKey);
+    };
     const close = el('span', 'close');
     close.innerHTML = CLOSE_ICON;
     close.title = t('site.remove');
@@ -820,9 +835,67 @@ function renderTabs() {
     return tab;
   }));
   tabsEl.querySelector('.active')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  if (focused) focusTab(focused);
   // The sites may have changed: the tab to highlight and the Pin button too.
   updateNav();
   updateArrows();
+}
+
+const tabOf = (id) => tabsEl.querySelector(`.tab[data-id="${CSS.escape(id)}"]`);
+
+function focusTab(id) {
+  const tab = tabOf(id);
+  if (!tab) return;
+  for (const other of tabsEl.children) other.tabIndex = other === tab ? 0 : -1;
+  tab.focus();
+}
+
+// Keyboard on the focused tab: the arrows, Home and End move the focus
+// without opening the tabs (it would load their pages), Enter and Space
+// open the focused one.
+tabsEl.addEventListener('keydown', (e) => {
+  const tab = e.target.closest('.tab');
+  if (!tab || e.ctrlKey || e.altKey || e.metaKey) return;
+  const { id } = tab.dataset;
+  // Elsewhere Chromium turns it into a contextmenu event.
+  if (e.shiftKey && e.key === 'F10' && window.overlay.isMac) { e.preventDefault(); openTabMenu(id, true); return; }
+  if (e.shiftKey) return;
+  const all = [...tabsEl.children];
+  const at = all.indexOf(tab);
+  const to = { ArrowLeft: at - 1, ArrowRight: at + 1, Home: 0, End: all.length - 1 }[e.key];
+  if (to !== undefined) {
+    if (all[to]) focusTab(all[to].dataset.id);
+  } else if (e.key === 'Enter' || e.key === ' ') {
+    activate(id);
+    focusTab(id);   // activate takes the focus away from the bar
+  } else return;
+  e.preventDefault();
+});
+
+// Context menu of a site's tab: a native menu shown by main.js, which
+// answers with the command chosen (null: none). `keyboard`: opened with
+// the keyboard, below the tab instead of at the pointer.
+async function openTabMenu(id, keyboard) {
+  const tab = tabOf(id);
+  if (!tab || dragging || closeDialog) return;
+  const { left, bottom } = tab.getBoundingClientRect();
+  const command = await window.overlay.tabMenu({
+    loaded: webviews.has(id),
+    shown: id === active,
+    url: findSite(id).url,
+    at: keyboard ? { x: left, y: bottom } : null,
+  });
+  // Meanwhile the site may have been removed or its page closed.
+  if (!command || !findSite(id)) return;
+  logAction(`tab menu: ${command}, ${tabRef(id)}`);
+  if (command === 'reload') {
+    try { webviews.get(id)?.reload(); } catch { /* not ready yet: it is loading */ }
+  } else if (command === 'closePage') {
+    closePages([id]);
+  } else if (command === 'remove') {
+    await confirmRemove(id);
+    if (keyboard) focusTab(id);   // not removed
+  }
 }
 
 function siteRow(l, site, isCurrent) {

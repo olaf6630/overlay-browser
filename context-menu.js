@@ -47,4 +47,18 @@ function contextMenuItems(params, { overlayPage, platform }) {
   return items;
 }
 
-module.exports = { contextMenuItems };
+// Items of the menu of a site's tab (see 'context menu of the tabs' in
+// main.js), labels tab.<key>: { key, enabled } or { type: 'separator' }.
+// `loaded`: the tab has its page open; `shown`: it is the current tab,
+// whose page cannot be closed.
+function tabMenuItems({ loaded, shown }) {
+  return [
+    { key: 'reload', enabled: !!loaded },
+    { key: 'copyLink', enabled: true },
+    { type: 'separator' },
+    { key: 'closePage', enabled: !!loaded && !shown },
+    { key: 'remove', enabled: true },
+  ];
+}
+
+module.exports = { contextMenuItems, tabMenuItems };

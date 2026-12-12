@@ -17,6 +17,11 @@
   "edit.copyLink": "Copier le lien",
   "edit.copyImage": "Copier l'image",
 
+  "tab.reload": "Actualiser",
+  "tab.copyLink": "Copier le lien",
+  "tab.closePage": "Fermer la page",
+  "tab.remove": "Supprimer l'onglet",
+
   "bar.home": "Accueil",
   "bar.browse": "Naviguer",
   "bar.browseTitle": "Navigation libre : ouvrir n'importe quelle adresse",

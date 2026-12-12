@@ -30,6 +30,13 @@ Contents: [Window, shortcut and tray](#window-shortcut-and-tray) · [Site lists]
 ## Site tabs
 
 - Tabs of the current list: one `<webview>` per site, created when its tab is first opened. Tabs reordered by dragging (`makeSortable`).
+- Context menu of a tab (right click, Shift+F10 or Menu key on the focused tab; `openTabMenu`): a native menu shown by `main.js` (`tab:menu`, `showTabMenu`, items from `tabMenuItems` in `context-menu.js`, labels `tab.*`), which answers with the command chosen, run by the page:
+  - Reload: the tab's page; disabled when it is not loaded.
+  - Copy link: the site's address (`site.url`), not the page's current one; copied by `main.js`.
+  - Close page: to free memory, as "Close" in the Settings (`closePages`); disabled on the current tab and when the page is not loaded.
+  - Remove tab: as the × and the middle click, with the same confirmation.
+- The overlay does not hide on blur while this menu is open (`tabMenu`): when it closes the focus comes back if a command was chosen, otherwise the blur counts. Hiding the overlay closes the menu.
+- Keyboard: the Tab key reaches one tab of the bar (the current one, or the first), the arrows, Home and End move the focus between the tabs without opening them, Enter and Space open the focused one. The focus given with the keyboard survives the renders (`renderTabs`).
 - The site's name follows the title of its page while the page is on the site's address, ignoring query and fragment (`samePage`), e.g. a renamed Google document.
 - Titles of new sites without a name: read by `main.js` from the page's HTML (`site:title`, `fetchTitle`). `fetchTitle` and `fetchIcon` take http(s) addresses only (`net.fetch` would also read local files) and stop reading at their limit (`readBody`: the first 200 KB of a page; an icon over 256 KB is dropped), without downloading the rest. `fetchTitle` uses a session of its own, in memory (`ownFetch`, partition `app-requests`): the site, not open yet, does not get the cookies of the site pages; `fetchIcon` uses the site pages' session, with their cookies, since the page is already open (the favicons of sites behind a bot check or a login still load).
 - Favicon: shown with the same rule (`page-favicon-updated`, `setSiteIcon`), downloaded by `main.js` (`site:icon`, `fetchIcon`: the overlay page is cross-site for the site, so `Cross-Origin-Resource-Policy` or hotlink protection would block an `<img>` there) and kept in the prefs as a data: URL (`site.icon`, its address in `site.iconSrc`), reset when the address changes, taken over by Pin.
@@ -92,6 +99,7 @@ Without a handler Electron saves what a page downloads after its own save dialog
 
 - Pages not in use, i.e. all but the active tab of the visible overlay (`win:visible` sent by `main.js`), are each closed after some minutes without use, whatever their list: 5–60, `settings.unloadAfter` (`sweepPages`). Until 1.0 there were two delays: the current list's `unloadCurrentAfter` is migrated to it.
 - Or by hand from the Settings page, memory section: first the app's own processes (interface, main process, GPU, other processes); then, set apart, the processes of the pages grouped by list, each group with its total and a "Close" for all its pages, closed at first, opened and closed by clicking its row like the lists on the Home (`memoryExpanded`); Browse and processes shared by pages of different lists as single rows; each part sorted by memory. "Close" on each page's row (pages sharing a process are closed together) and "Close all pages" (`closePages`).
+- Or from the context menu of a tab (see [Site tabs](#site-tabs)).
 - A closed page loads again from the last address visited (`lastUrls`, kept in memory only).
 - Memory per process measured by `platform.memoryUsage` (see [platforms.md](platforms.md)).
 

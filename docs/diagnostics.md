@@ -7,7 +7,8 @@ Diagnostic log `userData/overlay.log`: only what happens in the app, never the k
 - no addresses or page titles;
 - sites by position in their list, lists by application;
 - address settings as set/empty;
-- for the cookie deletion, the tab and the count, never the domain.
+- for the cookie deletion, the tab and the count, never the domain;
+- for the context menu of a tab, the command and the tab, never the address (also for Copy link).
 
 A change of what the app stores or sends over the network goes in `store/privacy.md` too.
 
@@ -22,7 +23,7 @@ Also always logged, since they must never happen: `overlay page: failed to load 
 With the detailed log (`settings.verboseLog`; Settings, Diagnostics section, with buttons to show the file, `log:show`, and to empty it, `log:clear`, after a confirmation), also what happens (`log`):
 
 - startup, shortcut source (hook/globalShortcut), shows and hides with the foreground state, blur, foreground app;
-- the user's actions (`ui:` lines, from the page through `logAction`, `log:action`): tabs, sites and lists added/removed/reordered, Pin, predefined lists, settings, shortcut, bookmark import (add dialog opened/confirmed/cancelled, sources found, source or file read with its number of bookmarks) and export;
+- the user's actions (`ui:` lines, from the page through `logAction`, `log:action`): tabs, commands of the tabs' context menu (`tab menu: <command>, site <n>/<total> of <list>`), sites and lists added/removed/reordered, Pin, predefined lists, settings, shortcut, bookmark import (add dialog opened/confirmed/cancelled, sources found, source or file read with its number of bookmarks) and export;
 - the browsers' data folders found without bookmarks to read (`bookmarks: <browser> [(<install>)] data folder found, <reason>`: `no profiles.ini`, `no profile in profiles.ini`, `no profile with places.sqlite`, `no profile with Bookmarks`, `only encrypted bookmarks`), so that a browser missing from the import explains itself; and what could not be read in a folder whose other profiles are listed (`bookmarks: <browser> [(<install>)]: profile group cannot be read`); the browser, its kind of installation and the reason only, never the folder nor the profile names;
 - what the Chromium data folders have, so that a missing browser or missing bookmarks can be explained from the log alone (`bookmarks: <browser> [(<install>)]: <note>`): `Local State: <n> profiles[, <n> in folders with other names][, <n> without folder]` (or `no Local State`, `Local State cannot be read (<reason>)`); for each profile, numbered and never named, its bookmark files by the names Chromium gives them, the encrypted ones with their format (`profile 1 of 2: AccountBookmarks, Bookmarks, EncryptedBookmarks2 (v20)`, or `no bookmark files`), a plain file no longer updated (`Bookmarks older than EncryptedBookmarks2`) and a file that cannot be read (`AccountBookmarks cannot be read (invalid JSON)`);
 - the known browsers none of whose data folders exist (`bookmarks: no data folder for Brave, Chrome (program found), …`): `program found` when the browser's executable (or its Snap or Flatpak app folder) is there, so its data is elsewhere (`--user-data-dir`, a portable install); and the browsers whose data folder an administrator moved (`bookmarks: <browser> data folder moved by the UserDataDir policy`, only whether it is set, checked once per session);

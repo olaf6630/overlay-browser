@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { contextMenuItems } = require('../../context-menu');
+const { contextMenuItems, tabMenuItems } = require('../../context-menu');
 const en = require('../../locales/en.json');
 
 const ALL = { canUndo: true, canRedo: true, canCut: true, canCopy: true, canPaste: true, canSelectAll: true };
@@ -59,7 +59,16 @@ test('image: copy image, after the link items', () => {
   assert.deepEqual(keys(contextMenuItems(params({ mediaType: 'image', hasImageContents: false }), site)), ['copy', 'selectAll']);
 });
 
+test('menu of a tab: what needs the page is disabled without it, the current tab is not closed', () => {
+  const enabled = (state) => tabMenuItems(state).filter((i) => i.enabled).map((i) => i.key);
+  assert.deepEqual(keys(tabMenuItems({ loaded: true, shown: false })), ['reload', 'copyLink', '-', 'closePage', 'remove']);
+  assert.deepEqual(enabled({ loaded: true, shown: false }), ['reload', 'copyLink', 'closePage', 'remove']);
+  assert.deepEqual(enabled({ loaded: true, shown: true }), ['reload', 'copyLink', 'remove']);
+  assert.deepEqual(enabled({ loaded: false, shown: false }), ['copyLink', 'remove']);
+});
+
 test('every item has its label', () => {
+  for (const i of tabMenuItems({})) if (i.key) assert.ok(en[`tab.${i.key}`], `tab.${i.key}`);
   const all = contextMenuItems(params({ isEditable: false, mediaType: 'image', hasImageContents: true, linkURL: 'https://a.example/' }), site)
     .concat(contextMenuItems(params({ isEditable: true }), site));
   for (const i of all) if (i.key) assert.ok(en[`edit.${i.key}`], `edit.${i.key}`);
