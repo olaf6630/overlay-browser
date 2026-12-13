@@ -76,7 +76,7 @@ Contents: [Window, shortcut and tray](#window-shortcut-and-tray) · [Site lists]
 
 - In the text fields (`isEditable`; overlay page, site pages and their popups): Undo, Redo, Cut, Copy, Paste, Select All.
 - On text that cannot be edited: Copy and Select All only, anywhere in the site pages and their popups; in the overlay page only on a read-only text field (`formControlType`) or a selection.
-- On a link of the site pages, first Open link in new tab (http(s) only; `site:openNew`: the page asks whether to add it as a new tab of the current list, after the tab it comes from, and does nothing if refused; a tab already on that address is shown instead, `openLinkInNewTab`) and Copy link.
+- On a link of the site pages, first Open link in new tab (http(s) only; `site:openNew`: the page asks whether to add it as a new tab of the current list, after the tab it comes from, and does nothing if refused; a tab already on that address is shown instead, `openLinkInNewTab`), Open link in default browser (http(s) only, `openInSystemBrowser` in `main.js`; not in test mode) and Copy link. The link opens in the system's default browser without confirmation (the confirmation of the links to other applications is for the links opened by the pages), with that browser's own session: logins made in the overlay do not carry over. The overlay is not hidden: with "hide when it loses focus" on it hides when the browser takes the focus, otherwise it stays on top of the browser (hiding it first would give the focus back to the game, which could cover the browser).
 - On an image (`mediaType`, `hasImageContents`): Copy image (`copyImageAt`), after the link items.
 
 ## Permissions and links to other applications

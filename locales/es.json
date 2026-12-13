@@ -14,6 +14,7 @@
   "edit.paste": "Pegar",
   "edit.selectAll": "Seleccionar todo",
   "edit.openLink": "Abrir enlace en una pestaña nueva",
+  "edit.openExternal": "Abrir enlace en el navegador predeterminado",
   "edit.copyLink": "Copiar enlace",
   "edit.copyImage": "Copiar imagen",
 

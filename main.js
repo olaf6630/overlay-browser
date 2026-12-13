@@ -895,7 +895,9 @@ app.on('web-contents-created', (_e, contents) => {
 // overlay page only on a read-only text field (the address of a site's
 // tab) or on a selection, not on its buttons and labels. On a link of the
 // site pages and their popups, first Open link in new tab (the page asks
-// whether to add it as a new tab of the current list: 'site:openNew') and
+// whether to add it as a new tab of the current list: 'site:openNew'), Open
+// link in default browser (openInSystemBrowser, without confirmation: the
+// user chose it; the overlay is not hidden, the browser takes the focus) and
 // Copy link; on an image, Copy image (after the link items when the image
 // is a link).
 // The items act on the page that was clicked (not on the focused window,
@@ -916,6 +918,9 @@ app.on('web-contents-created', (_e, contents) => {
       if (i.action) return { label, enabled: i.enabled, accelerator: i.accelerator, registerAccelerator: false, click: () => contents[i.action]() };
       if (i.key === 'copyImage') return { label, click: () => contents.copyImageAt(params.x, params.y) };
       if (i.key === 'openLink') return { label, click: () => win.webContents.send('site:openNew', i.url, contents.id) };
+      if (i.key === 'openExternal') {
+        return { label, click: () => { log('context menu: link opened in the system browser'); openInSystemBrowser(i.url); } };
+      }
       return { label, click: () => clipboard.writeText(i.url) };   // copyLink
     });
     Menu.buildFromTemplate(template).popup({ window, frame: params.frame, sourceType: params.menuSourceType });

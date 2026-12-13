@@ -87,7 +87,7 @@ The **Home** shows the current list first, then the other ones (click a list to 
 - In the address bar type an address or any text to search for it. In a site's tab, an address of the same site opens in the tab, while another site opens in the **Browse** tab.
 - The **Browse** tab opens any page without adding it to a list. The search engine (Google, Bing, DuckDuckGo, Brave Search, Ecosia, Startpage, or a custom search address with `%s` in place of the searched text) and a start page can be chosen in the Settings.
 - **Pin** turns the open page, with its history, into a new tab of the list. If the page is already one of the list's tabs, that tab is highlighted.
-- Links that a page opens in a new tab open in the list's tab of the same site; if the list has no tab for that site, the overlay asks whether to add it. Right-click a link for **Open link in new tab**.
+- Links that a page opens in a new tab open in the list's tab of the same site; if the list has no tab for that site, the overlay asks whether to add it. Right-click a link for **Open link in new tab**, or **Open link in default browser** to open it in your usual browser (with its own logins).
 - Sign-in windows, such as "Sign in with Google", open in a window over the overlay.
 - The **…** menu, next to the address, has the page zoom (**−**, **+**, click the percentage to return to 100%; also **Ctrl++**, **Ctrl+-** and **Ctrl+0**, with **⌘** on macOS) and **Delete cookies** for the site, to sign out or start over on it.
 

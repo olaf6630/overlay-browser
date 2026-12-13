@@ -5,6 +5,7 @@
 //                                          (contents[action]()), label edit.<key>
 //   { key: 'copyImage' }                   copies the image at the click
 //   { key: 'openLink', url }               asks the page to add it as a tab
+//   { key: 'openExternal', url }           opens it in the system's browser
 //   { key: 'copyLink', url }               copies the address
 //   { type: 'separator' }
 // `overlayPage`: the click is in the overlay's own page (not a site's);
@@ -39,7 +40,7 @@ function contextMenuItems(params, { overlayPage, platform }) {
   const link = page ? params.linkURL : '';
   if (link) {
     items.unshift(
-      ...(/^https?:/i.test(link) ? [{ key: 'openLink', url: link }] : []),
+      ...(/^https?:/i.test(link) ? [{ key: 'openLink', url: link }, { key: 'openExternal', url: link }] : []),
       { key: 'copyLink', url: link },
       { type: 'separator' },
     );
