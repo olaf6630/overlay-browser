@@ -14,6 +14,7 @@
   "edit.paste": "Paste",
   "edit.selectAll": "Select All",
   "edit.openLink": "Open link in new tab",
+  "edit.openExternal": "Open link in default browser",
   "edit.copyLink": "Copy link",
   "edit.copyImage": "Copy image",
 

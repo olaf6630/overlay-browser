@@ -45,7 +45,8 @@ test('context menu of a link: "Open link in new tab" adds it after the tab it co
   await recordMenus(app);
 
   await rightClick(o, start, '#blank');
-  await expect.poll(() => lastMenuLabels(app)).toEqual(['Open link in new tab', 'Copy link', '-', 'Copy', 'Select All']);
+  await expect.poll(() => lastMenuLabels(app))
+    .toEqual(['Open link in new tab', 'Open link in default browser', 'Copy link', '-', 'Copy', 'Select All']);
   await rightClick(o, start, '#name');
   await expect.poll(() => lastMenuLabels(app)).toEqual(['Copy', 'Select All']);
 
@@ -55,6 +56,23 @@ test('context menu of a link: "Open link in new tab" adds it after the tab it co
   await page.locator('#dialog-ok').click();
   await expect(tabs(page)).toHaveText(['Start', 'Linked', 'Last']);
   await expect(tabs(page).nth(1)).toHaveClass(/active/);
+});
+
+test('context menu of a link: "Open link in default browser" opens it there, without asking', async () => {
+  const start = server.url(`/Start?blank=${encodeURIComponent('/Linked')}`);
+  const a = site(start, 'Start');
+  o = await launch({ prefs: { lists: [list(null, [a], { activeTab: a.id })] } });
+  const { page, app } = o;
+  await expect(page.locator('#nav-url')).toHaveValue(start);
+  await recordMenus(app);
+
+  await rightClick(o, start, '#blank');
+  await expect.poll(() => lastMenuLabels(app)).toContain('Open link in default browser');
+  await app.evaluate(() => global.testMenus.at(-1)[1].click());
+  await expect.poll(() => app.evaluate(() => global.overlayTest.openedInBrowser)).toEqual([server.url('/Linked')]);
+  // Neither a dialog nor a new tab in the overlay.
+  await expect(page.locator('#dialog')).toBeHidden();
+  await expect(tabs(page)).toHaveText(['Start']);
 });
 
 test('context menu of the overlay page: only on text fields and selections', async () => {

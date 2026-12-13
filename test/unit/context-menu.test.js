@@ -40,11 +40,14 @@ test('overlay page: only on a read-only field or a selection', () => {
   assert.deepEqual(keys(contextMenuItems(params({ selectionText: 'x', linkURL: 'https://a.example/' }), overlay)), ['copy', 'selectAll']);
 });
 
-test('link of a site page: open in new tab (http(s) only) and copy, first', () => {
+test('link of a site page: open in new tab and in the default browser (http(s) only) and copy, first', () => {
   const items = contextMenuItems(params({ linkURL: 'https://a.example/x' }), site);
-  assert.deepEqual(keys(items), ['openLink', 'copyLink', '-', 'copy', 'selectAll']);
+  assert.deepEqual(keys(items), ['openLink', 'openExternal', 'copyLink', '-', 'copy', 'selectAll']);
   assert.equal(items[0].url, 'https://a.example/x');
+  assert.equal(items[1].url, 'https://a.example/x');
+  assert.deepEqual(keys(contextMenuItems(params({ linkURL: 'http://a.example/' }), site)).slice(0, 2), ['openLink', 'openExternal']);
   assert.deepEqual(keys(contextMenuItems(params({ linkURL: 'mailto:a@example.com' }), site)), ['copyLink', '-', 'copy', 'selectAll']);
+  assert.deepEqual(keys(contextMenuItems(params({ linkURL: 'file:///C:/x' }), site)), ['copyLink', '-', 'copy', 'selectAll']);
   // A link in a text field: the edit commands only.
   assert.deepEqual(keys(contextMenuItems(params({ isEditable: true, linkURL: 'https://a.example/' }), site)),
     ['undo', 'redo', '-', 'cut', 'copy', 'paste', 'selectAll']);
@@ -54,7 +57,7 @@ test('image: copy image, after the link items', () => {
   assert.deepEqual(keys(contextMenuItems(params({ mediaType: 'image', hasImageContents: true }), site)),
     ['copyImage', '-', 'copy', 'selectAll']);
   assert.deepEqual(keys(contextMenuItems(params({ mediaType: 'image', hasImageContents: true, linkURL: 'https://a.example/' }), site)),
-    ['openLink', 'copyLink', '-', 'copyImage', '-', 'copy', 'selectAll']);
+    ['openLink', 'openExternal', 'copyLink', '-', 'copyImage', '-', 'copy', 'selectAll']);
   // Image not loaded: nothing to copy.
   assert.deepEqual(keys(contextMenuItems(params({ mediaType: 'image', hasImageContents: false }), site)), ['copy', 'selectAll']);
 });
