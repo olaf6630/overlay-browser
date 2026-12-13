@@ -12,12 +12,15 @@ Download the file for your system from the [**Releases**](https://github.com/sic
 
 ### Windows
 
-There are two versions, pick one:
+There are three versions, pick one:
 
-- **`Overlay Browser-Setup-x.y.z.exe`** (recommended): installs it on your PC. No administrator rights are needed, and a Start menu shortcut is created.
+- **[Microsoft Store](https://apps.microsoft.com/detail/9P2HSMRSMN7Q)**: installed and updated by the Store, with no security warning on first launch.
+- **`Overlay Browser-Setup-x.y.z.exe`**: installs it on your PC. No administrator rights are needed, and a Start menu shortcut is created.
 - **`Overlay Browser-Portable-x.y.z.exe`**: installs nothing, just run it. It starts up a bit more slowly.
 
-The executable is not digitally signed (signing costs money and this is a project among friends), so on first launch Windows shows a blue SmartScreen warning, *"Windows protected your PC"*. Click **More info**, then **Run anyway**. This only happens the first time. If your antivirus flags the file, it is almost certainly a false positive caused by the missing signature.
+The Store version and the other two keep their sites and settings in different places (see [Preferences and uninstalling](#preferences-and-uninstalling)).
+
+The two executables from the Releases page are not digitally signed (signing costs money and this is a project among friends), so on first launch Windows shows a blue SmartScreen warning, *"Windows protected your PC"*. Click **More info**, then **Run anyway**. This only happens the first time. If your antivirus flags the file, it is almost certainly a false positive caused by the missing signature.
 
 ### Linux
 
