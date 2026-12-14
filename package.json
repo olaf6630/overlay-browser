@@ -121,7 +121,8 @@
         "es-ES",
         "fr-FR",
         "pt-BR",
-        "ru-RU"
+        "ru-RU",
+        "zh-CN"
       ],
       "artifactName": "${productName}-Store-${version}.${ext}"
     }

@@ -24,6 +24,7 @@ const LANGUAGES = {
   fr: { folder: 'fr-FR', accept: 'fr-FR,fr', wiki: 'fr', articles: ['Jeu_vidéo', 'Jeu_vidéo_de_rôle'] },
   pt: { folder: 'pt-BR', accept: 'pt-BR,pt', wiki: 'pt', articles: ['Jogo_eletrônico', 'Jogo_eletrônico_de_RPG'] },
   ru: { folder: 'ru-RU', accept: 'ru-RU,ru', wiki: 'ru', articles: ['Компьютерная_игра', 'Компьютерная_ролевая_игра'] },
+  'zh-Hans': { folder: 'zh-CN', accept: 'zh-CN,zh', wiki: 'zh', articles: ['电子游戏', '电子角色扮演游戏'] },
 };
 
 const SIZE = { width: 1366, height: 768 };
