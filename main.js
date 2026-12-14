@@ -12,6 +12,7 @@ const { userDataDir, seedDevData } = require('./data-dir');
 const { permissionDecision, permissionGranted, linkScheme, requestingHost } = require('./permissions');
 const { shownFileName, isRunnableFile } = require('./downloads');
 const { PAGE_SCHEME, PAGE_URL, pageFile } = require('./overlay-page');
+const { matchLanguage } = require('./languages');
 const crypto = require('crypto');
 
 platform.configureApp(app);
@@ -186,17 +187,8 @@ const locales = (() => {
   return out;
 })();
 
-// First system language available in the app (exact tag, e.g. "pt-BR", then
-// the base language, e.g. "pt"); English if none is available.
-function systemLanguage() {
-  for (const tag of app.getPreferredSystemLanguages()) {
-    const exact = Object.keys(locales).find((code) => code.toLowerCase() === tag.toLowerCase());
-    if (exact) return exact;
-    const base = tag.split('-')[0].toLowerCase();
-    if (locales[base]) return base;
-  }
-  return FALLBACK_LANGUAGE;
-}
+// First system language available in the app (languages.js); English if none is.
+const systemLanguage = () => matchLanguage(app.getPreferredSystemLanguages(), Object.keys(locales), FALLBACK_LANGUAGE);
 
 const isLanguageSetting = (v) => v === 'system' || Object.hasOwn(locales, v);
 

@@ -49,6 +49,7 @@
       "data-dir.js",
       "downloads.js",
       "overlay-page.js",
+      "languages.js",
       "platform/**/*",
       "index.html",
       "index.js",
