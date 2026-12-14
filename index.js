@@ -513,8 +513,11 @@ function dropZone(e) {
   if (!(target instanceof Element) || target.closest('input, textarea, select, [contenteditable]')) return null;
   const zone = target.closest('#home, #browse-empty');
   if (!zone || zone.hidden || (zone === home && active !== null)) return null;
+  // Not refused when it also has files: Firefox drags a link with a file
+  // too (an internet shortcut, for a drop on the desktop). A dragged file
+  // alone has no address (Windows) or a file: one, refused at the drop.
   const types = e.dataTransfer?.types ?? [];
-  if (types.includes('Files') || !(types.includes('text/uri-list') || types.includes('text/plain'))) return null;
+  if (!(types.includes('text/uri-list') || types.includes('text/plain'))) return null;
   return zone;
 }
 let dropOver = null;   // zone highlighted while a link is dragged over it

@@ -63,7 +63,7 @@ The fixed tab `HOME` (`#home-btn`, star icon), named Bookmarks in the UI.
 ## Links dropped on the overlay's pages
 
 - A link dragged from another application (a browser) onto the overlay's own pages is handled by the page (`dragover`/`drop` in `index.js`), never as a navigation of the window.
-- Only an http(s) address with its scheme (`droppedUrl` in `urls.js`): the first address of `text/uri-list`, or else `text/plain`. Files, other schemes (`file:`, `javascript:`…) and plain text that is not an address are ignored.
+- Only an http(s) address with its scheme (`droppedUrl` in `urls.js`): the first address of `text/uri-list`, or else `text/plain`. Files, other schemes (`file:`, `javascript:`…) and plain text that is not an address are ignored. A drag that has both an address and a file is taken: Firefox drags a link with an internet shortcut file too (on Windows); a file alone is not.
 - Empty page of the Browse tab: the address opens there, as if typed in the address bar. Its text says so ("You can also drag an address here…", `browse.dropHint`).
 - Bookmarks page: an address that is already a bookmark of the current list (`pageMatch`) opens its tab; otherwise the user is asked whether to add it to the current list (`openDialog.newTab`, as "Open in new tab"), and the Bookmarks page stays (`dropOnHome`).
 - While a link is dragged over one of these pages, it is highlighted (`.drop-over`).

@@ -46,6 +46,15 @@ test('a link dropped on the empty Browse tab opens there', async () => {
   await expect(page.locator('.drop-over')).toHaveCount(0);
 });
 
+test('a link dragged with a file, as from Firefox, is taken too', async () => {
+  o = await launch();
+  const { page } = o;
+  await page.locator('#browse-btn').click();
+  const url = server.url('/FromFirefox');
+  expect(await drop(page, '#browse-empty', { data: { 'text/uri-list': url }, file: true })).toBe(true);
+  expect(await o.inSite(url, (d) => d.title)).toBe('FromFirefox');
+});
+
 test('a link dropped on the Bookmarks page is added to the current list after a confirmation', async () => {
   const known = server.url('/Known');
   o = await launch({ prefs: { lists: [list(null, [site(known, 'Known')])] } });
