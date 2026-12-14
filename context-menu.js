@@ -53,8 +53,9 @@ function contextMenuItems(params, { overlayPage, platform }) {
 // `loaded`: the tab has its page open; `shown`: it is the current tab,
 // whose page cannot be closed. `browse`: the Browse tab, always present and
 // without an address of its own: only the commands on its page, whose
-// address may be missing (`hasAddress`).
-function tabMenuItems({ loaded, shown, browse, hasAddress }) {
+// address may be missing (`hasAddress`). `otherLists`: there are lists other
+// than the tab's, which its bookmark can be added to.
+function tabMenuItems({ loaded, shown, browse, hasAddress, otherLists }) {
   if (browse) {
     return [
       { key: 'reload', enabled: !!loaded },
@@ -67,6 +68,7 @@ function tabMenuItems({ loaded, shown, browse, hasAddress }) {
     { key: 'openExternal', enabled: true },
     { key: 'copyLink', enabled: true },
     { type: 'separator' },
+    { key: 'copyTo', enabled: !!otherLists },
     { key: 'closePage', enabled: !!loaded && !shown },
     { key: 'remove', enabled: true },
   ];

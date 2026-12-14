@@ -21,6 +21,7 @@
   "tab.reload": "Neu laden",
   "tab.openExternal": "Im Standardbrowser öffnen",
   "tab.copyLink": "Adresse kopieren",
+  "tab.copyTo": "Zu einer anderen Liste hinzufügen…",
   "tab.closePage": "Speicher freigeben",
   "tab.remove": "Lesezeichen entfernen",
 
@@ -101,6 +102,10 @@
   "preset.dismiss": "Nein, danke",
 
   "site.edit": "Bearbeiten",
+  "site.copyToCurrent": "Zur Liste in Verwendung hinzufügen",
+  "site.copyToCurrentTitle": "Dieses Lesezeichen zu „{name}“ hinzufügen, der Liste in Verwendung",
+  "site.inCurrent": "Bereits in der Liste in Verwendung",
+  "site.confirmCopy": "„{name}“ zu „{list}“ hinzufügen, der Liste in Verwendung?",
   "site.remove": "Lesezeichen entfernen",
   "site.removeInRow": "Entfernen",
   "site.save": "Speichern",
@@ -150,6 +155,9 @@
   "exportDialog.other": "{count} Lesezeichen exportieren",
   "exportDialog.empty": "Keine Lesezeichen zum Exportieren.",
   "exportDialog.error": "Die Datei kann nicht gespeichert werden.",
+  "copyDialog.message": "„{name}“ zur Liste hinzufügen:",
+  "copyDialog.ok": "Hinzufügen",
+  "copyDialog.already": "bereits in der Liste",
 
   "dialog.ok": "OK",
   "dialog.cancel": "Abbrechen",

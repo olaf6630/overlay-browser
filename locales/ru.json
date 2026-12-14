@@ -21,6 +21,7 @@
   "tab.reload": "Обновить",
   "tab.openExternal": "Открыть в браузере по умолчанию",
   "tab.copyLink": "Копировать адрес",
+  "tab.copyTo": "Добавить в другой список…",
   "tab.closePage": "Освободить память",
   "tab.remove": "Удалить закладку",
 
@@ -101,6 +102,10 @@
   "preset.dismiss": "Нет, спасибо",
 
   "site.edit": "Изменить",
+  "site.copyToCurrent": "Добавить в используемый список",
+  "site.copyToCurrentTitle": "Добавить эту закладку в «{name}», используемый список",
+  "site.inCurrent": "Уже есть в используемом списке",
+  "site.confirmCopy": "Добавить «{name}» в «{list}», используемый список?",
   "site.remove": "Удалить закладку",
   "site.removeInRow": "Удалить",
   "site.save": "Сохранить",
@@ -150,6 +155,9 @@
   "exportDialog.other": "Экспортировать закладки: {count}",
   "exportDialog.empty": "Нет закладок для экспорта.",
   "exportDialog.error": "Не удалось сохранить файл.",
+  "copyDialog.message": "Добавить «{name}» в список:",
+  "copyDialog.ok": "Добавить",
+  "copyDialog.already": "уже есть в списке",
 
   "dialog.ok": "ОК",
   "dialog.cancel": "Отмена",

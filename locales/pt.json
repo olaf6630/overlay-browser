@@ -21,6 +21,7 @@
   "tab.reload": "Recarregar",
   "tab.openExternal": "Abrir no navegador padrão",
   "tab.copyLink": "Copiar endereço",
+  "tab.copyTo": "Adicionar a outra lista…",
   "tab.closePage": "Liberar memória",
   "tab.remove": "Remover favorito",
 
@@ -101,6 +102,10 @@
   "preset.dismiss": "Não, obrigado",
 
   "site.edit": "Editar",
+  "site.copyToCurrent": "Adicionar à lista em uso",
+  "site.copyToCurrentTitle": "Adicionar este favorito a “{name}”, a lista em uso",
+  "site.inCurrent": "Já está na lista em uso",
+  "site.confirmCopy": "Adicionar “{name}” a “{list}”, a lista em uso?",
   "site.remove": "Remover favorito",
   "site.removeInRow": "Remover",
   "site.save": "Salvar",
@@ -150,6 +155,9 @@
   "exportDialog.other": "Exportar {count} favoritos",
   "exportDialog.empty": "Nenhum favorito para exportar.",
   "exportDialog.error": "Não é possível salvar o arquivo.",
+  "copyDialog.message": "Adicionar “{name}” à lista:",
+  "copyDialog.ok": "Adicionar",
+  "copyDialog.already": "já está na lista",
 
   "dialog.ok": "OK",
   "dialog.cancel": "Cancelar",

@@ -21,6 +21,7 @@
   "tab.reload": "Reload",
   "tab.openExternal": "Open in default browser",
   "tab.copyLink": "Copy address",
+  "tab.copyTo": "Add to another list…",
   "tab.closePage": "Free memory",
   "tab.remove": "Remove bookmark",
 
@@ -101,6 +102,10 @@
   "preset.dismiss": "No, thanks",
 
   "site.edit": "Edit",
+  "site.copyToCurrent": "Add to the list in use",
+  "site.copyToCurrentTitle": "Add this bookmark to \"{name}\", the list in use",
+  "site.inCurrent": "Already in the list in use",
+  "site.confirmCopy": "Add \"{name}\" to \"{list}\", the list in use?",
   "site.remove": "Remove bookmark",
   "site.removeInRow": "Remove",
   "site.save": "Save",
@@ -150,6 +155,9 @@
   "exportDialog.other": "Export {count} bookmarks",
   "exportDialog.empty": "No bookmarks to export.",
   "exportDialog.error": "Cannot save the file.",
+  "copyDialog.message": "Add \"{name}\" to the list:",
+  "copyDialog.ok": "Add",
+  "copyDialog.already": "already in the list",
 
   "dialog.ok": "OK",
   "dialog.cancel": "Cancel",

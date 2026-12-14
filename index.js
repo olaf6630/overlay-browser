@@ -957,6 +957,7 @@ async function openTabMenu(id, keyboard) {
     loaded: webviews.has(id),
     shown: id === active,
     browse,
+    otherLists: !browse && copyTargets(id).length > 0,
     url: browse ? pageUrl : site,
     pageUrl,
     at: keyboard ? { x: left, y: bottom } : null,
@@ -966,6 +967,9 @@ async function openTabMenu(id, keyboard) {
   logAction(`tab menu: ${command}, ${tabRef(id)}`);
   if (command === 'reload') {
     try { webviews.get(id)?.reload(); } catch { /* not ready yet: it is loading */ }
+  } else if (command === 'copyTo') {
+    await copyToList(id);
+    if (keyboard) focusTab(id);
   } else if (command === 'closePage') {
     closePages([id]);
   } else if (command === 'remove') {
@@ -1003,8 +1007,21 @@ function siteRow(l, site, isCurrent) {
       showError();
       renderHome();
     });
+    // The buttons on a line of their own below the name and address, on
+    // the right: the name has the whole width.
+    const actions = el('div', 'actions');
+    row.classList.add('with-actions');
+    row.append(info, actions);
+    // The other lists' bookmarks can be added to the one in use.
+    if (!isCurrent) {
+      const cur = currentList();
+      const copy = button(t('site.copyToCurrent'), () => confirmCopyToCurrent(site));
+      copy.disabled = hasUrl(cur, site.url);
+      copy.title = copy.disabled ? t('site.inCurrent') : t('site.copyToCurrentTitle', { name: listName(cur) });
+      actions.append(copy);
+    }
     // In the bookmark's own row "Remove" is enough (site.removeInRow).
-    row.append(info, edit, button(t('site.removeInRow'), () => confirmRemove(site.id)));
+    actions.append(edit, button(t('site.removeInRow'), () => confirmRemove(site.id)));
     makeSortable(row, '.site', 'y', home, (ids) => reorderSites(l, ids));
   }
   return row;
@@ -1170,6 +1187,39 @@ function addSites(l, entries) {
   render();
   for (const site of added) if (!site.title) resolveTitle(site);
   return added;
+}
+
+// Whether a list has a bookmark with this (normalized) address.
+function hasUrl(l, url) { return l.sites.some((s) => s.url === url); }
+
+// Adds a copy of a bookmark at the end of another list (a new one is
+// created): its address, name and icon, so that they show at once; not
+// its page nor its history, its tab opens on the bookmark's address.
+// Returns the copy, or null if the list already has the address.
+function copySite(site, l) {
+  if (!findSite(site.id) || hasUrl(l, site.url)) return null;
+  const copy = { id: crypto.randomUUID(), url: site.url, title: site.title ?? null };
+  if (site.icon) Object.assign(copy, { icon: site.icon, iconSrc: site.iconSrc });
+  const from = siteRef(site.id);
+  materialize(l).sites.push(copy);
+  logAction(`site copied: ${from} to ${listRef(l)}`);
+  save();
+  render();
+  if (!copy.title) resolveTitle(copy);
+  return copy;
+}
+
+// "Add" in a row of another list on the Home: the copy goes to the list
+// in use, after a confirmation.
+async function confirmCopyToCurrent(site) {
+  const cur = currentList();
+  const ok = await openDialog({
+    message: t('site.confirmCopy', { name: siteName(site), list: listName(cur) }),
+    okLabel: t('copyDialog.ok'),
+  });
+  // Meanwhile the list in use may have changed.
+  if (!ok || listKey(currentList()) !== listKey(cur)) { logAction(`copy of ${siteRef(site.id)} cancelled`); return; }
+  copySite(site, currentList());
 }
 
 function updateSite(id, raw) {
@@ -1842,6 +1892,89 @@ function openAddDialog(tab, { home = false } = {}) {
 }
 $('add-cancel').onclick = () => closeDialog?.(null);
 addDialog.addEventListener('mousedown', (e) => { if (e.target === addDialog) closeDialog?.(null); });
+
+// ---------- add to another list ----------
+//
+// "Add to another list..." in the menu of a bookmark's tab: the lists other
+// than the bookmark's, as on the Home, one to choose; those that already
+// have its address cannot be chosen. A new list (an application's, with no
+// bookmarks yet) is not offered.
+
+const copyDialog = $('copy-dialog'), copyForm = $('copy-form'), copyOk = $('copy-ok');
+function copyTargets(id) { return lists.filter((l) => l !== listOfSite(id)); }
+
+// The lists are the options of a listbox, one selected (the first one that
+// can be chosen, at first): click or arrows to select, double click or
+// Enter to confirm.
+function openCopyDialog(site) {
+  closeDialog?.(null);   // one dialog at a time
+  const targets = copyTargets(site.id);
+  const box = $('copy-lists');
+  $('copy-msg').textContent = t('copyDialog.message', { name: siteName(site) });
+  const options = targets.map((l, i) => {
+    const has = hasUrl(l, site.url);
+    const option = el('div', 'copy-list');
+    option.id = `copy-option-${i}`;
+    option.setAttribute('role', 'option');
+    option.setAttribute('aria-selected', 'false');
+    if (has) option.setAttribute('aria-disabled', 'true');
+    const name = el('span', 'name', listName(l));
+    name.title = listName(l);
+    option.append(name);
+    if (has) option.append(el('span', 'detail', t('copyDialog.already')));
+    return option;
+  });
+  box.replaceChildren(...options);
+  const enabled = options.filter((o) => !o.hasAttribute('aria-disabled'));
+  let selected = null;
+  const select = (option) => {
+    if (!option || option.hasAttribute('aria-disabled')) return;
+    selected?.setAttribute('aria-selected', 'false');
+    selected = option;
+    option.setAttribute('aria-selected', 'true');
+    box.setAttribute('aria-activedescendant', option.id);
+    option.scrollIntoView({ block: 'nearest' });
+  };
+  box.removeAttribute('aria-activedescendant');
+  select(enabled[0]);
+  copyOk.disabled = !selected;
+  box.tabIndex = enabled.length ? 0 : -1;
+  box.onmousedown = (e) => select(e.target.closest('[role="option"]'));
+  box.ondblclick = (e) => { if (selected && e.target.closest('[role="option"]') === selected) copyForm.requestSubmit(); };
+  box.onkeydown = (e) => {
+    const at = enabled.indexOf(selected);
+    const to = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: enabled.length - 1 }[e.key];
+    if (to !== undefined) { e.preventDefault(); select(enabled[Math.max(0, Math.min(enabled.length - 1, to))]); }
+    else if (e.key === 'Enter') { e.preventDefault(); copyForm.requestSubmit(); }
+  };
+  copyDialog.hidden = false;
+  setTimeout(() => (selected ? box : $('copy-cancel')).focus());
+
+  return new Promise((resolve) => {
+    closeDialog = (result) => {
+      closeDialog = null;
+      copyDialog.hidden = true;
+      copyForm.onsubmit = null;
+      box.replaceChildren();
+      resolve(result || null);
+    };
+    copyForm.onsubmit = (e) => {
+      e.preventDefault();
+      if (selected) closeDialog(targets[options.indexOf(selected)]);
+    };
+  });
+}
+$('copy-cancel').onclick = () => closeDialog?.(null);
+copyDialog.addEventListener('mousedown', (e) => { if (e.target === copyDialog) closeDialog?.(null); });
+
+async function copyToList(id) {
+  const site = findSite(id);
+  if (!site) return;
+  const l = await openCopyDialog(site);
+  // Meanwhile the bookmark or the list may have been removed.
+  if (!l || !lists.includes(l)) { logAction(`copy of ${siteRef(id)} cancelled`); return; }
+  copySite(site, l);
+}
 
 // ---------- export ----------
 //

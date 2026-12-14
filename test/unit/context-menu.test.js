@@ -64,10 +64,17 @@ test('image: copy image, after the link items', () => {
 
 test('menu of a tab: what needs the page is disabled without it, the current tab is not closed', () => {
   const enabled = (state) => tabMenuItems(state).filter((i) => i.enabled).map((i) => i.key);
-  assert.deepEqual(keys(tabMenuItems({ loaded: true, shown: false })), ['reload', 'openExternal', 'copyLink', '-', 'closePage', 'remove']);
+  assert.deepEqual(keys(tabMenuItems({ loaded: true, shown: false })), ['reload', 'openExternal', 'copyLink', '-', 'copyTo', 'closePage', 'remove']);
   assert.deepEqual(enabled({ loaded: true, shown: false }), ['reload', 'openExternal', 'copyLink', 'closePage', 'remove']);
   assert.deepEqual(enabled({ loaded: true, shown: true }), ['reload', 'openExternal', 'copyLink', 'remove']);
   assert.deepEqual(enabled({ loaded: false, shown: false }), ['openExternal', 'copyLink', 'remove']);
+});
+
+test('menu of a tab: "Add to another list" only when there is another list', () => {
+  const copyTo = (state) => tabMenuItems(state).find((i) => i.key === 'copyTo').enabled;
+  assert.equal(copyTo({ loaded: true, otherLists: true }), true);
+  assert.equal(copyTo({ loaded: true, otherLists: false }), false);
+  assert.equal(copyTo({ loaded: true }), false);
 });
 
 test('menu of the Browse tab: only the commands on its page', () => {

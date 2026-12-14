@@ -30,7 +30,8 @@ The fixed tab `HOME` (`#home-btn`, star icon), named Bookmarks in the UI.
 
 - At its top (`#home-info`): the logo (`assets/logo.png`: the icon's symbols without the tile) and the app name, below them the version (`app.getVersion()` sent by `main.js`) and the newer version if any (`#app-update`), at the right end the About button (`#about-btn`).
 - Below it, a line telling what the lists are (`#lists-desc`, `home.listsDesc`): one per application the overlay is shown over; when there are other lists, also how to choose one (`home.listsUse`, with the label of "Use").
-- Then all lists: the one in use first, others collapsible; edit sites, use a list, remove a list. Site rows reordered by dragging (`makeSortable`).
+- Then all lists: the one in use first, others collapsible; edit sites, use a list, remove a list. Site rows reordered by dragging (`makeSortable`). In a site row the buttons are on a line of their own below the name and address, on the right (`.actions`), so that the name has the whole width; the row's buttons have a smaller text (13px) than the name.
+- In the site rows of the other lists, "Add to the list in use" (`site.copyToCurrent`, its tooltip names the current list) copies the site to the end of the current list after a confirmation naming the site and the list (`confirmCopyToCurrent`), creating the list if still new (`copySite`, see [Copying a site to another list](#copying-a-site-to-another-list)); disabled, with "Already in the list in use" as its tooltip, when the current list has its address.
 - At the end, the Import and export section: "Import bookmarks…" and "Export bookmarks…" (see [Bookmarks](#bookmarks-import-and-export)); ready-made lists offered on this page when enabled (see [Ready-made lists](#ready-made-lists)).
 - About dialog (`#about-dialog`, `openAboutDialog`): logo, name, version and newer version, description, versions of Electron/Chromium/Node and the system (`state.about`, `aboutInfo`); links to the project, to report a problem, to this version's release notes and to the license, opened by `main.js` in the system browser by name (`about:open`, `ABOUT_LINKS` under `REPO_URL`; not in test mode, only logged); copyright; "Copy information" (`about:copy`: `aboutText`, versions and system in English for a bug report, copied by `main.js`).
 
@@ -41,6 +42,7 @@ The fixed tab `HOME` (`#home-btn`, star icon), named Bookmarks in the UI.
   - Reload: the tab's page; disabled when it is not loaded.
   - Open in default browser (`openExternal`): the page's current address, the last one visited when the page was closed to free memory, the site's when it was never opened or the address is not http(s) (`tabPageUrl` in `urls.js`). Always enabled, without confirmation; the page is not loaded in the overlay and the current tab does not change. Opened by `main.js` (`openInSystemBrowser`; not in test mode), with the browser's own session: logins made in the overlay do not carry over.
   - Copy address: the site's address (`site.url`), not the page's current one; copied by `main.js`.
+  - Add to another list…: a dialog (`#copy-dialog`, `openCopyDialog`) with the lists other than the tab's (`copyTargets`; an application's list still new is not one of them) in a list to choose from (`role="listbox"`, of fixed height, scrolled when the lists are many), the first one that can be chosen selected at first; selected by click or with the arrows, Home and End, confirmed by double click, Enter or the button; the lists that already have the address are shown disabled, "already in the list". The site is copied there (`copySite`), the tabs do not change. Disabled when there is no other list (`otherLists` sent with `tab:menu`).
   - Free memory: as "Free memory" in the Settings (`closePages`); disabled on the current tab and when the page is not loaded.
   - Remove bookmark: as the × and the middle click, with the same confirmation.
 - The overlay does not hide on blur while this menu is open (`tabMenu`): when it closes the focus comes back if a command was chosen, otherwise the blur counts. After "Open in default browser" the focus is left to the browser and the blur counts: the overlay hides only with "hide when it loses focus" on, otherwise it stays on top of the browser. Hiding the overlay closes the menu.
@@ -50,6 +52,13 @@ The fixed tab `HOME` (`#home-btn`, star icon), named Bookmarks in the UI.
 - Favicon: shown with the same rule (`page-favicon-updated`, `setSiteIcon`), downloaded by `main.js` (`site:icon`, `fetchIcon`: the overlay page is cross-site for the site, so `Cross-Origin-Resource-Policy` or hotlink protection would block an `<img>` there) and kept in the prefs as a data: URL (`site.icon`, its address in `site.iconSrc`), reset when the address changes, taken over by "Add to bookmarks".
 - The address field is editable: an address on the host of the tab's page (`sameHost`: ignoring http/https and `www.`) opens in the tab; one on another host (or a search) opens in the Browse tab after a confirmation, the site's tab keeping its page (`openInSiteTab`).
 - "Add to bookmarks" is also available, but disabled on the tab's own address (see [Browse tab](#browse-tab)).
+
+### Copying a site to another list
+
+- Copy only, no move: to move a site, copy it, then remove it from its list (with its confirmation).
+- The copy (`copySite`) is a new site at the end of the target list with the site's address (`site.url`, not the page's current one), its name and its favicon (`title`, `icon`, `iconSrc`), shown at once without fetching them again. Not the page nor its history: the new tab opens the site's address when first opened.
+- A list that already has the address (same normalized `url`, `hasUrl`, as `addSites`) cannot be chosen.
+- The Browse tab's page cannot be added to another list (only to the current one, "Add to bookmarks").
 
 ## Browse tab
 
