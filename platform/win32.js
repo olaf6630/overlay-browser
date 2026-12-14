@@ -552,6 +552,7 @@ module.exports = win32 ? {
   features: { keyboardHook: true, focusRestore: true, edgeSnap: true, appDetect: true },
   opacity: 'native',
   init(w) {
+    generic.init(w);
     win = w;
     trackSnap();
   },

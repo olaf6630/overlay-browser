@@ -2,7 +2,7 @@
 // dedicated module, and as the base the other modules extend.
 // See index.js for the interface.
 
-const { nativeImage } = require('electron');
+const { Menu, nativeImage } = require('electron');
 
 module.exports = {
   id: 'generic',
@@ -18,7 +18,14 @@ module.exports = {
   // A bare F10 is too easy to press by mistake, and often bound in games.
   defaultShortcut: 'Super+F10',
   configureApp() {},
-  init() {},
+  // No application menu: the window has no frame, so Electron's default
+  // menu is never shown, but its shortcuts would work (Ctrl+W closes the
+  // overlay and the app, Ctrl+R reloads its page, Ctrl+Shift+I opens the
+  // developer tools...), easy to press by mistake while playing. Text
+  // fields keep their shortcuts (copy, paste, undo...) without a menu.
+  init() {
+    Menu.setApplicationMenu(null);
+  },
   // The 16 px icon (simplified drawing) at normal density, the 32 px one at
   // high density: the system picks the representation for its scale.
   trayImage(small, large) {
