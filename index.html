@@ -227,6 +227,17 @@
     </form>
   </div>
 
+  <div id="copy-dialog" class="modal" hidden>
+    <form class="box" id="copy-form">
+      <div class="dialog-msg" id="copy-msg"></div>
+      <div id="copy-lists" role="listbox" aria-labelledby="copy-msg"></div>
+      <div class="buttons">
+        <button type="button" id="copy-cancel" data-i18n="dialog.cancel"></button>
+        <button type="submit" id="copy-ok" class="primary" data-i18n="copyDialog.ok"></button>
+      </div>
+    </form>
+  </div>
+
   <div id="add-dialog" class="modal" hidden>
     <form class="box" id="add-form">
       <div class="dialog-tabs" id="add-tabs" role="tablist">

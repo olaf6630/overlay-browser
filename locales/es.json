@@ -21,6 +21,7 @@
   "tab.reload": "Recargar",
   "tab.openExternal": "Abrir en el navegador predeterminado",
   "tab.copyLink": "Copiar dirección",
+  "tab.copyTo": "Añadir a otra lista…",
   "tab.closePage": "Liberar memoria",
   "tab.remove": "Quitar marcador",
 
@@ -101,6 +102,10 @@
   "preset.dismiss": "No, gracias",
 
   "site.edit": "Editar",
+  "site.copyToCurrent": "Añadir a la lista en uso",
+  "site.copyToCurrentTitle": "Añadir este marcador a «{name}», la lista en uso",
+  "site.inCurrent": "Ya está en la lista en uso",
+  "site.confirmCopy": "¿Añadir «{name}» a «{list}», la lista en uso?",
   "site.remove": "Quitar marcador",
   "site.removeInRow": "Quitar",
   "site.save": "Guardar",
@@ -150,6 +155,9 @@
   "exportDialog.other": "Exportar {count} marcadores",
   "exportDialog.empty": "No hay marcadores para exportar.",
   "exportDialog.error": "No se puede guardar el archivo.",
+  "copyDialog.message": "Añadir «{name}» a la lista:",
+  "copyDialog.ok": "Añadir",
+  "copyDialog.already": "ya está en la lista",
 
   "dialog.ok": "Aceptar",
   "dialog.cancel": "Cancelar",

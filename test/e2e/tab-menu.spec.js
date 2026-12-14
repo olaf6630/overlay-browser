@@ -51,18 +51,18 @@ async function start(prefs = {}) {
 test('items enabled according to the tab\'s page', async () => {
   const { page, app, b } = await start();
   await tabs(page).nth(0).click({ button: 'right' });
-  expect(await menuItems(app, 1)).toEqual(['Reload', 'Open in default browser', 'Copy address', '-', '(Free memory)', 'Remove bookmark']);
+  expect(await menuItems(app, 1)).toEqual(['Reload', 'Open in default browser', 'Copy address', '-', '(Add to another list…)', '(Free memory)', 'Remove bookmark']);
   await choose(app, null);
   // Never opened, and the right click does not open it.
   await tabs(page).nth(1).click({ button: 'right' });
-  expect(await menuItems(app, 2)).toEqual(['(Reload)', 'Open in default browser', 'Copy address', '-', '(Free memory)', 'Remove bookmark']);
+  expect(await menuItems(app, 2)).toEqual(['(Reload)', 'Open in default browser', 'Copy address', '-', '(Add to another list…)', '(Free memory)', 'Remove bookmark']);
   await choose(app, null);
   await expect(tabs(page).nth(0)).toHaveClass(/active/);
   // Open and not the current one.
   await tabs(page).nth(1).click();
   await o.inSite(b.url, (d) => d.title);
   await tabs(page).nth(0).click({ button: 'right' });
-  expect(await menuItems(app, 3)).toEqual(['Reload', 'Open in default browser', 'Copy address', '-', 'Free memory', 'Remove bookmark']);
+  expect(await menuItems(app, 3)).toEqual(['Reload', 'Open in default browser', 'Copy address', '-', '(Add to another list…)', 'Free memory', 'Remove bookmark']);
   await choose(app, null);
   // Not on the fixed tabs. On macOS a right click selects the word under
   // the pointer, and a selection has its own menu: only those of the tabs
@@ -204,6 +204,100 @@ test('menu of the Browse tab: its page\'s current address', async () => {
   expect(log()).not.toContain(server.base);
 });
 
+test('Add to another list: a copy of the bookmark in the list chosen, not where it is already', async () => {
+  const icon = 'data:image/png;base64,iVBORw0KGgo=';
+  const a = { ...site(server.url('/A'), 'A'), icon, iconSrc: server.url('/A/icon.png') };
+  const b = site(server.url('/B'), 'B');
+  const game = list({ exe: 'game' }, [site(server.url('/A'), 'A in game')], { name: 'Game' });
+  const other = list({ exe: 'other' }, [], { name: 'Other' });
+  o = await launch({ prefs: { lists: [list(null, [a, b], { activeTab: b.id }), game, other] } });
+  const { page, app } = o;
+  await o.inSite(b.url, (d) => d.title);
+  await recordMenus(app);
+  const options = page.locator('#copy-lists [role="option"]');
+
+  // Cancelled: nothing changes.
+  await tabs(page).nth(0).click({ button: 'right' });
+  // A never opened: Reload and Free memory disabled.
+  expect(await menuItems(app, 1)).toEqual(['(Reload)', 'Open in default browser', 'Copy address', '-', 'Add to another list…', '(Free memory)', 'Remove bookmark']);
+  await choose(app, 'Add to another list…');
+  await expect(page.locator('#copy-dialog')).toBeVisible();
+  await expect(page.locator('#copy-msg')).toHaveText('Add "A" to the list:');
+  // The other lists; Game already has the address.
+  await expect(options).toHaveText(['Gamealready in the list', 'Other']);
+  await expect(options.nth(0)).toHaveAttribute('aria-disabled', 'true');
+  await expect(options.nth(1)).toHaveAttribute('aria-selected', 'true');
+  // Not selectable, by click or with the arrows.
+  await options.nth(0).click({ force: true });   // Playwright does not click a disabled one by itself
+  await expect(options.nth(1)).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('#copy-lists')).toBeFocused();
+  await page.keyboard.press('ArrowUp');
+  await expect(options.nth(0)).toHaveAttribute('aria-selected', 'false');
+  await expect(options.nth(1)).toHaveAttribute('aria-selected', 'true');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#copy-dialog')).toBeHidden();
+
+  await tabs(page).nth(0).click({ button: 'right' });
+  await menuItems(app, 2);
+  await choose(app, 'Add to another list…');
+  // Enter confirms.
+  await expect(page.locator('#copy-lists')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#copy-dialog')).toBeHidden();
+  // Address, name and icon; the tabs of the list in use stay as they are.
+  const sitesOf = (id) => o.savedPrefs().lists.find((l) => l.id === id).sites;
+  await expect.poll(() => sitesOf(other.id).length).toBe(1);
+  const [copy] = sitesOf(other.id);
+  expect(copy).toMatchObject({ url: a.url, title: 'A', icon, iconSrc: a.iconSrc });
+  expect(copy.id).not.toBe(a.id);
+  expect(sitesOf(game.id)).toHaveLength(1);
+  await expect(tabs(page)).toHaveText(['A', 'B']);
+  await expect(tabs(page).nth(1)).toHaveClass(/active/);
+
+  // Now in every other list: nothing to choose.
+  await tabs(page).nth(0).click({ button: 'right' });
+  await menuItems(app, 3);
+  await choose(app, 'Add to another list…');
+  await expect(page.locator('#copy-lists [aria-disabled="true"]')).toHaveCount(2);
+  await expect(page.locator('#copy-lists [aria-selected="true"]')).toHaveCount(0);
+  await expect(page.locator('#copy-ok')).toBeDisabled();
+  await page.locator('#copy-cancel').click();
+
+  const log = () => require('fs').readFileSync(require('path').join(o.dir, 'overlay.log'), 'utf8');
+  await expect.poll(log).toContain('site copied: site 1/2 of general list to list of other');
+  expect(log()).toContain('copy of site 1/2 of general list cancelled');
+  expect(log()).not.toContain(server.base);
+});
+
+test('Add to another list: many lists scroll in the dialog; double click chooses', async () => {
+  const a = site(server.url('/A'), 'A');
+  const others = Array.from({ length: 30 }, (_, i) => list({ exe: `game${i}` }, [], { name: `Game ${i}` }));
+  o = await launch({ prefs: { lists: [list(null, [a], { activeTab: a.id }), ...others] } });
+  const { page, app } = o;
+  await o.inSite(a.url, (d) => d.title);
+  await recordMenus(app);
+  await tabs(page).nth(0).click({ button: 'right' });
+  await menuItems(app, 1);
+  await choose(app, 'Add to another list…');
+  const box = page.locator('#copy-lists');
+  await expect(box.locator('[role="option"]')).toHaveCount(30);
+  expect(await box.evaluate((b) => b.scrollHeight > b.clientHeight)).toBe(true);
+  // The selection follows the keyboard into view.
+  await page.keyboard.press('End');
+  const last = box.locator('[role="option"]').last();
+  await expect(last).toHaveAttribute('aria-selected', 'true');
+  await expect(last).toBeInViewport();
+  await box.locator('[role="option"]', { hasText: 'Game 28' }).dblclick();
+  await expect(page.locator('#copy-dialog')).toBeHidden();
+  await expect.poll(() => o.savedPrefs().lists.find((l) => l.id === others[28].id).sites.map((s) => s.url)).toEqual([a.url]);
+});
+
+test('Add to another list: disabled when there is no other list', async () => {
+  const { page, app } = await start();
+  await tabs(page).nth(0).click({ button: 'right' });
+  expect(await menuItems(app, 1)).toContain('(Add to another list…)');
+});
+
 test('keyboard: arrows between the tabs, Enter opens, Shift+F10 opens the menu', async () => {
   const { page, app } = await start();
   await page.locator('#browse-btn').focus();
@@ -214,7 +308,7 @@ test('keyboard: arrows between the tabs, Enter opens, Shift+F10 opens the menu',
   await expect(tabs(page).nth(0)).toHaveClass(/active/);
 
   await page.keyboard.press('Shift+F10');
-  expect(await menuItems(app, 1)).toEqual(['(Reload)', 'Open in default browser', 'Copy address', '-', '(Free memory)', 'Remove bookmark']);
+  expect(await menuItems(app, 1)).toEqual(['(Reload)', 'Open in default browser', 'Copy address', '-', '(Add to another list…)', '(Free memory)', 'Remove bookmark']);
   // Below the tab, not at the pointer.
   const box = await tabs(page).nth(1).boundingBox();
   const at = await app.evaluate(() => { const { x, y } = global.testMenus.at(-1).options; return { x, y }; });

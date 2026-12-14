@@ -21,6 +21,7 @@
   "tab.reload": "Actualiser",
   "tab.openExternal": "Ouvrir dans le navigateur par défaut",
   "tab.copyLink": "Copier l'adresse",
+  "tab.copyTo": "Ajouter à une autre liste…",
   "tab.closePage": "Libérer la mémoire",
   "tab.remove": "Supprimer le marque-page",
 
@@ -101,6 +102,10 @@
   "preset.dismiss": "Non merci",
 
   "site.edit": "Modifier",
+  "site.copyToCurrent": "Ajouter à la liste utilisée",
+  "site.copyToCurrentTitle": "Ajouter ce marque-page à « {name} », la liste utilisée",
+  "site.inCurrent": "Déjà dans la liste utilisée",
+  "site.confirmCopy": "Ajouter « {name} » à « {list} », la liste utilisée ?",
   "site.remove": "Supprimer le marque-page",
   "site.removeInRow": "Supprimer",
   "site.save": "Enregistrer",
@@ -150,6 +155,9 @@
   "exportDialog.other": "Exporter {count} marque-pages",
   "exportDialog.empty": "Aucun marque-page à exporter.",
   "exportDialog.error": "Impossible d'enregistrer le fichier.",
+  "copyDialog.message": "Ajouter « {name} » à la liste :",
+  "copyDialog.ok": "Ajouter",
+  "copyDialog.already": "déjà dans la liste",
 
   "dialog.ok": "OK",
   "dialog.cancel": "Annuler",

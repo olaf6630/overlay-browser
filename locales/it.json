@@ -21,6 +21,7 @@
   "tab.reload": "Ricarica",
   "tab.openExternal": "Apri nel browser predefinito",
   "tab.copyLink": "Copia indirizzo",
+  "tab.copyTo": "Aggiungi a un'altra lista…",
   "tab.closePage": "Libera memoria",
   "tab.remove": "Rimuovi segnalibro",
 
@@ -101,6 +102,10 @@
   "preset.dismiss": "No, grazie",
 
   "site.edit": "Modifica",
+  "site.copyToCurrent": "Aggiungi alla lista in uso",
+  "site.copyToCurrentTitle": "Aggiungi questo segnalibro a \"{name}\", la lista in uso",
+  "site.inCurrent": "Già nella lista in uso",
+  "site.confirmCopy": "Aggiungere \"{name}\" a \"{list}\", la lista in uso?",
   "site.remove": "Rimuovi segnalibro",
   "site.removeInRow": "Rimuovi",
   "site.save": "Salva",
@@ -150,6 +155,9 @@
   "exportDialog.other": "Esporta {count} segnalibri",
   "exportDialog.empty": "Nessun segnalibro da esportare.",
   "exportDialog.error": "Impossibile salvare il file.",
+  "copyDialog.message": "Aggiungi \"{name}\" alla lista:",
+  "copyDialog.ok": "Aggiungi",
+  "copyDialog.already": "già nella lista",
 
   "dialog.ok": "OK",
   "dialog.cancel": "Annulla",

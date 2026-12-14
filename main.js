@@ -949,12 +949,12 @@ function openInSystemBrowser(url) {
 const MENU_CLOSE_SETTLE = 100;
 let tabMenu = null;   // { menu, blurred: the window that lost the focus meanwhile }
 
-// `loaded`, `shown`, `browse`: see tabMenuItems; `url`: the address to copy
+// `loaded`, `shown`, `browse`, `otherLists`: see tabMenuItems; `url`: the address to copy
 // (the site's, for Browse the page's); `pageUrl`: the one of the page
 // (tabPageUrl in urls.js), null if Browse has none; `at`: { x, y } in
 // the page when opened with the keyboard, otherwise null (the menu opens at
 // the pointer).
-function showTabMenu({ loaded, shown, browse, url, pageUrl, at }) {
+function showTabMenu({ loaded, shown, browse, otherLists, url, pageUrl, at }) {
   return new Promise((resolve) => {
     let chosen = null;
     const choose = (key) => {
@@ -963,7 +963,7 @@ function showTabMenu({ loaded, shown, browse, url, pageUrl, at }) {
       if (key === 'copyLink' && /^https?:/i.test(url)) clipboard.writeText(url);
       resolve(key);
     };
-    const menu = Menu.buildFromTemplate(tabMenuItems({ loaded, shown, browse, hasAddress: !!pageUrl }).map((i) => (
+    const menu = Menu.buildFromTemplate(tabMenuItems({ loaded, shown, browse, otherLists, hasAddress: !!pageUrl }).map((i) => (
       i.type ? i : { label: t(`tab.${i.key}`), enabled: i.enabled, click: () => choose(i.key) })));
     const open = { menu, blurred: null };
     tabMenu = open;

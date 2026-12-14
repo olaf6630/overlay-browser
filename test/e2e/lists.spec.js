@@ -238,3 +238,37 @@ test('no bar button keeps the focus when the tab changes by itself', async () =>
   await expect(tabs(page).first()).toHaveClass(/active/);
   expect(await page.evaluate(() => !!document.activeElement?.closest('#bar'))).toBe(false);
 });
+
+test('a bookmark of another list added to the list in use, created if new', async () => {
+  const a = site(server.url('/A'), 'A'), b = site(server.url('/B'), 'B');
+  const general = list(null, [a, b]);
+  o = await launch({ show: false, prefs: { lists: [general] } });
+  const { page } = o;
+  await o.show({ exe: 'game.exe', name: 'Game' });
+  await expect(current(page).locator('.name')).toHaveText('Game');
+  // Not in the rows of the list in use.
+  const copyBtns = (section) => section.getByRole('button', { name: 'Add to the list in use', exact: true });
+  await expect(copyBtns(current(page))).toHaveCount(0);
+  const others = page.locator('#lists section.list:not(.current)');
+  await others.locator('.list-head').click();
+  const copyBtn = (n) => copyBtns(others).nth(n);
+  await expect(copyBtn(0)).toHaveAttribute('title', 'Add this bookmark to "Game", the list in use');
+  // A confirmation first: cancelled, nothing changes.
+  await copyBtn(0).click();
+  await expect(page.locator('#dialog-msg')).toHaveText('Add "A" to "Game", the list in use?');
+  await page.locator('#dialog-cancel').click();
+  await expect(tabs(page)).toHaveCount(0);
+  expect(o.savedPrefs().lists).toHaveLength(1);
+  await copyBtn(0).click();
+  await page.locator('#dialog-ok').click();
+  await expect(tabs(page)).toHaveText(['A']);
+  await expect(copyBtn(0)).toBeDisabled();
+  await expect(copyBtn(0)).toHaveAttribute('title', 'Already in the list in use');
+  await expect(copyBtn(1)).toBeEnabled();
+  await expect.poll(() => o.savedPrefs().lists.map((l) => [l.match, l.sites.map((s) => s.url)])).toEqual([
+    [null, [a.url, b.url]],
+    [{ exe: 'game' }, [a.url]],
+  ]);
+  // The Home stays shown.
+  await expect(page.locator('#home')).toBeVisible();
+});
