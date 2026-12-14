@@ -2,57 +2,63 @@
 
 What each feature does and where it is implemented. The overall structure is in [architecture.md](architecture.md), the OS-dependent parts in [platforms.md](platforms.md), the diagnostic log in [diagnostics.md](diagnostics.md).
 
-Contents: [Window, shortcut and tray](#window-shortcut-and-tray) · [Site lists](#site-lists) · [Home](#home) · [Site tabs](#site-tabs) · [Browse tab](#browse-tab-free-browsing) · [Page menu](#page-menu-) · [Site popups and new tabs](#site-popups-and-new-tabs) · [Context menu](#context-menu) · [Permissions and links to other applications](#permissions-and-links-to-other-applications) · [Downloads](#downloads) · [Unloading of unused pages and memory](#unloading-of-unused-pages-and-memory) · [Settings page](#settings-page) · [Bookmarks](#bookmarks-import-and-export) · [Predefined lists](#predefined-lists) · [Update checks](#update-checks) · [Google login](#google-login-user-agent-and-client-hints)
+Contents: [Window, shortcut and tray](#window-shortcut-and-tray) · [Lists](#lists) · [Bookmarks page](#bookmarks-page) · [Bookmark tabs](#bookmark-tabs) · [Browse tab](#browse-tab) · [Page menu](#page-menu-) · [Site popups and new tabs](#site-popups-and-new-tabs) · [Context menu](#context-menu) · [Permissions and links to other applications](#permissions-and-links-to-other-applications) · [Downloads](#downloads) · [Freeing memory](#freeing-memory) · [Settings page](#settings-page) · [Bookmarks](#bookmarks-import-and-export) · [Ready-made lists](#ready-made-lists) · [Update checks](#update-checks) · [Google login](#google-login-user-agent-and-client-hints)
 
 ## Window, shortcut and tray
 
 - Shown/hidden with a global shortcut (`platform.defaultShortcut`) or from the notification area icon.
 - Shortcut: globalShortcut + `uiohook-napi` keyboard hook, required in game (no hook on macOS, see [platforms.md](platforms.md)). The log records which source fired (hook/globalShortcut).
-- Tray menu: Show/Hide, Home, Settings, the "hide when it loses focus" option as a checkbox (`settings.hideOnBlur`, the same as on the Settings page, which is told of the change, `settings:changed`), Quit.
+- Tray menu: Show/Hide, Bookmarks, Settings, the "hide when it loses focus" option as a checkbox (`settings.hideOnBlur`, the same as on the Settings page, which is told of the change, `settings:changed`), Quit.
 - The window shows only the overlay's page, which has the bridge to the main process (`protectOverlayWindow`): it never navigates (`will-navigate` always prevented: a link or file dropped on it, a form, a script changing `location`; `index.html` is loaded by `loadURL` from `app://overlay/`, its `#` links stay in the page) and opens no windows (`setWindowOpenHandler`). The site pages are `<webview>`s, not affected.
 - Opacity (`settings.opacity`): applied by the page via CSS when `state.platform.opacity === 'css'`, natively by `main.js` otherwise, hidden when `'none'`.
 
-## Site lists
+## Lists
+
+The terms the UI uses are in [terminology.md](terminology.md): what the code calls a site is a bookmark, the Home is the Bookmarks page.
+
 
 - `prefs.lists`: one per application, matched on the normalized executable (`{ exe }`; `{ title }` if unknown; `null` = general list, used when nothing is detected, always present and not removable), created only when the first site is added.
-- Named after the application (`foregroundApp().name`, else the window title); lists named after a window title are renamed once the app name is known, except predefined ones (`renameContextList`).
+- Named after the application (`foregroundApp().name`, else the window title); lists named after a window title are renamed once the app name is known, except ready-made ones (`renameContextList`).
 - The current list is the one chosen by hand (`prefs.pinnedList`) or else the one of the app the overlay was opened over (`foregroundApp()`, sent by `main.js` at every show). "Use" says in its tooltip that the choice lasts (`lists.useTitle`); the notice above the lists says so too (`lists.pinnedDetail`), with "Back to" the application's list.
-- A list always opens on its last tab (`activeTab`: a site id, `':home'`, `':settings'` or `':browse'`), its page reopened if it was closed (`showCurrentList`); except when it is chosen or restored by hand from the Home ("Use", `pinned-restore`): then the Home stays shown.
-- The old single list (`sites`) is migrated to the general list, without the sites of the predefined lists.
+- A list always opens on its last tab (`activeTab`: a site id, `':home'`, `':settings'` or `':browse'`), its page reopened if it was closed (`showCurrentList`); except when it is chosen or restored by hand from the Bookmarks page ("Use", `pinned-restore`): then the Bookmarks page stays shown.
+- The old single list (`sites`) is migrated to the general list, without the sites of the ready-made lists.
 
-## Home
+## Bookmarks page
+
+The fixed tab `HOME` (`#home-btn`, star icon), named Bookmarks in the UI.
+
 
 - At its top (`#home-info`): the logo (`assets/logo.png`: the icon's symbols without the tile) and the app name, below them the version (`app.getVersion()` sent by `main.js`) and the newer version if any (`#app-update`), at the right end the About button (`#about-btn`).
 - Below it, a line telling what the lists are (`#lists-desc`, `home.listsDesc`): one per application the overlay is shown over; when there are other lists, also how to choose one (`home.listsUse`, with the label of "Use").
-- Then all site lists: current one first, others collapsible; edit sites, use a list, remove a list. Site rows reordered by dragging (`makeSortable`).
-- At the end, the Bookmarks section: "Import bookmarks…" and "Export bookmarks…" (see [Bookmarks](#bookmarks-import-and-export)); predefined lists offered on the Home when enabled (see [Predefined lists](#predefined-lists)).
+- Then all lists: the one in use first, others collapsible; edit sites, use a list, remove a list. Site rows reordered by dragging (`makeSortable`).
+- At the end, the Import and export section: "Import bookmarks…" and "Export bookmarks…" (see [Bookmarks](#bookmarks-import-and-export)); ready-made lists offered on this page when enabled (see [Ready-made lists](#ready-made-lists)).
 - About dialog (`#about-dialog`, `openAboutDialog`): logo, name, version and newer version, description, versions of Electron/Chromium/Node and the system (`state.about`, `aboutInfo`); links to the project, to report a problem, to this version's release notes and to the license, opened by `main.js` in the system browser by name (`about:open`, `ABOUT_LINKS` under `REPO_URL`; not in test mode, only logged); copyright; "Copy information" (`about:copy`: `aboutText`, versions and system in English for a bug report, copied by `main.js`).
 
-## Site tabs
+## Bookmark tabs
 
 - Tabs of the current list: one `<webview>` per site, created when its tab is first opened. Tabs reordered by dragging (`makeSortable`).
 - Context menu of a tab (right click, Shift+F10 or Menu key on the focused tab; `openTabMenu`): a native menu shown by `main.js` (`tab:menu`, `showTabMenu`, items from `tabMenuItems` in `context-menu.js`, labels `tab.*`), which answers with the command chosen, run by the page:
   - Reload: the tab's page; disabled when it is not loaded.
-  - Open page in default browser (`openExternal`): the page's current address, the last one visited when the page was closed to free memory, the site's when it was never opened or the address is not http(s) (`tabPageUrl` in `urls.js`). Always enabled, without confirmation; the page is not loaded in the overlay and the current tab does not change. Opened by `main.js` (`openInSystemBrowser`; not in test mode), with the browser's own session: logins made in the overlay do not carry over.
-  - Copy link: the site's address (`site.url`), not the page's current one; copied by `main.js`.
-  - Close page: to free memory, as "Close" in the Settings (`closePages`); disabled on the current tab and when the page is not loaded.
-  - Remove tab: as the × and the middle click, with the same confirmation.
-- The overlay does not hide on blur while this menu is open (`tabMenu`): when it closes the focus comes back if a command was chosen, otherwise the blur counts. After "Open page in default browser" the focus is left to the browser and the blur counts: the overlay hides only with "hide when it loses focus" on, otherwise it stays on top of the browser. Hiding the overlay closes the menu.
+  - Open in default browser (`openExternal`): the page's current address, the last one visited when the page was closed to free memory, the site's when it was never opened or the address is not http(s) (`tabPageUrl` in `urls.js`). Always enabled, without confirmation; the page is not loaded in the overlay and the current tab does not change. Opened by `main.js` (`openInSystemBrowser`; not in test mode), with the browser's own session: logins made in the overlay do not carry over.
+  - Copy address: the site's address (`site.url`), not the page's current one; copied by `main.js`.
+  - Free memory: as "Free memory" in the Settings (`closePages`); disabled on the current tab and when the page is not loaded.
+  - Remove bookmark: as the × and the middle click, with the same confirmation.
+- The overlay does not hide on blur while this menu is open (`tabMenu`): when it closes the focus comes back if a command was chosen, otherwise the blur counts. After "Open in default browser" the focus is left to the browser and the blur counts: the overlay hides only with "hide when it loses focus" on, otherwise it stays on top of the browser. Hiding the overlay closes the menu.
 - Keyboard: the Tab key reaches one tab of the bar (the current one, or the first), the arrows, Home and End move the focus between the tabs without opening them, Enter and Space open the focused one. The focus given with the keyboard survives the renders (`renderTabs`).
 - The site's name follows the title of its page while the page is on the site's address, ignoring query and fragment (`samePage`), e.g. a renamed Google document.
 - Titles of new sites without a name: read by `main.js` from the page's HTML (`site:title`, `fetchTitle`). `fetchTitle` and `fetchIcon` take http(s) addresses only (`net.fetch` would also read local files) and stop reading at their limit (`readBody`: the first 200 KB of a page; an icon over 256 KB is dropped), without downloading the rest. `fetchTitle` uses a session of its own, in memory (`ownFetch`, partition `app-requests`): the site, not open yet, does not get the cookies of the site pages; `fetchIcon` uses the site pages' session, with their cookies, since the page is already open (the favicons of sites behind a bot check or a login still load).
-- Favicon: shown with the same rule (`page-favicon-updated`, `setSiteIcon`), downloaded by `main.js` (`site:icon`, `fetchIcon`: the overlay page is cross-site for the site, so `Cross-Origin-Resource-Policy` or hotlink protection would block an `<img>` there) and kept in the prefs as a data: URL (`site.icon`, its address in `site.iconSrc`), reset when the address changes, taken over by Pin.
+- Favicon: shown with the same rule (`page-favicon-updated`, `setSiteIcon`), downloaded by `main.js` (`site:icon`, `fetchIcon`: the overlay page is cross-site for the site, so `Cross-Origin-Resource-Policy` or hotlink protection would block an `<img>` there) and kept in the prefs as a data: URL (`site.icon`, its address in `site.iconSrc`), reset when the address changes, taken over by "Add to bookmarks".
 - The address field is editable: an address on the host of the tab's page (`sameHost`: ignoring http/https and `www.`) opens in the tab; one on another host (or a search) opens in the Browse tab after a confirmation, the site's tab keeping its page (`openInSiteTab`).
-- "Pin" is also available, but disabled on the tab's own address (see [Browse tab](#browse-tab-free-browsing)).
+- "Add to bookmarks" is also available, but disabled on the tab's own address (see [Browse tab](#browse-tab)).
 
-## Browse tab (free browsing)
+## Browse tab
 
-- `BROWSE`, right after the Home, one for all lists, always present.
+- `BROWSE`, right after Bookmarks, one for all lists, always present.
 - Address field, also for searches (`addressOrSearch`: an address when it has a scheme or starts with a host, otherwise a search with `settings.searchEngine`, one of `SEARCH_ENGINES` (names validated in `main.js`, addresses in the page) or `'custom'` with `settings.searchCustom`, an address with `%s`).
 - Start page `settings.browseStart` (field with an "×" that empties it); empty = none: the empty page then shows as an example ("Try for example: …") the name of the current list's application, not for the general list, as a link that searches it with the chosen engine (`renderBrowseSuggest`); the "back to the start page" button then closes the page and shows the empty one again.
-- "Pin" turns the page, with its history, into a new tab of the current list (after the site's tab, at the end from the Browse tab), `pinPage`. When its page is the address of one of the current list's tabs (`pageMatch`: ignoring http/https, `www.`, the final `/` and the fragment; also after in-page navigations), that tab is highlighted and Pin is disabled.
+- "Add to bookmarks" (`#nav-pin`, an outlined star, icon only) turns the page, with its history, into a new tab of the current list (after the site's tab, at the end from the Browse tab), `pinPage`. When its page is the address of one of the current list's tabs (`pageMatch`: ignoring http/https, `www.`, the final `/` and the fragment; also after in-page navigations), that tab is highlighted and the button is disabled.
 - The pages it opens in a new tab stay in it.
-- Context menu of the tab, opened as on the sites' tabs (`openTabMenu`, see [Site tabs](#site-tabs)): only Reload, Open page in default browser and Copy link. The last two use the page's current address (the last one visited when the page was closed to free memory) and are disabled when there is none.
+- Context menu of the tab, opened as on the sites' tabs (`openTabMenu`, see [Bookmark tabs](#bookmark-tabs)): only Reload, Open in default browser and Copy address. The last two use the page's current address (the last one visited when the page was closed to free memory) and are disabled when there is none.
 
 ## Page menu ("…")
 
@@ -77,7 +83,7 @@ Contents: [Window, shortcut and tray](#window-shortcut-and-tray) · [Site lists]
 
 - In the text fields (`isEditable`; overlay page, site pages and their popups): Undo, Redo, Cut, Copy, Paste, Select All.
 - On text that cannot be edited: Copy and Select All only, anywhere in the site pages and their popups; in the overlay page only on a read-only text field (`formControlType`) or a selection.
-- On a link of the site pages, first Open link in new tab (http(s) only; `site:openNew`: the page asks whether to add it as a new tab of the current list, after the tab it comes from, and does nothing if refused; a tab already on that address is shown instead, `openLinkInNewTab`), Open link in default browser (http(s) only, `openInSystemBrowser` in `main.js`; not in test mode) and Copy link. The link opens in the system's default browser without confirmation (the confirmation of the links to other applications is for the links opened by the pages), with that browser's own session: logins made in the overlay do not carry over. The overlay is not hidden: with "hide when it loses focus" on it hides when the browser takes the focus, otherwise it stays on top of the browser (hiding it first would give the focus back to the game, which could cover the browser).
+- On a link of the site pages, first Open in new tab (http(s) only; `site:openNew`: the page asks whether to add it as a new tab of the current list, after the tab it comes from, and does nothing if refused; a tab already on that address is shown instead, `openLinkInNewTab`), Open in default browser (http(s) only, `openInSystemBrowser` in `main.js`; not in test mode) and Copy address. The link opens in the system's default browser without confirmation (the confirmation of the links to other applications is for the links opened by the pages), with that browser's own session: logins made in the overlay do not carry over. The overlay is not hidden: with "hide when it loses focus" on it hides when the browser takes the focus, otherwise it stays on top of the browser (hiding it first would give the focus back to the game, which could cover the browser).
 - On an image (`mediaType`, `hasImageContents`): Copy image (`copyImageAt`), after the link items.
 
 ## Permissions and links to other applications
@@ -98,12 +104,15 @@ Without a handler Electron saves what a page downloads after its own save dialog
 - The download goes on, and the file moves to the chosen path when complete (copied when on another disk). Cancelled, denied or failed: the partial file is deleted.
 - One confirmation at a time and none while the overlay is hidden (`downloadConfirmOpen`): the others are denied, as for the links to other applications.
 
-## Unloading of unused pages and memory
+## Freeing memory
+
+The code calls it unloading (`unloadPage`, `settings.unloadAfter`); the UI says Free memory, never close.
+
 
 - Pages not in use, i.e. all but the active tab of the visible overlay (`win:visible` sent by `main.js`), are each closed after some minutes without use, whatever their list: 5–60, `settings.unloadAfter` (`sweepPages`). Until 1.0 there were two delays: the current list's `unloadCurrentAfter` is migrated to it.
-- Or by hand from the Settings page, memory section: first the app's own processes (interface, main process, GPU, other processes); then, set apart, the processes of the pages grouped by list, each group with its total and a "Close" for all its pages, closed at first, opened and closed by clicking its row like the lists on the Home (`memoryExpanded`); Browse and processes shared by pages of different lists as single rows; each part sorted by memory. "Close" on each page's row (pages sharing a process are closed together) and "Close all pages" (`closePages`).
-- Or from the context menu of a tab (see [Site tabs](#site-tabs)).
-- A closed page loads again from the last address visited (`lastUrls`, kept in memory only).
+- Or by hand from the Settings page, memory section: first the app's own processes (interface, main process, GPU, other processes); then, set apart, the processes of the pages grouped by list, each group with its total and a "Free memory" for all its pages, closed at first, opened and closed by clicking its row like the lists on the Bookmarks page (`memoryExpanded`); Browse and processes shared by pages of different lists as single rows; each part sorted by memory. "Free memory" on each page's row (pages sharing a process are freed together; the column is as wide as the label) and "Free the memory of all pages" (`closePages`).
+- Or from the context menu of a tab (see [Bookmark tabs](#bookmark-tabs)).
+- A page whose memory was freed loads again from the last address visited (`lastUrls`, kept in memory only).
 - Memory per process measured by `platform.memoryUsage` (see [platforms.md](platforms.md)).
 
 ## Settings page
@@ -111,10 +120,10 @@ Without a handler Electron saves what a page downloads after its own save dialog
 Besides the settings described in the other sections (shortcut, hide on blur, unload delay, search engine, Browse start page, update checks, detailed log), all validated by `settings.js`:
 
 - Window opacity (`settings.opacity`, see [Window, shortcut and tray](#window-shortcut-and-tray)).
-- Accent color (`settings.accent`): a name from the predefined palette; names validated in `main.js` (`ACCENTS`), colors in the page (`ACCENT_COLORS`, CSS variables `--accent`/`--accent-text`); the fixed tabs (Home, Browse and Settings) have their text in the accent color.
+- Accent color (`settings.accent`): a name from the predefined palette; names validated in `main.js` (`ACCENTS`), colors in the page (`ACCENT_COLORS`, CSS variables `--accent`/`--accent-text`); the fixed tabs (Bookmarks, Browse and Settings) have their text in the accent color.
 - Fixed tabs with icon and name or icon only (`settings.fixedTabs`: `'labels'`/`'icons'`, class `fixed-icons` on body).
 - Language (see [Localization](architecture.md#localization)).
-- Memory section (see [Unloading of unused pages and memory](#unloading-of-unused-pages-and-memory)) and Diagnostics section (see [diagnostics.md](diagnostics.md)).
+- Memory section (see [Freeing memory](#freeing-memory)) and Diagnostics section (see [diagnostics.md](diagnostics.md)).
 
 ## Bookmarks import and export
 
@@ -133,23 +142,26 @@ Besides the settings described in the other sections (shortcut, hide on blur, un
 - The browser source read last is remembered across restarts (`prefs.bookmarkSource`: its bookmarks file, since the sources' ids are positions in the list) and shown first when the dialog opens.
 - In test mode the browsers' folders come from `bookmark-stores.json` in the test's data folder.
 - Import, from the add dialog (`openAddDialog`):
-  - from the "+" in the bar, with the Address and Bookmarks tabs, into the current list;
-  - from "Import bookmarks…" in the Bookmarks section at the end of the Home (`home`), bookmarks only, into a list chosen in the dialog (the current one at first);
+  - from the "+" in the bar, with the Address and From browsers tabs, into the list in use;
+  - from "Import bookmarks…" in the Import and export section at the end of the Bookmarks page (`home`), bookmarks only, into a list chosen in the dialog (the current one at first);
   - tree with checkboxes, search, addresses already in the list not selectable, selection by address (`addSites` skips duplicates).
 - Export (`openExportDialog`, "Export bookmarks…" in the same section): the same tree component (`treePicker`) with one folder per list and its sites, all selected at first, plus an "all bookmarks" checkbox; saved by `main.js` (`bookmarks:export`, system save dialog) as a Netscape HTML file with one folder per list (`toHtml`).
 
-## Predefined lists
+## Ready-made lists
 
-- `lists/`: predefined lists shipped with the app (`index.json` maps executables to files, see `lists/README.md`).
+Called predefined lists in the code (`lists/`, `PRESETS_ENABLED`, `findPreset`).
+
+
+- `lists/`: ready-made lists shipped with the app (`index.json` maps executables to files, see `lists/README.md`).
 - Disabled for now: `PRESETS_ENABLED` false in `main.js`, so `findPreset` finds none, none is loaded or offered, and the migration of the old single list keeps their sites. The UI tests can turn them on with `launch({ presets: true })` (`OVERLAY_TEST_PRESETS`); their two tests are skipped meanwhile.
-- When enabled: loaded automatically the first time the overlay is opened over an app that has no list yet (`prefs.presetsApplied`), then only offered on the Home if that list is removed.
+- When enabled: loaded automatically the first time the overlay is opened over an app that has no list yet (`prefs.presetsApplied`), then only offered on the Bookmarks page if that list is removed.
 
 ## Update checks
 
 - The GitHub releases (`RELEASES_API`) are checked 10 s after startup and then every 6 hours, from the session of the app's own requests (`ownFetch`), without the cookies of the site pages (a GitHub login in the overlay would tie the check to the account; `checkForUpdate`, `settings.checkUpdates`, Settings, Behavior section).
 - Not in the Store version (`process.windowsStore`: option hidden); not in test mode.
 - Prereleases count only when the running version is a prerelease (`newestRelease`).
-- The newer version is sent to the page (`update:available`), which shows it next to the app version at the top of the Home (`#app-update`, a link to the release page) and as a strip below the navigation bar (`#update`) with a button opening the release page in the system browser (`update:open`) and a close button (`update:dismiss`, `prefs.updateDismissed`: the strip is not shown again for that version, the Home still shows it).
+- The newer version is sent to the page (`update:available`), which shows it next to the app version at the top of the Bookmarks page (`#app-update`, a link to the release page) and as a strip below the address bar (`#update`) with a button opening the release page in the system browser (`update:open`) and a close button (`update:dismiss`, `prefs.updateDismissed`: the strip is not shown again for that version, the Bookmarks page still shows it).
 
 ## Google login: user agent and Client Hints
 

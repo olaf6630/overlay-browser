@@ -69,11 +69,11 @@ needs the network. For each language it saves, at 1366×768:
 
 1. `1-site.png`: a site's tab (a Wikipedia article);
 2. `2-map.png`: another site's tab (a map);
-3. `3-home.png`: the Home with the lists;
+3. `3-home.png`: the Bookmarks page with the lists;
 4. `4-settings.png`: the Settings.
 
 **Generate the screenshots for the Store on Windows**, after setting the
-new version in `package.json`: the Home shows the version, the Settings
+new version in `package.json`: the Bookmarks page shows the version, the Settings
 show the key combination as named on the system (`Win+F10` on Windows,
 `Super+F10` on Linux), and the fonts are the system's. The screen must be at
 least 1366×768.

@@ -76,7 +76,7 @@ test('a program or script is confirmed with a warning', async () => {
   await expect.poll(async () => (await dialogs()).length).toBe(1);
   const [confirm] = await dialogs();
   expect(confirm.type).toBe('warning');
-  expect(confirm.detail).toContain('can start a program');
+  expect(confirm.detail).toContain('can start an application');
 });
 
 test('with the overlay hidden a download is denied without asking', async () => {

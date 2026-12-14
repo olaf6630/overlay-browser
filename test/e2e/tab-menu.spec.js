@@ -51,18 +51,18 @@ async function start(prefs = {}) {
 test('items enabled according to the tab\'s page', async () => {
   const { page, app, b } = await start();
   await tabs(page).nth(0).click({ button: 'right' });
-  expect(await menuItems(app, 1)).toEqual(['Reload', 'Open page in default browser', 'Copy link', '-', '(Close page)', 'Remove tab']);
+  expect(await menuItems(app, 1)).toEqual(['Reload', 'Open in default browser', 'Copy address', '-', '(Free memory)', 'Remove bookmark']);
   await choose(app, null);
   // Never opened, and the right click does not open it.
   await tabs(page).nth(1).click({ button: 'right' });
-  expect(await menuItems(app, 2)).toEqual(['(Reload)', 'Open page in default browser', 'Copy link', '-', '(Close page)', 'Remove tab']);
+  expect(await menuItems(app, 2)).toEqual(['(Reload)', 'Open in default browser', 'Copy address', '-', '(Free memory)', 'Remove bookmark']);
   await choose(app, null);
   await expect(tabs(page).nth(0)).toHaveClass(/active/);
   // Open and not the current one.
   await tabs(page).nth(1).click();
   await o.inSite(b.url, (d) => d.title);
   await tabs(page).nth(0).click({ button: 'right' });
-  expect(await menuItems(app, 3)).toEqual(['Reload', 'Open page in default browser', 'Copy link', '-', 'Close page', 'Remove tab']);
+  expect(await menuItems(app, 3)).toEqual(['Reload', 'Open in default browser', 'Copy address', '-', 'Free memory', 'Remove bookmark']);
   await choose(app, null);
   // Not on the fixed tabs. On macOS a right click selects the word under
   // the pointer, and a selection has its own menu: only those of the tabs
@@ -70,10 +70,10 @@ test('items enabled according to the tab\'s page', async () => {
   await page.locator('#home-btn').click({ button: 'right' });
   await page.waitForTimeout(300);
   expect(await app.evaluate(() => global.testMenus
-    .filter(({ template }) => template.some((i) => i.label === 'Remove tab')).length)).toBe(3);
+    .filter(({ template }) => template.some((i) => i.label === 'Remove bookmark')).length)).toBe(3);
 });
 
-test('Reload, Close page and Remove tab', async () => {
+test('Reload, Free memory and Remove bookmark', async () => {
   const { page, app, a, b } = await start();
   await o.inSite(a.url, (d) => { d.body.dataset.mark = '1'; });
   await tabs(page).nth(0).click({ button: 'right' });
@@ -87,7 +87,7 @@ test('Reload, Close page and Remove tab', async () => {
   await o.inSite(b.url, (d) => d.title);
   await tabs(page).nth(0).click({ button: 'right' });
   await menuItems(app, 2);
-  await choose(app, 'Close page');
+  await choose(app, 'Free memory');
   await expect.poll(() => webviewUrls(app)).toEqual([b.url]);
   await expect(tabs(page)).toHaveCount(2);
   await tabs(page).nth(0).click();
@@ -95,34 +95,34 @@ test('Reload, Close page and Remove tab', async () => {
 
   await tabs(page).nth(1).click({ button: 'right' });
   await menuItems(app, 3);
-  await choose(app, 'Remove tab');
+  await choose(app, 'Remove bookmark');
   await expect(page.locator('#dialog')).toBeVisible();
   await expect(tabs(page)).toHaveCount(2);
   await page.locator('#dialog-ok').click();
   await expect(tabs(page)).toHaveCount(1);
 });
 
-test('Copy link copies the site\'s address, which is not logged', async () => {
+test('Copy address copies the site\'s address, which is not logged', async () => {
   const { page, app, a } = await start();
   // The clipboard is the user's: replaced.
   await app.evaluate(({ clipboard }) => { clipboard.writeText = (text) => { global.testCopied = text; }; });
   await o.inSite(a.url, (d) => { d.defaultView.history.pushState(null, '', '/A/deeper'); });
   await tabs(page).nth(0).click({ button: 'right' });
   await menuItems(app, 1);
-  await choose(app, 'Copy link');
+  await choose(app, 'Copy address');
   await expect.poll(() => app.evaluate(() => global.testCopied)).toBe(a.url);
   const log = () => require('fs').readFileSync(require('path').join(o.dir, 'overlay.log'), 'utf8');
   await expect.poll(log).toContain('tab menu: copyLink, site 1/2');
   expect(log()).not.toContain(server.base);
 });
 
-test('Open page in default browser: the page\'s current address, the last visited or the site\'s', async () => {
+test('Open in default browser: the page\'s current address, the last visited or the site\'s', async () => {
   const { page, app, a, b } = await start();
   const opened = () => app.evaluate(() => global.overlayTest.openedInBrowser);
   const open = async (tab, n) => {
     await tabs(page).nth(tab).click({ button: 'right' });
     await menuItems(app, n);
-    await choose(app, 'Open page in default browser');
+    await choose(app, 'Open in default browser');
     await expect.poll(async () => (await opened()).length).toBe(n);
     return (await opened()).at(-1);
   };
@@ -138,11 +138,11 @@ test('Open page in default browser: the page\'s current address, the last visite
   await o.inSite(b.url, (d) => d.title);
   await tabs(page).nth(0).click({ button: 'right' });
   await menuItems(app, 3);
-  await choose(app, 'Close page');
+  await choose(app, 'Free memory');
   await expect.poll(() => webviewUrls(app)).toEqual([b.url]);
   await tabs(page).nth(0).click({ button: 'right' });
   await menuItems(app, 4);
-  await choose(app, 'Open page in default browser');
+  await choose(app, 'Open in default browser');
   await expect.poll(opened).toEqual([server.url('/A/deeper'), b.url, server.url('/A/deeper')]);
   expect(await webviewUrls(app)).toEqual([b.url]);
 
@@ -151,7 +151,7 @@ test('Open page in default browser: the page\'s current address, the last visite
   expect(log()).not.toContain(server.base);
 });
 
-test('Open page in default browser: only http(s) addresses', async () => {
+test('Open in default browser: only http(s) addresses', async () => {
   const { page, app } = await start();
   const log = () => require('fs').readFileSync(require('path').join(o.dir, 'overlay.log'), 'utf8');
   const refused = () => log().split('system browser: address refused, not http(s)').length - 1;
@@ -159,7 +159,7 @@ test('Open page in default browser: only http(s) addresses', async () => {
   for (const [i, pageUrl] of urls.entries()) {
     const answer = page.evaluate((pageUrl) => window.overlay.tabMenu({ loaded: true, shown: true, url: '', pageUrl, at: null }), pageUrl);
     await menuItems(app, i + 1);
-    await choose(app, 'Open page in default browser');
+    await choose(app, 'Open in default browser');
     await answer;
     await expect.poll(refused).toBe(i + 1);
   }
@@ -173,7 +173,7 @@ test('menu of the Browse tab: its page\'s current address', async () => {
   const browse = page.locator('#browse-btn');
   // Nothing opened yet.
   await browse.click({ button: 'right' });
-  expect(await menuItems(app, 1)).toEqual(['(Reload)', '(Open page in default browser)', '(Copy link)']);
+  expect(await menuItems(app, 1)).toEqual(['(Reload)', '(Open in default browser)', '(Copy address)']);
   await choose(app, null);
   await expect(tabs(page).nth(0)).toHaveClass(/active/);
 
@@ -181,17 +181,17 @@ test('menu of the Browse tab: its page\'s current address', async () => {
   await page.locator('#nav-url').fill(server.url('/Found'));
   await page.locator('#nav-url').press('Enter');
   await o.inSite(server.url('/Found'), (d) => { d.body.dataset.mark = '1'; d.defaultView.history.pushState(null, '', '/Found/deeper'); });
-  const all = ['Reload', 'Open page in default browser', 'Copy link'];
+  const all = ['Reload', 'Open in default browser', 'Copy address'];
   await browse.click({ button: 'right' });
   expect(await menuItems(app, 2)).toEqual(all);
-  await choose(app, 'Copy link');
+  await choose(app, 'Copy address');
   await expect.poll(() => app.evaluate(() => global.testCopied)).toBe(server.url('/Found/deeper'));
   // Also from another tab, which stays the current one; with the keyboard.
   await tabs(page).nth(0).click();
   await browse.focus();
   await page.keyboard.press('Shift+F10');
   expect(await menuItems(app, 3)).toEqual(all);
-  await choose(app, 'Open page in default browser');
+  await choose(app, 'Open in default browser');
   await expect.poll(() => app.evaluate(() => global.overlayTest.openedInBrowser)).toEqual([server.url('/Found/deeper')]);
   await expect(tabs(page).nth(0)).toHaveClass(/active/);
   await browse.click({ button: 'right' });
@@ -214,13 +214,13 @@ test('keyboard: arrows between the tabs, Enter opens, Shift+F10 opens the menu',
   await expect(tabs(page).nth(0)).toHaveClass(/active/);
 
   await page.keyboard.press('Shift+F10');
-  expect(await menuItems(app, 1)).toEqual(['(Reload)', 'Open page in default browser', 'Copy link', '-', '(Close page)', 'Remove tab']);
+  expect(await menuItems(app, 1)).toEqual(['(Reload)', 'Open in default browser', 'Copy address', '-', '(Free memory)', 'Remove bookmark']);
   // Below the tab, not at the pointer.
   const box = await tabs(page).nth(1).boundingBox();
   const at = await app.evaluate(() => { const { x, y } = global.testMenus.at(-1).options; return { x, y }; });
   expect(at).toEqual({ x: Math.round(box.x), y: Math.round(box.y + box.height) });
   // Not removed: the focus goes back to the tab.
-  await choose(app, 'Remove tab');
+  await choose(app, 'Remove bookmark');
   await expect(page.locator('#dialog')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(tabs(page).nth(1)).toBeFocused();
@@ -251,7 +251,7 @@ test('the overlay does not hide on blur while the menu is open', async () => {
   await blur();
   expect(await visible()).toBe(true);
   // A command chosen: the overlay takes the focus back.
-  await choose(app, 'Remove tab');
+  await choose(app, 'Remove bookmark');
   await expect.poll(() => app.evaluate(() => global.testFocused)).toBe(true);
   expect(await visible()).toBe(true);
 });
@@ -268,7 +268,7 @@ test('the focus is left to the system browser, and the overlay hides on blur', a
   await tabs(page).nth(1).click({ button: 'right' });
   await menuItems(app, 1);
   await app.evaluate(({ BrowserWindow }) => { BrowserWindow.getAllWindows()[0].emit('blur'); });
-  await choose(app, 'Open page in default browser');
+  await choose(app, 'Open in default browser');
   await expect.poll(() => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].isVisible())).toBe(false);
   expect(await app.evaluate(() => global.testFocusCalls)).toBe(0);
 });

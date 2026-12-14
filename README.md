@@ -2,9 +2,9 @@
 
 # Overlay Browser
 
-A browser made for gaming: it stays on top of the game, opens and closes with a key combination (**Win+F10** by default, **Super+F10** on Linux, **Cmd+Shift+Space** on macOS) and remembers each game's sites.
+A browser made for gaming: it stays on top of the game, shows and hides with a keyboard shortcut (**Win+F10** by default, **Super+F10** on Linux, **Cmd+Shift+Space** on macOS) and remembers the bookmarks of each game.
 
-Keep wikis, calculators, maps and databases within reach while you play, without leaving the game: when you hide the overlay the keyboard goes back to the game, and the pages stay where you left them.
+Keep wikis, calculators, maps and databases within reach while you play, without leaving the game: when you hide Overlay Browser the keyboard goes back to the game, and the pages stay where you left them.
 
 ## Installation
 
@@ -18,7 +18,7 @@ There are three versions, pick one:
 - **`Overlay Browser-Setup-x.y.z.exe`**: installs it on your PC. No administrator rights are needed, and a Start menu shortcut is created.
 - **`Overlay Browser-Portable-x.y.z.exe`**: installs nothing, just run it. It starts up a bit more slowly.
 
-The Store version and the other two keep their sites and settings in different places (see [Preferences and uninstalling](#preferences-and-uninstalling)).
+The Store version and the other two keep their bookmarks and settings in different places (see [Preferences and uninstalling](#preferences-and-uninstalling)).
 
 The two executables from the Releases page are not digitally signed (signing costs money and this is a project among friends), so on first launch Windows shows a blue SmartScreen warning, *"Windows protected your PC"*. Click **More info**, then **Run anyway**. This only happens the first time. If your antivirus flags the file, it is almost certainly a false positive caused by the missing signature.
 
@@ -26,7 +26,7 @@ The two executables from the Releases page are not digitally signed (signing cos
 
 Download **`Overlay Browser-x.y.z-x86_64.AppImage`**, make it executable (`chmod +x`, or *Properties → Permissions*) and run it. Some distributions need the `libfuse2` package to run AppImages.
 
-- An **X11** session is required. Under Wayland the app runs through XWayland, but the key combination is not seen while a native Wayland window is active.
+- An **X11** session is required. Under Wayland the app runs through XWayland, but the keyboard shortcut is not seen while a native Wayland window is active.
 - The window's translucency requires a compositing window manager (Cinnamon, KDE, GNOME, and Xfce with compositing enabled): without one the window stays opaque.
 - The notification area icon uses AppIndicator: on GNOME the *AppIndicator and KStatusNotifierItem Support* extension is needed. In some environments clicking the icon opens the menu instead of showing the window: use the *Show/Hide* item.
 
@@ -37,87 +37,87 @@ Download **`Overlay Browser-x.y.z-arm64.dmg`** (Apple Silicon) or **`-x64.dmg`**
 - macOS asks to let the app access the *Keychain*: allow it. The app keeps there the key that encrypts the cookies of the sites, so that your logins are not saved in clear on the disk.
 - The app has no Dock icon: it lives in the **menu bar**, at the top right. Clicking the icon opens its menu.
 - The window also appears over fullscreen apps and games, without taking the active application's place: when it hides, the keyboard goes back to the game.
-- If you choose a function key as the combination, remember that by default F1–F12 control brightness, volume and so on: press them together with **fn**, or enable *System Settings → Keyboard → Use F1, F2, etc. keys as standard function keys*.
+- If you choose a function key as the shortcut, remember that by default F1–F12 control brightness, volume and so on: press them together with **fn**, or enable *System Settings → Keyboard → Use F1, F2, etc. keys as standard function keys*.
 
 ## Getting started
 
-- On startup the window stays hidden: the app waits in the notification area (the menu bar on macOS). Press the key combination to show the overlay and press it again to hide it. It can also hide by itself when you click another window, for example when you go back to the game: turn on *Hide the overlay when it loses focus* in the Settings or in the icon menu.
+- On startup the window stays hidden: the app waits in the notification area (the menu bar on macOS). Press the keyboard shortcut to show Overlay Browser and press it again to hide it. It can also hide by itself when you click another window, for example when you go back to the game: turn on *Hide Overlay Browser when it loses focus* in the Settings or in the icon menu.
 - The app **does not appear in the taskbar** or in Alt+Tab. On Windows its icon is in the notification area, next to the clock: if you can't see it, click the **^** arrow and drag the icon onto the taskbar to keep it always visible.
-  - **Click** the icon: shows or hides the overlay.
-  - **Right-click**: menu with *Show/Hide*, *Home*, *Settings*, *Hide the overlay when it loses focus* and *Quit*.
-- To **close** the app use *Quit* from the icon menu (or Alt+F4 while the overlay is in the foreground).
+  - **Click** the icon: shows or hides Overlay Browser.
+  - **Right-click**: menu with *Show/Hide*, *Bookmarks*, *Settings*, *Hide Overlay Browser when it loses focus* and *Quit*.
+- To **close** the app use *Quit* from the icon menu (or Alt+F4 while Overlay Browser is in the foreground).
 - **Move** the window by dragging the top bar (the empty space next to the tabs) and **resize** it from the edges. Position and size are remembered.
 
-> **Careful in game:** while you play the key combination also reaches the game, not just the overlay. Pick one that isn't bound to any command in the game, otherwise opening the overlay will also trigger that command.
+> **Careful in game:** while you play the keyboard shortcut also reaches the game, not just Overlay Browser. Pick one that isn't bound to any command in the game, otherwise showing Overlay Browser will also trigger that command.
 
 > **Exclusive fullscreen:** some games in "exclusive" fullscreen cover any window. In that case set the game to *borderless windowed* mode.
 
-## Sites and lists
+## Bookmarks and lists
 
-Each game (more generally, each application) has its **own list of sites**. When you open the overlay over a game, you get that game's tabs; over another game, its own. The **General** list is used when no application is detected, for example over the desktop.
+Each game (more generally, each application) has its **own list of bookmarks**, each one in its own tab. When you show Overlay Browser over a game, you get that game's tabs; over another game, its own. The **General** list is used when no application is detected, for example over the desktop.
 
-- A game's list is created when you add its first site, and is named after the game.
-- The overlay always reopens the list on the last tab you used, with the page where you left it.
-- To use another list regardless of the game, click **Use** next to it on the Home: it stays in use until you choose **Back to …**.
+- A game's list is created when you add its first bookmark, and is named after the game.
+- Overlay Browser always reopens the list on the last tab you used, with the page where you left it.
+- To use another list regardless of the game, click **Use** next to it on the **Bookmarks** page: it stays in use with any application until you choose **Back to …**.
 
 ### Tabs
 
-The top bar has the fixed tabs **Home**, **Browse** and **Settings**, then one tab per site of the list, and the **+** button to add a site. If the tabs don't fit, use the ◀ ▶ arrows or the mouse wheel over the bar. Tabs can be reordered by dragging them.
+The top bar has the fixed tabs **Bookmarks**, **Browse** and **Settings**, then one tab per bookmark of the list, and the **+** button to add a bookmark. If the tabs don't fit, use the ◀ ▶ arrows or the mouse wheel over the bar. Tabs can be reordered by dragging them.
 
-- A tab takes its name and icon from its site's page.
+- A tab takes its name and icon from its bookmark's page.
 - Each tab keeps its page: when you switch to another tab and come back, you'll find the page exactly where you left it.
-- Right-click a tab to reload it, open its page in your default browser (with that browser's own logins), copy its site's link, close its page to free memory, or remove it from the list. With the keyboard: Tab to reach the tabs, the arrows to move between them, Enter to open one, Shift+F10 or the Menu key for its menu. The **Browse** tab has a menu too, to reload its page, open it in your default browser or copy its link.
-- Pages you are not looking at are closed after a while to free memory (30 minutes by default, from 5 to 60 in the Settings): opening the tab again reloads the last address visited.
+- Right-click a tab to reload it, open it in your default browser (with that browser's own logins), copy its bookmark's address, free its memory, or remove its bookmark from the list. With the keyboard: Tab to reach the tabs, the arrows to move between them, Enter to open one, Shift+F10 or the Menu key for its menu. The **Browse** tab has a menu too, to reload its page, open it in your default browser or copy its address.
+- The memory of the pages you are not looking at is freed after a while (30 minutes by default, from 5 to 60 in the Settings): opening the tab again reloads the last address visited.
 
 ### Managing the lists
 
-**Add a site** with the **+** button, typing its address (`example.com` is enough), or from the field at the bottom of the list on the Home.
+**Add a bookmark** with the **+** button, typing its address (`example.com` is enough), or from the field at the bottom of the list on the **Bookmarks** page.
 
-The **Home** shows the current list first, then the other ones (click a list to expand it). For each site you can:
+The **Bookmarks** page shows the list in use first, then the other ones (click a list to expand it). For each bookmark you can:
 
 - click its name to open it;
 - **Edit** its address (Enter to save, Esc to cancel);
 - **Remove** it from the list;
 - drag it to change its position.
 
-**Remove list** deletes a list together with its sites.
+**Remove list** removes a list together with its bookmarks.
 
 ### Browsing
 
-- In the address bar type an address or any text to search for it. In a site's tab, an address of the same site opens in the tab, while another site opens in the **Browse** tab.
-- The **Browse** tab opens any page without adding it to a list. The search engine (Google, Bing, DuckDuckGo, Brave Search, Ecosia, Startpage, or a custom search address with `%s` in place of the searched text) and a start page can be chosen in the Settings.
-- **Pin** turns the open page, with its history, into a new tab of the list. If the page is already one of the list's tabs, that tab is highlighted.
-- Links that a page opens in a new tab open in the list's tab of the same site; if the list has no tab for that site, the overlay asks whether to add it. Right-click a link for **Open link in new tab**, or **Open link in default browser** to open it in your usual browser (with its own logins).
-- Sign-in windows, such as "Sign in with Google", open in a window over the overlay.
+- In the address bar type an address or any text to search for it. In a bookmark's tab, an address of the same site opens in the tab, while another site opens in the **Browse** tab.
+- The **Browse** tab opens any address or search without adding it to a list. The search engine (Google, Bing, DuckDuckGo, Brave Search, Ecosia, Startpage, or a custom search address with `%s` in place of the searched text) and a start page can be chosen in the Settings.
+- The star (**Add to bookmarks**) turns the open page, with its history, into a new bookmark of the list, in its own tab. If the page is already one of the list's bookmarks, its tab is highlighted.
+- Links that a page opens in a new tab open in the list's tab of the same site; if the list has no tab for that site, Overlay Browser asks whether to add it. Right-click a link for **Open in new tab**, or **Open in default browser** to open it in your usual browser (with its own logins).
+- Sign-in windows, such as "Sign in with Google", open in a window over Overlay Browser.
 - The **…** menu, next to the address, has the page zoom (**−**, **+**, click the percentage to return to 100%; also **Ctrl++**, **Ctrl+-** and **Ctrl+0**, with **⌘** on macOS) and **Delete cookies** for the site, to sign out or start over on it.
 
-### Bookmarks
+### Import and export
 
-The *Bookmarks* section at the end of the Home imports and exports sites:
+The *Import and export* section at the end of the **Bookmarks** page imports and exports bookmarks:
 
-- **Import bookmarks…** adds sites to a list from a browser's bookmarks (Chrome, Edge, Brave, Opera, Vivaldi, Chromium, Firefox, LibreWolf and other similar browsers; Firefox can stay open) or from an HTML bookmark file exported by any browser. Choose bookmarks and folders with the checkboxes, or find them with the search; sites already in the list are skipped. The *Bookmarks* tab of the **+** dialog does the same for the current list. On macOS bookmarks can only be imported from a file: export them from the browser first.
-- **Export bookmarks…** saves the sites to an HTML bookmark file, with one folder per list, that any browser can import.
+- **Import bookmarks…** adds bookmarks to a list from a browser's bookmarks (Chrome, Edge, Brave, Opera, Vivaldi, Chromium, Firefox, LibreWolf and other similar browsers; Firefox can stay open) or from an HTML bookmark file exported by any browser. Choose bookmarks and folders with the checkboxes, or find them with the search; bookmarks already in the list are skipped. The *From browsers* tab of the **+** dialog does the same for the list in use. On macOS bookmarks can only be imported from a file: export them from the browser first.
+- **Export bookmarks…** saves the bookmarks to an HTML bookmark file, with one folder per list, that any browser can import.
 
 ## Settings
 
 Open the **Settings** tab (or *Settings* from the icon menu).
 
-- **Keyboard**: click **Change** and press the combination you prefer, for example `Ctrl+Shift+O` (Esc to cancel). Keys F1–F24 are allowed on their own, or any key together with Ctrl, Alt, Shift or Win (Super on Linux, Cmd on macOS). If the combination is already used by another program a message appears and the previous one is kept. *Reset to default* goes back to the default combination.
-- **Behavior**: hide the overlay when it loses focus; check for new versions; start page and search engine of the Browse tab.
-- **Appearance**: accent color; fixed tabs with icon and name, or icon only; **window opacity** (from 30% to 100%, i.e. opaque), to glimpse the game behind the overlay.
+- **Keyboard**: click **Change** and press the shortcut you prefer, for example `Ctrl+Shift+O` (Esc to cancel). Keys F1–F24 are allowed on their own, or any key together with Ctrl, Alt, Shift or Win (Super on Linux, Cmd on macOS). If the shortcut is already used by another application a message appears and the previous one is kept. *Reset to default* goes back to the default shortcut.
+- **Behavior**: hide Overlay Browser when it loses focus; check for new versions; start page and search engine of the Browse tab.
+- **Appearance**: accent color; fixed tabs with icon and name, or icon only; **window opacity** (from 30% to 100%, i.e. opaque), to glimpse the game behind the window.
 - **Language**: the app uses the system language if it is available (English, French, German, Italian, Portuguese, Russian, Spanish), otherwise English; you can choose another one here.
-- **Memory**: after how long unused pages are closed, and the memory used by the app and by each open page, with buttons to close them.
-- **Diagnostics**: the detailed log, useful to report a problem. The log never contains the addresses of the sites or anything about your browsing.
+- **Memory**: after how long the memory of unused pages is freed, and the memory used by Overlay Browser and by each page, with buttons to free it.
+- **Diagnostics**: the detailed log, useful to report a problem. The log never contains the addresses or anything about your browsing.
 
 Changes apply immediately.
 
 ### New versions
 
-The app checks GitHub for a newer version at startup and then every 6 hours. When there is one, a strip below the navigation bar tells you, with a button that opens its download page. It can be turned off in the Settings (*Behavior*). The Microsoft Store version is updated by the Store instead.
+The app checks GitHub for a newer version at startup and then every 6 hours. When there is one, a strip below the address bar tells you, with a button that opens its download page. It can be turned off in the Settings (*Behavior*). The Microsoft Store version is updated by the Store instead.
 
 ## Preferences and uninstalling
 
-Lists, sites, settings and window position are saved in:
+Lists, bookmarks, settings and window position are saved in:
 
 ```
 %APPDATA%\overlay-browser\prefs.json                       (Windows)
@@ -133,7 +133,7 @@ The version installed from the **Microsoft Store** keeps its data in its own pac
 %LOCALAPPDATA%\Packages\FabrizioDiGiuseppe.overlaybrowser_<id>\LocalCache\Roaming\overlay-browser\
 ```
 
-So the Store version and the installer/portable version do not share sites and settings: when switching from one to the other you start from scratch (or copy `prefs.json` by hand, with the app closed).
+So the Store version and the installer/portable version do not share bookmarks and settings: when switching from one to the other you start from scratch (or copy `prefs.json` by hand, with the app closed).
 
 To **uninstall**:
 
