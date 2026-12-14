@@ -77,7 +77,8 @@ When changing one of the areas below, or when updating Electron to a new major v
 
 | Area | Check | Expected |
 | --- | --- | --- |
-| Overlay page (`protectOverlayWindow`) | Drag a link from another browser, then a file from the file manager, onto the Bookmarks page or the Settings | The overlay stays on its page; the log has `overlay page: navigation blocked` |
+| Overlay page (`protectOverlayWindow`) | Drag a link from another browser, then a file from the file manager, onto the Settings; then a file onto the Bookmarks page | The overlay stays on its page; the log has `overlay page: navigation blocked` |
+| Links dropped (`index.js`, `droppedUrl`) | Drag a link from another browser onto the empty Browse tab, then onto the Bookmarks page; then onto the tab bar and the address bar | The page is highlighted while the link is over it; the link opens in Browse; on the Bookmarks page it is offered for the current list; the bars do not take the drop |
 | Overlay page (`overlay-page.js`, fuses) | Start a package, not `npm start`, on the three systems | The Bookmarks page shows with its logo and style, a site opens in its tab; the log has no `overlay page: failed to load` |
 | Site pages (`will-navigate`, `isLocalUrl`) | Drag a file (`.html`, PDF) onto a site page that does not handle drops | The page stays where it is; the log has `site page: navigation to a local address blocked` |
 | Open in default browser (`openInSystemBrowser`) | Choose it from a tab's menu, also over a full-screen game, with "hide when it loses focus" on and then off | The page opens and the browser comes to the front; the overlay hides with the option on, stays on top with it off |

@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { normalizeUrl, addressOrSearch, pageKey, samePage, sameHost, cookieDomain, tabPageUrl, isLocalUrl, popupTitle } = require('../../urls');
+const { normalizeUrl, addressOrSearch, droppedUrl, pageKey, samePage, sameHost, cookieDomain, tabPageUrl, isLocalUrl, popupTitle } = require('../../urls');
 
 // Node's URL parser refuses spaces in a host, Chromium's takes them
 // (escaped): the case of "not an address" in the page is in the UI tests
@@ -32,6 +32,23 @@ test('addressOrSearch: addresses opened, other text searched', () => {
   assert.equal(addressOrSearch('ftp://example.com', tpl), null);
   // %s more than once
   assert.equal(addressOrSearch('a b', 'https://s.example/%s?x=%s'), 'https://s.example/a%20b?x=a%20b');
+});
+
+test('droppedUrl: the first http(s) address of the drag, nothing else', () => {
+  assert.equal(droppedUrl('https://example.com/a\r\nhttps://other.example/', ''), 'https://example.com/a');
+  assert.equal(droppedUrl('# comment\nhttp://example.com', 'ignored'), 'http://example.com/');
+  // No uri-list (dragged text): the text, if it is an address.
+  assert.equal(droppedUrl('', '  https://example.com/x  '), 'https://example.com/x');
+  assert.equal(droppedUrl(undefined, 'HTTPS://Example.com'), 'https://example.com/');
+  // Plain text, even a host, is not taken for an address.
+  assert.equal(droppedUrl('', 'example.com'), null);
+  assert.equal(droppedUrl('', 'wiki of my game'), null);
+  assert.equal(droppedUrl('', 'https://example.com and more'), null);
+  // Files and other schemes.
+  assert.equal(droppedUrl('file:///C:/Users/me/page.html', ''), null);
+  assert.equal(droppedUrl('', 'javascript:alert(1)'), null);
+  assert.equal(droppedUrl('ftp://example.com/', 'https://example.com/'), null);
+  assert.equal(droppedUrl('', ''), null);
 });
 
 test('pageKey / samePage: http(s), www., final / and fragment ignored', () => {

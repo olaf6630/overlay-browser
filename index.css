@@ -191,6 +191,8 @@ button:disabled:hover { background: #2a2a2a; }
 /* Free browsing tab with no page open */
 #browse-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 24px; color: #888; text-align: center; }
 #browse-empty p { margin: 0; }
+/* Bookmarks page or empty Browse tab while a link is dragged over it */
+.drop-over { outline: 2px dashed var(--accent); outline-offset: -6px; background: var(--accent-soft); }
 #browse-suggest { color: var(--accent-text); text-decoration: none; }
 #browse-suggest:hover { text-decoration: underline; }
 #opt-search-custom { flex: 1; min-width: 0; max-width: 420px; }

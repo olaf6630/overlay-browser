@@ -55,6 +55,7 @@
 
   "browse.empty": "Gib oben in der Leiste einen Suchbegriff oder eine Adresse ein.",
   "browse.example": "Probier zum Beispiel:",
+  "browse.dropHint": "Du kannst auch eine Adresse aus einem anderen Browser hierher ziehen.",
   "browse.startHint": "In den Einstellungen kannst du eine Startseite festlegen.",
   "browse.suggestTitle": "Nach „{name}“ suchen",
 

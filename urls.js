@@ -36,6 +36,17 @@
     return template.replaceAll('%s', encodeURIComponent(text));
   }
 
+  // Address of a link dropped on the overlay's own pages (index.js), from
+  // the drag's text/uri-list (the first address; lines starting with # are
+  // comments) or else its text/plain. Only an http(s) address with its
+  // scheme: plain text dragged ("example", a sentence) is not taken for a
+  // host, and files (file:) and the other schemes (javascript:...) give null.
+  function droppedUrl(uriList, text) {
+    const first = (uriList ?? '').split(/\r?\n/).map((s) => s.trim()).find((s) => s && !s.startsWith('#'));
+    const raw = first || (text ?? '').trim();
+    return /^https?:\/\/\S+$/i.test(raw) ? normalizeUrl(raw) : null;
+  }
+
   // Key of a page for telling whether it is a site's address (pageMatch):
   // ignores http/https, "www.", the final "/" of the path and the fragment;
   // `withQuery` false also ignores the query. null if not an address.
@@ -119,5 +130,5 @@
     return u.protocol;
   }
 
-  return { normalizeUrl, addressOrSearch, pageKey, samePage, sameHost, cookieDomain, tabPageUrl, isLocalUrl, popupTitle };
+  return { normalizeUrl, addressOrSearch, droppedUrl, pageKey, samePage, sameHost, cookieDomain, tabPageUrl, isLocalUrl, popupTitle };
 }));

@@ -55,6 +55,7 @@
 
   "browse.empty": "在上方地址栏中搜索或输入地址。",
   "browse.example": "例如尝试：",
+  "browse.dropHint": "你也可以从其他浏览器将地址拖到这里。",
   "browse.startHint": "你可以在“设置”中设置起始页。",
   "browse.suggestTitle": "搜索“{name}”",
 

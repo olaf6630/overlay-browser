@@ -60,6 +60,15 @@ The fixed tab `HOME` (`#home-btn`, star icon), named Bookmarks in the UI.
 - The pages it opens in a new tab stay in it.
 - Context menu of the tab, opened as on the sites' tabs (`openTabMenu`, see [Bookmark tabs](#bookmark-tabs)): only Reload, Open in default browser and Copy address. The last two use the page's current address (the last one visited when the page was closed to free memory) and are disabled when there is none.
 
+## Links dropped on the overlay's pages
+
+- A link dragged from another application (a browser) onto the overlay's own pages is handled by the page (`dragover`/`drop` in `index.js`), never as a navigation of the window.
+- Only an http(s) address with its scheme (`droppedUrl` in `urls.js`): the first address of `text/uri-list`, or else `text/plain`. Files, other schemes (`file:`, `javascript:`…) and plain text that is not an address are ignored.
+- Empty page of the Browse tab: the address opens there, as if typed in the address bar. Its text says so ("You can also drag an address here…", `browse.dropHint`).
+- Bookmarks page: an address that is already a bookmark of the current list (`pageMatch`) opens its tab; otherwise the user is asked whether to add it to the current list (`openDialog.newTab`, as "Open in new tab"), and the Bookmarks page stays (`dropOnHome`).
+- While a link is dragged over one of these pages, it is highlighted (`.drop-over`).
+- Not handled, as before: drops on the Settings, on the tab bar and the address bar (their draggable areas, `-webkit-app-region: drag`, are not expected to receive drops: checked by hand, see "Manual checks" in [test/README.md](../test/README.md)), on a field of a page (the text is inserted) and dragged files. The default drop, a navigation of the window, is blocked by `main.js` (see [Window, shortcut and tray](#window-shortcut-and-tray)). The site pages are `<webview>`s and get their own drops.
+
 ## Page menu ("…")
 
 - Button right of the address (sites' tabs and Browse, `#nav-more`) with a menu of operations on the active page (`#nav-menu`, closed by a click elsewhere, Esc, a tab change, the overlay hiding).

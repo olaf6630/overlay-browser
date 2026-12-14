@@ -55,6 +55,7 @@
 
   "browse.empty": "Pesquise ou digite um endereço na barra acima.",
   "browse.example": "Experimente, por exemplo:",
+  "browse.dropHint": "Você também pode arrastar um endereço de outro navegador para cá.",
   "browse.startHint": "Você pode definir uma página inicial nas Configurações.",
   "browse.suggestTitle": "Pesquisar “{name}”",
 

@@ -1,4 +1,4 @@
-const { normalizeUrl, samePage, sameHost, cookieDomain, tabPageUrl } = OverlayUrls;
+const { normalizeUrl, droppedUrl, samePage, sameHost, cookieDomain, tabPageUrl } = OverlayUrls;
 const $ = (id) => document.getElementById(id);
 const homeBtn = $('home-btn'), tabsEl = $('tabs'), leftBtn = $('left'), rightBtn = $('right');
 const home = $('home'), listsEl = $('lists'), views = $('views');
@@ -499,6 +499,71 @@ browseSuggest.onclick = (e) => {
   browseTo(searchTemplate().replaceAll('%s', encodeURIComponent(text)));
   webviews.get(BROWSE)?.focus();
 };
+
+// ---------- links dropped on the overlay's pages ----------
+//
+// A link dragged onto the empty page of the Browse tab opens there; onto
+// the Bookmarks page it is offered as a new bookmark of the current list.
+// Only http(s) addresses (droppedUrl, urls.js). Files, drops on the
+// Settings and on the bars keep the default, a navigation of the window
+// that main.js blocks; the fields keep theirs (the text is inserted). The
+// site pages are <webview>s: they get their own drops.
+function dropZone(e) {
+  const target = e.target;
+  if (!(target instanceof Element) || target.closest('input, textarea, select, [contenteditable]')) return null;
+  const zone = target.closest('#home, #browse-empty');
+  if (!zone || zone.hidden || (zone === home && active !== null)) return null;
+  const types = e.dataTransfer?.types ?? [];
+  if (types.includes('Files') || !(types.includes('text/uri-list') || types.includes('text/plain'))) return null;
+  return zone;
+}
+let dropOver = null;   // zone highlighted while a link is dragged over it
+function highlightDrop(zone) {
+  if (zone === dropOver) return;
+  dropOver?.classList.remove('drop-over');
+  zone?.classList.add('drop-over');
+  dropOver = zone;
+}
+document.addEventListener('dragover', (e) => {
+  const zone = dropZone(e);
+  highlightDrop(zone);
+  if (zone) e.preventDefault();
+});
+// Out of the window (no element entered): the highlight goes.
+document.addEventListener('dragleave', (e) => { if (!e.relatedTarget) highlightDrop(null); });
+document.addEventListener('drop', (e) => {
+  highlightDrop(null);
+  const zone = dropZone(e);
+  if (!zone) return;
+  e.preventDefault();
+  const url = droppedUrl(e.dataTransfer.getData('text/uri-list'), e.dataTransfer.getData('text/plain'));
+  if (!url) { logAction('link dropped: not an http(s) address, ignored'); return; }
+  if (zone === home) { dropOnHome(url); return; }
+  logAction('link dropped: opened in Browse');
+  browseTo(url);
+  webviews.get(BROWSE)?.focus();
+});
+
+// On the Bookmarks page: an address that is already a bookmark of the
+// current list opens its tab; otherwise, after a confirmation, it is added
+// to the list and the page stays (as with its "Add" field).
+async function dropOnHome(url) {
+  const existing = pageMatch(url);
+  if (existing) { logAction(`link dropped: Home, already ${siteRef(existing.id)}`); activate(existing.id); return; }
+  const l = currentList();
+  const ok = await openDialog({
+    message: t('openDialog.newTab', { url, list: listName(l) }),
+    okLabel: t('addDialog.ok'),
+  });
+  // A list not created yet is a new object at every call: it is the same
+  // list if it is still for the same application.
+  const cur = currentList();
+  if (!ok || (cur !== l && (cur.id || l.id || !sameMatch(cur.match, l.match)))) {
+    logAction('link dropped: Home, cancelled');
+    return;
+  }
+  addSite(l, url);
+}
 
 navBack.onclick = () => webviews.get(active)?.goBack();
 navForward.onclick = () => webviews.get(active)?.goForward();
