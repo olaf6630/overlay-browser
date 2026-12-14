@@ -6,32 +6,32 @@ Overlay Browser
 
 ## Description
 
-Ein Browser fürs Spielen: Er bleibt über dem Spiel, öffnet und schließt sich mit einer Tastenkombination und merkt sich für jedes Spiel seine Seiten.
+Ein Browser fürs Spielen: Er bleibt über dem Spiel, wird mit einer Tastenkombination angezeigt und ausgeblendet und merkt sich die Lesezeichen jedes Spiels.
 
-Wikis, Karten, Rechner und Datenbanken immer griffbereit, während du spielst, ohne das Spiel zu verlassen. Drücke Win+F10 und das Overlay erscheint über dem Spiel; drücke die Kombination noch einmal und es verschwindet, die Tastatur gehört wieder dem Spiel. Die Seiten bleiben genau dort, wo du sie verlassen hast.
+Wikis, Karten, Rechner und Datenbanken immer griffbereit, während du spielst, ohne das Spiel zu verlassen. Drücke Win+F10 und Overlay Browser erscheint über dem Spiel; drücke die Tastenkombination noch einmal und er verschwindet, die Tastatur gehört wieder dem Spiel. Die Seiten bleiben genau dort, wo du sie verlassen hast.
 
-EINE SEITENLISTE PRO SPIEL
-Overlay Browser erkennt das Spiel, über dem du es öffnest, und zeigt die Seiten dieses Spiels: sein Wiki, seine Karte, seinen Build-Rechner. Über einem anderen Spiel findest du dessen Tabs. Listen entstehen, sobald du die erste Seite hinzufügst, und tragen den Namen des Spiels. Das Overlay öffnet sich immer wieder auf dem zuletzt benutzten Tab.
+EINE LESEZEICHENLISTE PRO SPIEL
+Overlay Browser erkennt das Spiel, über dem du ihn anzeigst, und zeigt die Lesezeichen dieses Spiels, jedes in seinem Tab: sein Wiki, seine Karte, seinen Build-Rechner. Über einem anderen Spiel findest du dessen Tabs. Listen entstehen, sobald du das erste Lesezeichen hinzufügst, und tragen den Namen des Spiels. Overlay Browser öffnet sich immer wieder auf dem zuletzt benutzten Tab.
 
 GEMACHT, UM NICHT ZU STÖREN
 - Immer über dem Spiel, ein- und ausgeblendet mit einer Tastenkombination deiner Wahl.
-- Einstellbare Deckkraft des Fensters, um das Spiel hinter dem Overlay zu sehen.
-- Keine Schaltfläche in der Taskleiste: Die App wartet im Infobereich.
-- Seiten, die du nicht ansiehst, werden nach einer Weile geschlossen, um Speicher zu sparen, und laden dort neu, wo du sie verlassen hast.
+- Einstellbare Deckkraft des Fensters, um das Spiel dahinter zu sehen.
+- Keine Schaltfläche in der Taskleiste: Overlay Browser wartet im Infobereich.
+- Der Speicher der Seiten, die du nicht ansiehst, wird nach einer Weile freigegeben, und sie laden dort neu, wo du sie verlassen hast.
 
 EIN ECHTER BROWSER
 - Tabs behalten ihre Seite, ihren Verlauf und deine Anmeldung.
-- Ein Tab „Surfen“, um jede beliebige Seite zu öffnen oder mit der Suchmaschine deiner Wahl zu suchen.
-- Hefte jede Seite als neuen Tab an die Liste des Spiels an.
+- Ein Tab „Surfen“, um jede beliebige Adresse zu öffnen oder mit der Suchmaschine deiner Wahl zu suchen.
+- Füge jede Seite als Lesezeichen der Liste des Spiels hinzu, in einem eigenen Tab.
 - Anmeldefenster wie „Mit Google anmelden“ funktionieren.
-- Importiere Seiten aus den Lesezeichen von Chrome, Edge, Firefox, Brave, Opera, Vivaldi und anderen Browsern oder aus einer Lesezeichendatei; exportiere deine Listen als Lesezeichendatei.
+- Importiere die Lesezeichen von Chrome, Edge, Firefox, Brave, Opera, Vivaldi und anderen Browsern oder aus einer Lesezeichendatei; exportiere deine Listen als Lesezeichendatei.
 
 PRIVAT UND KOSTENLOS
 Kein Konto, keine Werbung, kein Tracking: Deine Listen und Einstellungen bleiben auf deinem Computer. Overlay Browser ist kostenlos und Open Source (Apache License 2.0).
 
 Verfügbar auf Deutsch, Englisch, Französisch, Italienisch, Portugiesisch, Russisch und Spanisch.
 
-Tipp: Spiele im exklusiven Vollbildmodus können jedes Fenster verdecken. Wenn das Overlay über einem Spiel nicht erscheint, stelle das Spiel auf randloses Fenster um.
+Tipp: Spiele im exklusiven Vollbildmodus können jedes Fenster verdecken. Wenn Overlay Browser über einem Spiel nicht erscheint, stelle das Spiel auf randloses Fenster um.
 
 ## What's new in this version
 
@@ -45,13 +45,13 @@ Der Lesezeichen-Import findet mehr Browser und mehr Lesezeichen.
 ## Product features
 
 1. Bleibt über dem Spiel, ein- und ausgeblendet mit einer Tastenkombination (standardmäßig Win+F10)
-2. Eine Seitenliste pro Spiel, automatisch nach dem Spiel gewählt, über dem du es öffnest
-3. Tabs behalten Seite und Position, wenn du den Tab wechselst oder das Overlay ausblendest
-4. Einstellbare Deckkraft, um das Spiel hinter dem Overlay zu sehen
-5. Tab „Surfen“, um jede Seite zu öffnen oder mit deiner Lieblingssuchmaschine zu suchen
-6. Hefte jede Seite als neuen Tab an die Liste des Spiels an
-7. Seiten aus den Lesezeichen der Browser oder aus einer Lesezeichendatei importieren; Listen als Lesezeichen exportieren
-8. Unbenutzte Seiten werden nach einer Weile geschlossen, um Speicher zu sparen, und laden dort neu, wo du sie verlassen hast
+2. Eine Lesezeichenliste pro Spiel, automatisch nach dem Spiel gewählt, über dem du ihn anzeigst
+3. Tabs behalten Seite und Position, wenn du den Tab wechselst oder Overlay Browser ausblendest
+4. Einstellbare Deckkraft, um das Spiel hinter dem Fenster zu sehen
+5. Tab „Surfen“, um jede Adresse zu öffnen oder mit deiner Lieblingssuchmaschine zu suchen
+6. Jede Seite als Lesezeichen der Liste des Spiels hinzufügen
+7. Lesezeichen aus den Browsern oder aus einer Lesezeichendatei importieren; Listen als Lesezeichen exportieren
+8. Der Speicher unbenutzter Seiten wird nach einer Weile freigegeben, und sie laden dort neu, wo du sie verlassen hast
 9. Anmeldefenster wie „Mit Google anmelden“ funktionieren
 10. Akzentfarbe und kompakte Tabs
 11. In 7 Sprachen verfügbar
@@ -63,7 +63,7 @@ Bildunterschriften, in der Reihenfolge der Dateien in `screenshots/de-DE/`:
 
 1. `1-site.png`: Das Wiki des Spiels, nur einen Tastendruck vom Spiel entfernt
 2. `2-map.png`: Jedes Spiel hat seine eigenen Tabs: Wiki, Karte, Rechner
-3. `3-home.png`: Eine Seitenliste pro Spiel, automatisch gewählt
+3. `3-home.png`: Eine Lesezeichenliste pro Spiel, automatisch gewählt
 4. `4-settings.png`: Deine Tastenkombination, Deckkraft, Akzentfarbe und mehr
 
 ## Short description

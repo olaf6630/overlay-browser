@@ -11,55 +11,56 @@ The terms the UI uses for the app's entities, in every supported language. The t
 
 ## Terms
 
-| Entity | Definition | en | it | fr |
-| --- | --- | --- | --- | --- |
-| Tab | An element of the tab bar that shows a page when chosen. | tab | scheda | onglet |
-| Bookmark | An entry of a list: name, address and icon, opened in a tab of its own. The same as a bookmark of a browser: imported from browsers into the lists, exported from the lists to browsers. Also in the names of the browsers' bookmark folders. | bookmark | segnalibro | marque-page |
-| Address | The URL of a page: what is typed in the address field, saved in a list, copied, opened. | address | indirizzo | adresse |
-| Page | What is loaded in a tab, at an address. | page | pagina | page |
-| Site | A website, as the origin of its pages: who asks to download a file or to open another application, whose cookies are deleted, what an address outside the tab's own leads to. Only in this meaning. | site | sito | site |
-| Application | Any program on the computer: above all the one the overlay is shown over, which the lists belong to; also what a link or a downloaded file can start. Not Overlay Browser itself, which is called by its name. Games are applications: "game" only as an example, or in presenting the app. | application | applicazione | application |
-| Overlay Browser | The app itself, and its window shown over the other applications: called by its name. "Window" only where the window as such matters (its opacity, what is behind it). | Overlay Browser | Overlay Browser | Overlay Browser |
-| Browser | A web browser other than Overlay Browser: the default browser of the system, the browsers whose bookmarks are imported. | browser | browser | navigateur |
-| Keyboard shortcut | The keys that show and hide Overlay Browser. Just shortcut where the context is the keyboard (the Settings). "Combination" only for its form: a function key or a combination with Ctrl, Alt… | keyboard shortcut | scorciatoia da tastiera | raccourci clavier |
-| Bookmarks page | The fixed tab with all the lists and their bookmarks, the import and export of bookmarks, the version and About; the code calls it Home (`HOME`, `':home'`). | Bookmarks | Segnalibri | Marque-pages |
-| List in use | The list whose bookmarks are in the tab bar: the application's list, or the list chosen by hand. Marked with a badge on the Bookmarks page. | in use | in uso | utilisée |
-| Application's list | The list of the application the overlay is shown over, the General list when none is detected: the one in use unless a list is chosen by hand. | application's list | lista dell'applicazione | liste de l'application |
-| General list | The list used when no application is detected: always there, it cannot be removed. | General | Generale | Générale |
-| List chosen by hand | A list made the one in use with "Use": it stays in use with any application, even after a restart, until "Back to" the application's list. The code calls it pinned (`pinnedList`). | chosen by hand | scelta a mano | choisie manuellement |
-| Ready-made list | A list shipped with the app for a given application, offered on the Bookmarks page when that application has no list (the predefined lists of the code, disabled for now). | ready-made list | lista già pronta | liste toute prête |
-| Default | What applies when the user has not chosen otherwise: the default browser of the system, the default shortcut. Only in this meaning. | default | predefinito | par défaut |
-| Fixed tabs | The tabs always there, which belong to no list: Bookmarks, Browse, Settings. Not to be confused with the pinned tabs of browsers. | fixed tabs | schede fisse | onglets fixes |
-| Browse tab | The fixed tab for any address or search, one for all the lists. | Browse | Naviga | Naviguer |
-| Settings | The fixed tab with the options of Overlay Browser. | Settings | Impostazioni | Paramètres |
-| Address bar | The bar below the tabs, with the address field and the buttons of the page (back, forward, reload, add to bookmarks, more). | address bar | barra dell'indirizzo | barre d'adresse |
-| Browsing | Using the web in general: what the diagnostic log never records. Only in this meaning. | browsing | navigazione | navigation |
-| Start page | The page a tab starts from, and goes back to with its button: the bookmark's address for a bookmark's tab, the page chosen in the Settings (if any) for the Browse tab. Named after its tab only where the tab is not in sight (the Settings). | start page | pagina iniziale | page d'accueil |
+| Entity | Definition | en | it | fr | de |
+| --- | --- | --- | --- | --- | --- |
+| Tab | An element of the tab bar that shows a page when chosen. | tab | scheda | onglet | Tab |
+| Bookmark | An entry of a list: name, address and icon, opened in a tab of its own. The same as a bookmark of a browser: imported from browsers into the lists, exported from the lists to browsers. Also in the names of the browsers' bookmark folders. | bookmark | segnalibro | marque-page | Lesezeichen |
+| Address | The URL of a page: what is typed in the address field, saved in a list, copied, opened. | address | indirizzo | adresse | Adresse |
+| Page | What is loaded in a tab, at an address. | page | pagina | page | Seite |
+| Site | A website, as the origin of its pages: who asks to download a file or to open another application, whose cookies are deleted, what an address outside the tab's own leads to. Only in this meaning. | site | sito | site | Website |
+| Application | Any program on the computer: above all the one the overlay is shown over, which the lists belong to; also what a link or a downloaded file can start. Not Overlay Browser itself, which is called by its name. Games are applications: "game" only as an example, or in presenting the app. | application | applicazione | application | Anwendung |
+| Overlay Browser | The app itself, and its window shown over the other applications: called by its name. "Window" only where the window as such matters (its opacity, what is behind it). | Overlay Browser | Overlay Browser | Overlay Browser | Overlay Browser |
+| Browser | A web browser other than Overlay Browser: the default browser of the system, the browsers whose bookmarks are imported. | browser | browser | navigateur | Browser |
+| Keyboard shortcut | The keys that show and hide Overlay Browser. Just shortcut where the context is the keyboard (the Settings). "Combination" only for its form: a function key or a combination with Ctrl, Alt… | keyboard shortcut | scorciatoia da tastiera | raccourci clavier | Tastenkombination |
+| Bookmarks page | The fixed tab with all the lists and their bookmarks, the import and export of bookmarks, the version and About; the code calls it Home (`HOME`, `':home'`). | Bookmarks | Segnalibri | Marque-pages | Lesezeichen |
+| List in use | The list whose bookmarks are in the tab bar: the application's list, or the list chosen by hand. Marked with a badge on the Bookmarks page. | in use | in uso | utilisée | in Verwendung |
+| Application's list | The list of the application the overlay is shown over, the General list when none is detected: the one in use unless a list is chosen by hand. | application's list | lista dell'applicazione | liste de l'application | Liste der Anwendung |
+| General list | The list used when no application is detected: always there, it cannot be removed. | General | Generale | Générale | Allgemein |
+| List chosen by hand | A list made the one in use with "Use": it stays in use with any application, even after a restart, until "Back to" the application's list. The code calls it pinned (`pinnedList`). | chosen by hand | scelta a mano | choisie manuellement | manuell gewählt |
+| Ready-made list | A list shipped with the app for a given application, offered on the Bookmarks page when that application has no list (the predefined lists of the code, disabled for now). | ready-made list | lista già pronta | liste toute prête | vorgefertigte Liste |
+| Default | What applies when the user has not chosen otherwise: the default browser of the system, the default shortcut. Only in this meaning. | default | predefinito | par défaut | Standard |
+| Fixed tabs | The tabs always there, which belong to no list: Bookmarks, Browse, Settings. Not to be confused with the pinned tabs of browsers. | fixed tabs | schede fisse | onglets fixes | feste Tabs |
+| Browse tab | The fixed tab for any address or search, one for all the lists. | Browse | Naviga | Naviguer | Surfen |
+| Settings | The fixed tab with the options of Overlay Browser. | Settings | Impostazioni | Paramètres | Einstellungen |
+| Address bar | The bar below the tabs, with the address field and the buttons of the page (back, forward, reload, add to bookmarks, more). | address bar | barra dell'indirizzo | barre d'adresse | Adressleiste |
+| Browsing | Using the web in general: what the diagnostic log never records. Only in this meaning. | browsing | navigazione | navigation | Surfverhalten |
+| Start page | The page a tab starts from, and goes back to with its button: the bookmark's address for a bookmark's tab, the page chosen in the Settings (if any) for the Browse tab. Named after its tab only where the tab is not in sight (the Settings). | start page | pagina iniziale | page d'accueil | Startseite |
 
 ## Actions
 
-| Action | Where | en | it | fr |
-| --- | --- | --- | --- | --- |
-| Add a page to the bookmarks: it becomes a new bookmark of the current list, in a tab of its own | Navigation bar of the Browse tab and of a bookmark's tab, its confirmation | Add to bookmarks | Aggiungi ai segnalibri | Ajouter aux marque-pages |
-| Remove a bookmark: take it out of its list, closing its tab | Tab menu, × of the tab, its confirmation; in its row on the Bookmarks page just Remove (it: Rimuovi, fr: Supprimer) | Remove bookmark | Rimuovi segnalibro | Supprimer le marque-page |
-| Free memory: unload the page of a tab, which loads again from its last address when the tab is opened | Tab menu, Memory in the Settings, the setting that does it on its own after a time | Free memory | Libera memoria | Libérer la mémoire |
-| Reload: load the page of a tab again; also what the page does when its tab is opened after its memory was freed ("reloads from the last address visited") | Navigation bar, tab menu, the texts about memory | Reload | Ricarica | Actualiser |
-| Show and hide Overlay Browser | Tray menu, the shortcut and its setting, About, the detailed log's description | Show, Hide | Mostra, Nascondi | Afficher, Masquer |
-| Close a window or a notice: About, the update strip, a dialog | Only there | Close | Chiudi | Fermer |
+| Action | Where | en | it | fr | de |
+| --- | --- | --- | --- | --- | --- |
+| Add a page to the bookmarks: it becomes a new bookmark of the current list, in a tab of its own | Navigation bar of the Browse tab and of a bookmark's tab, its confirmation | Add to bookmarks | Aggiungi ai segnalibri | Ajouter aux marque-pages | Als Lesezeichen hinzufügen |
+| Remove a bookmark: take it out of its list, closing its tab | Tab menu, × of the tab, its confirmation; in its row on the Bookmarks page just Remove (it: Rimuovi, fr: Supprimer, de: Entfernen) | Remove bookmark | Rimuovi segnalibro | Supprimer le marque-page | Lesezeichen entfernen |
+| Free memory: unload the page of a tab, which loads again from its last address when the tab is opened | Tab menu, Memory in the Settings, the setting that does it on its own after a time | Free memory | Libera memoria | Libérer la mémoire | Speicher freigeben |
+| Reload: load the page of a tab again; also what the page does when its tab is opened after its memory was freed ("reloads from the last address visited") | Navigation bar, tab menu, the texts about memory | Reload | Ricarica | Actualiser | Neu laden |
+| Show and hide Overlay Browser | Tray menu, the shortcut and its setting, About, the detailed log's description | Show, Hide | Mostra, Nascondi | Afficher, Masquer | Anzeigen, Ausblenden |
+| Close a window or a notice: About, the update strip, a dialog | Only there | Close | Chiudi | Fermer | Schließen |
 
 ## Verbs
 
-| Verb | Meaning | en | it | fr |
-| --- | --- | --- | --- | --- |
-| Remove | Take something out of where it is: a bookmark out of its list, a list out of the lists. | Remove | Rimuovi | Supprimer |
-| Delete | Erase data, for good: the cookies, the content of the log. | Delete | Elimina | Supprimer |
-| Clear | Take the content away, the container stays: the log, a field. | Clear | Svuota | Vider |
+| Verb | Meaning | en | it | fr | de |
+| --- | --- | --- | --- | --- | --- |
+| Remove | Take something out of where it is: a bookmark out of its list, a list out of the lists. | Remove | Rimuovi | Supprimer | Entfernen |
+| Delete | Erase data, for good: the cookies, the content of the log. | Delete | Elimina | Supprimer | Löschen |
+| Clear | Take the content away, the container stays: the log, a field. | Clear | Svuota | Vider | Leeren |
 
 Not used: in Italian "cancella" for erasing (Elimina instead); "Annulla" (en: Cancel, fr: Annuler) is only for giving up an operation. In French Remove and Delete are both "Supprimer", as in the French browsers.
 
 ## Language notes
 
 - French: "vous", as the French browsers; "marque-page" for a bookmark, as Firefox, the same term as "segnalibro" in Italian, though Chrome and Edge say "favori".
+- German: "du", as the texts already did; "Lesezeichen" for the Bookmarks page too, now that "Startseite" is only the start page; "Tastenkombination" for the keyboard shortcut, the usual German term (Windows, browsers); "Surfen" is the Browse tab, so browsing is "Surfverhalten".
 
 ## Icons
 
