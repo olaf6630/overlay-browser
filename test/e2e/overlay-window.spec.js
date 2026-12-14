@@ -172,3 +172,57 @@ test('a failed load of the overlay page is logged as an error, without the addre
   await expect.poll(logText).toContain('overlay page: failed to load (ERR_FILE_NOT_FOUND)');
   expect(logText()).not.toContain('secret');
 });
+
+// No application menu on Windows and Linux, the Edit menu alone on macOS:
+// the shortcuts of Electron's default menu do nothing (#2), nor F12, which
+// opens the developer tools with `npm start` only.
+test("the shortcuts of Electron's default menu have no effect", async () => {
+  o = await launch();
+  const { page } = o;
+  const roles = await o.app.evaluate(({ Menu }) => {
+    const all = (menu) => (menu?.items ?? []).flatMap((i) => [i.role ?? '', ...all(i.submenu)]);
+    const menu = Menu.getApplicationMenu();
+    return { menu: !!menu, roles: all(menu).map((r) => r.toLowerCase()) };
+  });
+  expect(roles.menu).toBe(process.platform === 'darwin');
+  for (const role of ['reload', 'forcereload', 'close', 'toggledevtools', 'togglefullscreen', 'zoomin', 'zoomout', 'resetzoom']) {
+    expect(roles.roles).not.toContain(role);
+  }
+
+  // Sent as native input events (Playwright's keys do not reach the menu's
+  // shortcuts), Ctrl+W last: it would close the app.
+  await page.evaluate(() => { window.notReloaded = true; });
+  const mod = process.platform === 'darwin' ? 'meta' : 'control';
+  for (const [keyCode, ...modifiers] of [['I', mod, 'shift'], ['F12'], ['F11'], ['Plus', mod], ['R', mod], ['R', mod, 'shift'], ['W', mod]]) {
+    await o.app.evaluate(({ BrowserWindow }, { keyCode, modifiers }) => {
+      const { webContents } = BrowserWindow.getAllWindows()[0];
+      webContents.sendInputEvent({ type: 'keyDown', keyCode, modifiers });
+      webContents.sendInputEvent({ type: 'keyUp', keyCode, modifiers });
+    }, { keyCode, modifiers });
+  }
+  await new Promise((resolve) => setTimeout(resolve, 1000));
+  expect(await page.evaluate(() => window.notReloaded)).toBe(true);
+  expect(await o.app.evaluate(({ BrowserWindow }) => {
+    const w = BrowserWindow.getAllWindows()[0];
+    return { visible: w.isVisible(), fullScreen: w.isFullScreen(), devTools: w.webContents.isDevToolsOpened(), zoom: w.webContents.getZoomLevel() };
+  })).toEqual({ visible: true, fullScreen: false, devTools: false, zoom: 0 });
+});
+
+// The developer tools are off outside `npm start` (DEV_TOOLS in main.js,
+// off in the tests as in the packages): for the overlay page, the site
+// pages and their popups.
+test('the developer tools cannot be opened', async () => {
+  const url = server.url('/Start');
+  o = await launch({ prefs: { lists: [list(null, [site(url, 'Start')])] } });
+  await o.page.locator('#tabs .tab').first().click();
+  await o.inSite(url, () => { window.open('/Popup', 'popup', 'width=300,height=200'); });
+  await expect.poll(windowCount).toBe(2);
+  const opened = await o.app.evaluate(async ({ webContents }) => {
+    const all = webContents.getAllWebContents();
+    for (const w of all) w.openDevTools({ mode: 'detach' });
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    return all.map((w) => ({ type: w.getType(), devTools: w.isDevToolsOpened() }));
+  });
+  expect(opened.map((w) => w.type).sort()).toEqual(['window', 'window', 'webview'].sort());
+  expect(opened.filter((w) => w.devTools)).toEqual([]);
+});

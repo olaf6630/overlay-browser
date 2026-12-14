@@ -63,6 +63,30 @@ const TEST_DIR = process.env.OVERLAY_TEST_DIR || null;
 // machine, also without such devices (the CI's).
 if (TEST_DIR) app.commandLine.appendSwitch('use-fake-device-for-media-stream');
 
+// Developer tools only with `npm start`, for the overlay page, the site
+// pages and their popups: in the packages their console could use the
+// bridge to the main process (window.overlay), and a user could be talked
+// into pasting code there. Off in the tests too, which check it.
+const DEV_TOOLS = !app.isPackaged && !TEST_DIR;
+
+// With `npm start`, F12 opens or closes the developer tools of the page that
+// has the keyboard (overlay page, site page, popup), in a window of their
+// own: the overlay's is small and has no frame. There is no application
+// menu, hence no other shortcut (see 'init' in platform/generic.js). The
+// developer tools' own page is left alone: F12 there closes them already.
+if (DEV_TOOLS) {
+  app.on('web-contents-created', (_e, contents) => {
+    contents.on('before-input-event', (event, input) => {
+      if (input.type !== 'keyDown' || input.key !== 'F12' ||
+        input.control || input.shift || input.alt || input.meta) return;
+      if (webContents.getAllWebContents().some((w) => w.devToolsWebContents === contents)) return;
+      event.preventDefault();
+      if (contents.isDevToolsOpened()) contents.closeDevTools();
+      else contents.openDevTools({ mode: 'detach' });
+    });
+  });
+}
+
 // Fixed data folder: without this line the packaged app would use the
 // productName ("Overlay Browser") and would not find the existing
 // preferences. Run from the sources, a folder of its own, started from the
@@ -804,6 +828,9 @@ function handleWindowOpen(contents) {
   });
   contents.on('did-create-window', (popup, details) => {
     popup.removeMenu();
+    // The popups ignore `devTools: false` (set by overrideBrowserWindowOptions,
+    // Electron 45): closed as soon as they open.
+    if (!DEV_TOOLS) popup.webContents.on('devtools-opened', () => popup.webContents.closeDevTools());
     popup.setAlwaysOnTop(true, ...platform.topLevel);
     const showOrigin = (url) => {
       if (!popup.isDestroyed()) popup.setTitle(popupTitle(url, t('popup.notSecure')));
@@ -871,6 +898,7 @@ app.on('web-contents-created', (_e, contents) => {
     webPreferences.nodeIntegrationInSubFrames = false;
     webPreferences.contextIsolation = true;
     webPreferences.sandbox = true;
+    webPreferences.devTools = DEV_TOOLS;
   });
   // Also on the overlay's own page, created before `win` is set: harmless,
   // it never navigates anyway (see 'overlay window').
@@ -1730,6 +1758,7 @@ function start() {
       webviewTag: true,
       session: pageSession(),
       preload: path.join(__dirname, 'preload.js'),
+      devTools: DEV_TOOLS,
     },
   });
   win.setAlwaysOnTop(true, ...platform.topLevel);

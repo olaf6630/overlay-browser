@@ -57,7 +57,7 @@ like a web page. `helpers.js`:
 - `focus.spec.js` needs a window manager that moves the focus between
   windows: skipped on the Linux runner (xvfb has none).
 
-In test mode Chromium has a fake camera and microphone, so that a site's request reaches the permission handler also on machines without them.
+In test mode Chromium has a fake camera and microphone, so that a site's request reaches the permission handler also on machines without them. The developer tools are off, as in the packages (`DEV_TOOLS` in `main.js`), so that the UI tests check it.
 
 The Electron fuses exist only in the packages: `npm run check:fuses` checks
 those built in `dist/` against `package.json` (run by the release workflow),

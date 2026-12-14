@@ -20,6 +20,7 @@ The overlay page (`index.html`) is the only page with the bridge to the main pro
 - **It has an address of its own**, `app://overlay/index.html`, not a `file://` one (`overlay-page.js`, 'overlay page' in `main.js`). The protocol serves only the files in a list, and exists only in the page's own session, so a site cannot load the page or its files, not even in a frame. Links of the sites to `app:` are blocked.
 - **Its Content-Security-Policy** allows only the app's own scripts, styles and images: no inline scripts, no remote code. See "Processes and IPC" in [architecture.md](architecture.md). A CSP violation fails any UI test.
 - **Every IPC channel answers the overlay page only** (`fromOverlay`). A message from any other frame is refused and logged. See [architecture.md](architecture.md).
+- **No developer tools in the packages** (`DEV_TOOLS` in `main.js`, also for the site pages and their popups): their console on the overlay page could use the bridge, and a user could be talked into pasting code there. Electron's default menu is removed on Windows and Linux (`platform.init`), with its shortcuts (Ctrl+Shift+I, Ctrl+R, Ctrl+W…); macOS has the App and Edit menus only. See "Window, shortcut and tray" in [features.md](features.md).
 - **The menu of the tabs** (`tab:menu`) takes from the page the tab's state and its addresses (the site's, the page's), and only http(s) addresses are copied; its items and labels are chosen by `main.js`.
 - **Addresses opened in the system browser** (`openInSystemBrowser`): http(s) only, checked by `main.js`, because the system would open any other address with whatever application handles it. For the About links (`about:open`) the page sends only a name; for a tab (`tab:menu`) it sends the page's address, which is opened only if the user chooses the command in the native menu; for a link of the site pages and their popups (context menu, Open link in default browser) the address is the one Chromium gives in the `context-menu` event, opened only from the native menu, without the confirmation of the links to other applications.
 
@@ -54,7 +55,6 @@ The app's own requests, for the title of a site being added and for the update c
 - **Cookie encryption is one-way.** Once a package has encrypted the cookies, an executable without the fuse can no longer read them. That includes 1.0.0 and `npm start`. For this reason `npm start` uses its own data folder, `overlay-browser-dev`.
 - **The asar integrity fuses are not on yet.** `onlyLoadAppFromAsar` and `enableEmbeddedAsarIntegrityValidation` protect only a signed executable: whoever can change the asar can also change an unsigned executable. They come with code signing (#40; on macOS they also need #41).
 - **The site pages present themselves as Chrome** (`chrome-hints.js`, user agent without `Electron/`). Without it, Google refuses "Continue with Google" in an embedded browser. Its code runs in every page, so it must stay minimal. See "Google login" in [features.md](features.md); its declaration is #12.
-- **DevTools and Electron's default menu stay available** for now (#2).
 
 ## Known gaps
 
