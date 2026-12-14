@@ -500,10 +500,13 @@ function detectForegroundApp() {
 // overlay: a login left halfway is found again at the next show.
 let hiddenPopups = [];
 
-function hideWindow(reason = 'other') {
+// giveFocusBack false: the focus is not given back to the window that had it
+// before the show (the game), for a window that the overlay has just asked
+// another application to open (the file manager), which the game would cover.
+function hideWindow(reason = 'other', { giveFocusBack = true } = {}) {
   log(`hide (${reason}): ${Date.now() - shownAt} ms after show`);
   tabMenu?.menu.closePopup(win);   // it would stay on the screen
-  platformCall('beforeHide');
+  if (giveFocusBack) platformCall('beforeHide');
   hiddenPopups = win.getChildWindows().filter((w) => w.isVisible());
   for (const w of hiddenPopups) w.hide();
   win.hide();
@@ -1381,9 +1384,14 @@ handle('log:clear', () => {
   log('ui: log emptied');
   return true;
 });
+// Opens the file manager on overlay.log (not in test mode: the file is
+// recorded in overlayTest.shownInFolder), then hides the overlay, which is
+// always on top and would cover the file manager.
 handle('log:show', () => {
   try { fs.appendFileSync(logFile(), ''); } catch { /* shown anyway */ }
-  shell.showItemInFolder(logFile());
+  if (TEST_DIR) global.overlayTest.shownInFolder.push(logFile());
+  else shell.showItemInFolder(logFile());
+  if (win.isVisible()) hideWindow('log', { giveFocusBack: false });
 });
 // Removes the cookies of a domain (the host of the active page without
 // "www.", see cookieDomain in index.js) from the session shared by all the
@@ -1774,6 +1782,7 @@ if (TEST_DIR) {
     show: () => showWindow('test'),
     hide: () => hideWindow('test'),
     openedInBrowser: [],   // addresses, see openInSystemBrowser
+    shownInFolder: [],     // files, see 'log:show'
     platform,              // to replace what depends on the real focus
     prefs: () => prefs,
     // The keyboard hook's state (the hook itself is not started in tests).
