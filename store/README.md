@@ -26,7 +26,7 @@ store/
 3. **Partner Center**, new submission of the app:
    - *Packages*: upload the `.appx`.
    - *Store listings*: one listing per language of the package (`appx.languages`
-     in `package.json`: en-US, it-IT, de-DE, es-ES, fr-FR, pt-BR, ru-RU), with
+     in `package.json`: en-US, it-IT, de-DE, es-ES, fr-FR, pt-BR, ru-RU, zh-CN), with
      the texts of `listing/<lang>.md` and the screenshots of
      `screenshots/<lang>/`.
    - *Properties* and *Age ratings*: see below; they rarely change between
@@ -59,7 +59,7 @@ are trademarks, and the listing must not suggest an endorsement.
 
 ```sh
 node store/screenshots.js          # all languages
-node store/screenshots.js it en    # only these
+node store/screenshots.js it en    # only these (codes of locales/, e.g. zh-Hans)
 ```
 
 The script starts the real app in test mode (like the UI tests) with demo

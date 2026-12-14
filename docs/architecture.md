@@ -121,6 +121,7 @@ Kept out of `main.js` and the overlay page so that they can be unit tested:
 
 - `urls.js`: the page's addresses, loaded by `index.html` with a `<script>` as `OverlayUrls`: `normalizeUrl`, `addressOrSearch`, `pageKey` used by `pageMatch`, `samePage`, `sameHost`, `cookieDomain`, `tabPageUrl` (the address opened in the system browser for a tab); also used by `main.js` for `isLocalUrl` (the addresses the site pages never navigate to) and `popupTitle` (the title of the site popups, their page's origin).
 - `settings.js`: `DEFAULT_SETTINGS`, ranges, `ACCENTS`, `SEARCH_ENGINES`, `isValidSetting`, `loadSettings`.
+- `languages.js`: `matchLanguage`, the app's language that matches the system languages (exact tag, then the Chinese variant by script or region, then the base language).
 - `versions.js`: `parseVersion`, `compareVersions`, `newestRelease` (which GitHub release is offered).
 - `accelerator.js`: `parseAccelerator` (the shortcut as the keyboard hook sees it); `acceleratorLabel` (as it is shown: Settings page, tray tooltip, messages, with the Super key named as on each OS, Win/Cmd/Super, the saved value unchanged); also loaded by `index.html` as `OverlayAccelerator`.
 - `downloads.js`: `shownFileName` (a downloaded file's name as the confirmation shows it), `isRunnableFile` (programs, scripts, installers and shortcuts, confirmed with a warning).
@@ -134,6 +135,8 @@ New modules must be added to `build.files` in `package.json`.
 ## Localization
 
 `locales/*.json`: UI texts, one file per language (code = file name); read by `main.js` and passed to the page. Language: user setting, else first available system language, else English.
+
+A system language matches a file by its exact tag (`pt-BR`), then by its base language (`pt`) (`languages.js`). Chinese has one file per script, `zh-Hans` (Simplified) and `zh-Hant` (Traditional): a tag without a script, such as `zh-CN` or `zh-TW`, gets it from its region (Taiwan, Hong Kong and Macao Traditional, the others Simplified). A Traditional tag never leads to the Simplified file: without `zh-Hant` the next system language is tried.
 
 ## Interactions
 
