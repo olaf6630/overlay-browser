@@ -3,7 +3,7 @@
 When the overlay is opened over an application that has no site list yet,
 the app looks for a predefined list here and loads it automatically, the
 first time only (`presetsApplied` in the preferences): if that list is
-removed later, it is just offered on the Home. The folder is packaged with
+removed later, it is just offered on the Bookmarks page. The folder is packaged with
 the app (the JSON files only).
 
 **Disabled for now**: `PRESETS_ENABLED` in `main.js` is false, so no list
@@ -25,7 +25,7 @@ Maps executables to list files:
 - `exe`: executable names that identify the game: lowercase, without the
   `.exe` extension (`StarCitizen.exe` → `starcitizen`). List every name
   the game may have, e.g. the Windows executable and the native Linux one.
-  The overlay shows the detected executable on its Home. Applications run
+  The overlay shows the detected executable on its Bookmarks page. Applications run
   by Java have the key given by `platform/hosted.js` instead of `javaw`
   (`minecraft` for Minecraft Java Edition).
 

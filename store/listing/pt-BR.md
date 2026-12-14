@@ -6,32 +6,32 @@ Overlay Browser
 
 ## Description
 
-Um navegador feito para jogar: fica por cima do jogo, abre e fecha com uma combinação de teclas e lembra os sites de cada jogo.
+Um navegador feito para jogar: fica por cima do jogo, é mostrado e ocultado com um atalho de teclado e lembra os favoritos de cada jogo.
 
-Tenha wikis, mapas, calculadoras e bancos de dados ao alcance enquanto joga, sem sair do jogo. Pressione Win+F10 e o overlay aparece por cima do jogo; pressione de novo e ele desaparece, devolvendo o teclado ao jogo. As páginas ficam exatamente onde você as deixou.
+Tenha wikis, mapas, calculadoras e bancos de dados ao alcance enquanto joga, sem sair do jogo. Pressione Win+F10 e o Overlay Browser aparece por cima do jogo; pressione de novo e ele desaparece, devolvendo o teclado ao jogo. As páginas ficam exatamente onde você as deixou.
 
-UMA LISTA DE SITES PARA CADA JOGO
-O Overlay Browser reconhece o jogo sobre o qual você o abre e mostra os sites desse jogo: a wiki, o mapa, a calculadora de builds. Sobre outro jogo, você encontra as abas daquele jogo. As listas são criadas quando você adiciona o primeiro site e recebem o nome do jogo. O overlay sempre reabre na última aba usada.
+UMA LISTA DE FAVORITOS PARA CADA JOGO
+O Overlay Browser reconhece o jogo sobre o qual você o mostra e mostra os favoritos desse jogo, cada um na sua aba: a wiki, o mapa, a calculadora de builds. Sobre outro jogo, você encontra as abas daquele jogo. As listas são criadas quando você adiciona o primeiro favorito e recebem o nome do jogo. O Overlay Browser sempre reabre na última aba usada.
 
 FEITO PARA NÃO ATRAPALHAR
-- Sempre por cima do jogo, mostrado e ocultado com a combinação de teclas que você escolher.
-- Opacidade da janela ajustável, para ver o jogo atrás do overlay.
-- Nenhum botão na barra de tarefas: o aplicativo espera na área de notificação.
-- As páginas que você não está olhando são fechadas depois de um tempo para economizar memória, e recarregam onde você as deixou.
+- Sempre por cima do jogo, mostrado e ocultado com o atalho de teclado que você escolher.
+- Opacidade da janela ajustável, para ver o jogo atrás da janela.
+- Nenhum botão na barra de tarefas: o Overlay Browser espera na área de notificação.
+- A memória das páginas que você não está olhando é liberada depois de um tempo, e elas recarregam onde você as deixou.
 
 UM NAVEGADOR DE VERDADE
 - Abas que mantêm a página, o histórico e o seu login.
-- Uma aba Navegar para abrir qualquer página ou pesquisar com o buscador que você preferir.
-- Fixe qualquer página como nova aba da lista do jogo.
+- Uma aba Navegar para abrir qualquer endereço ou pesquisar com o buscador que você preferir.
+- Adicione qualquer página aos favoritos da lista do jogo, na sua própria aba.
 - Janelas de login como "Fazer login com o Google" funcionam.
-- Importe sites dos favoritos do Chrome, Edge, Firefox, Brave, Opera, Vivaldi e outros navegadores, ou de um arquivo de favoritos; exporte suas listas como arquivo de favoritos.
+- Importe os favoritos do Chrome, Edge, Firefox, Brave, Opera, Vivaldi e outros navegadores, ou de um arquivo de favoritos; exporte suas listas como arquivo de favoritos.
 
 PRIVADO E GRATUITO
 Sem conta, sem anúncios, sem rastreamento: suas listas e configurações ficam no seu computador. O Overlay Browser é gratuito e de código aberto (Apache License 2.0).
 
 Disponível em português, inglês, espanhol, francês, alemão, italiano e russo.
 
-Dica: jogos em tela cheia exclusiva podem cobrir qualquer janela. Se o overlay não aparecer sobre um jogo, coloque o jogo no modo janela sem bordas.
+Dica: jogos em tela cheia exclusiva podem cobrir qualquer janela. Se o Overlay Browser não aparecer sobre um jogo, coloque o jogo no modo janela sem bordas.
 
 ## What's new in this version
 
@@ -44,14 +44,14 @@ A importação de favoritos encontra mais navegadores e mais favoritos.
 
 ## Product features
 
-1. Fica por cima do jogo, mostrado e ocultado com uma combinação de teclas (Win+F10 por padrão)
-2. Uma lista de sites para cada jogo, escolhida automaticamente pelo jogo sobre o qual você o abre
-3. As abas mantêm a página e a posição quando você troca de aba ou oculta o overlay
-4. Opacidade da janela ajustável para ver o jogo atrás do overlay
-5. Aba Navegar para abrir qualquer página ou pesquisar com seu buscador favorito
-6. Fixe qualquer página como nova aba da lista do jogo
-7. Importe sites dos favoritos dos navegadores ou de um arquivo de favoritos; exporte as listas como favoritos
-8. Páginas sem uso são fechadas depois de um tempo para economizar memória, e recarregam onde você as deixou
+1. Fica por cima do jogo, mostrado e ocultado com um atalho de teclado (Win+F10 por padrão)
+2. Uma lista de favoritos para cada jogo, escolhida automaticamente pelo jogo sobre o qual você o mostra
+3. As abas mantêm a página e a posição quando você troca de aba ou oculta o Overlay Browser
+4. Opacidade da janela ajustável para ver o jogo atrás da janela
+5. Aba Navegar para abrir qualquer endereço ou pesquisar com seu buscador favorito
+6. Adicione qualquer página aos favoritos da lista do jogo
+7. Importe os favoritos dos navegadores ou de um arquivo de favoritos; exporte as listas como favoritos
+8. A memória das páginas sem uso é liberada depois de um tempo, e elas recarregam onde você as deixou
 9. Janelas de login como "Fazer login com o Google" funcionam
 10. Cor de destaque e abas compactas
 11. Disponível em 7 idiomas
@@ -63,8 +63,8 @@ Legendas, na ordem dos arquivos em `screenshots/pt-BR/`:
 
 1. `1-site.png`: A wiki do jogo, a uma tecla de distância do jogo
 2. `2-map.png`: Cada jogo tem suas abas: wiki, mapa, calculadoras
-3. `3-home.png`: Uma lista de sites para cada jogo, escolhida automaticamente
-4. `4-settings.png`: Sua combinação de teclas, opacidade, cor de destaque e mais
+3. `3-home.png`: Uma lista de favoritos para cada jogo, escolhida automaticamente
+4. `4-settings.png`: Seu atalho de teclado, opacidade, cor de destaque e mais
 
 ## Short description
 

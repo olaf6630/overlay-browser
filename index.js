@@ -935,7 +935,8 @@ function siteRow(l, site, isCurrent) {
       showError();
       renderHome();
     });
-    row.append(info, edit, button(t('site.remove'), () => confirmRemove(site.id)));
+    // In the bookmark's own row "Remove" is enough (site.removeInRow).
+    row.append(info, edit, button(t('site.removeInRow'), () => confirmRemove(site.id)));
     makeSortable(row, '.site', 'y', home, (ids) => reorderSites(l, ids));
   }
   return row;
@@ -964,7 +965,11 @@ function listSection(l, isCurrent) {
   const app = l.match ? (l.match.exe ?? `"${l.match.title}"`) : t('lists.noApp');
   const count = t(l.sites.length === 1 ? 'lists.sites.one' : 'lists.sites.other', { count: l.sites.length });
   head.append(el('span', 'detail', `${app} · ${count}`));
-  if (l.id && !isCurrent) head.append(button(t('lists.use'), () => { setPinned(l.id); showCurrentList({ home: true }); }));
+  if (l.id && !isCurrent) {
+    const use = button(t('lists.use'), () => { setPinned(l.id); showCurrentList({ home: true }); });
+    use.title = t('lists.useTitle');
+    head.append(use);
+  }
   if (l.id && l.match) head.append(button(t('lists.remove'), () => confirmRemoveList(l)));
   section.append(head);
   if (!open) return section;
@@ -1006,6 +1011,8 @@ function renderPinned() {
   if (!pinned) return;
   $('pinned-label').textContent = t('lists.pinned');
   $('pinned-name').textContent = $('pinned-name').title = listName(pinned);
+  const detail = $('pinned').querySelector('.detail');
+  detail.textContent = detail.title = t('lists.pinnedDetail');
   $('pinned-restore').textContent = $('pinned-restore').title = t('lists.restore', { name: listName(contextList()) });
 }
 
@@ -1030,6 +1037,10 @@ function renderHome() {
   $('export-btn').disabled = !hasSites();
   const cur = currentList();
   const others = lists.filter((l) => l !== cur);
+  // What the lists are; how to choose one when there are others to choose.
+  const desc = [t('home.listsDesc')];
+  if (others.some((l) => l.id)) desc.push(t('home.listsUse', { use: t('lists.use') }));
+  $('lists-desc').textContent = desc.join(' ');
   listsEl.replaceChildren(listSection(cur, true));
   if (others.length) listsEl.append(el('h2', 'lists-title', t('lists.others')), ...others.map((l) => listSection(l, false)));
   const key = focusKey ?? focused;

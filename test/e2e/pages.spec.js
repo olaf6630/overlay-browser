@@ -36,7 +36,7 @@ async function rightClick(o, urlPrefix, selector) {
   }, { prefix: urlPrefix, x, y });
 }
 
-test('context menu of a link: "Open link in new tab" adds it after the tab it comes from', async () => {
+test('context menu of a link: "Open in new tab" adds it after the tab it comes from', async () => {
   const start = server.url(`/Start?blank=${encodeURIComponent('/Linked')}`);
   const a = site(start, 'Start');
   o = await launch({ prefs: { lists: [list(null, [a, site(server.url('/Last'), 'Last')], { activeTab: a.id })] } });
@@ -46,7 +46,7 @@ test('context menu of a link: "Open link in new tab" adds it after the tab it co
 
   await rightClick(o, start, '#blank');
   await expect.poll(() => lastMenuLabels(app))
-    .toEqual(['Open link in new tab', 'Open link in default browser', 'Copy link', '-', 'Copy', 'Select All']);
+    .toEqual(['Open in new tab', 'Open in default browser', 'Copy address', '-', 'Copy', 'Select All']);
   await rightClick(o, start, '#name');
   await expect.poll(() => lastMenuLabels(app)).toEqual(['Copy', 'Select All']);
 
@@ -58,7 +58,7 @@ test('context menu of a link: "Open link in new tab" adds it after the tab it co
   await expect(tabs(page).nth(1)).toHaveClass(/active/);
 });
 
-test('context menu of a link: "Open link in default browser" opens it there, without asking', async () => {
+test('context menu of a link: "Open in default browser" opens it there, without asking', async () => {
   const start = server.url(`/Start?blank=${encodeURIComponent('/Linked')}`);
   const a = site(start, 'Start');
   o = await launch({ prefs: { lists: [list(null, [a], { activeTab: a.id })] } });
@@ -67,7 +67,7 @@ test('context menu of a link: "Open link in default browser" opens it there, wit
   await recordMenus(app);
 
   await rightClick(o, start, '#blank');
-  await expect.poll(() => lastMenuLabels(app)).toContain('Open link in default browser');
+  await expect.poll(() => lastMenuLabels(app)).toContain('Open in default browser');
   await app.evaluate(() => global.testMenus.at(-1)[1].click());
   await expect.poll(() => app.evaluate(() => global.overlayTest.openedInBrowser)).toEqual([server.url('/Linked')]);
   // Neither a dialog nor a new tab in the overlay.

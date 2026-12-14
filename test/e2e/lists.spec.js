@@ -15,6 +15,20 @@ test.afterEach(async () => { await o?.close(); o = null; });
 const tabs = (page) => page.locator('#tabs .tab');
 const current = (page) => page.locator('#lists section.list.current');
 
+test('the Home tells what the lists are, above them, and how to use another one when there is', async () => {
+  const en = require('../../locales/en.json');
+  o = await launch();
+  const desc = o.page.locator('#lists-desc');
+  await expect(desc).toHaveText(en['home.listsDesc']);
+  const [d, l] = await Promise.all([desc.boundingBox(), o.page.locator('#lists').boundingBox()]);
+  expect(d.y + d.height).toBeLessThanOrEqual(l.y);
+  await o.close();
+
+  o = await launch({ prefs: { lists: [list(null, []), list({ exe: 'game.exe' }, [site(server.url('/A'), 'A')])] } });
+  await expect(o.page.locator('#lists-desc'))
+    .toHaveText(`${en['home.listsDesc']} ${en['home.listsUse'].replace('{use}', en['lists.use'])}`);
+});
+
 test('a corrupted preferences file: the app starts on the defaults and saves a valid one', async () => {
   o = await launch({ prefsText: '{"lists": [ {"id": "x", "sit' });
   const { page } = o;
@@ -113,10 +127,15 @@ test('"Use" and "Back to" keep the Home shown; a list opened by the application 
   await expect(tabs(page).first().locator('img.favicon')).toBeVisible();
 
   await page.locator('#home-btn').click();
-  await page.locator('#lists section.list:not(.current)', { hasText: 'General' }).locator('.list-head button', { hasText: 'Use' }).click();
+  const en = require('../../locales/en.json');
+  const use = page.locator('#lists section.list:not(.current)', { hasText: 'General' }).locator('.list-head button', { hasText: 'Use' });
+  // The tooltip says that the choice lasts, the notice too.
+  await expect(use).toHaveAttribute('title', en['lists.useTitle']);
+  await use.click();
   await expect(tabs(page)).toHaveText(['General']);
   await expect(page.locator('#home-btn')).toHaveClass(/active/);
   await expect(page.locator('#pinned')).toBeVisible();
+  await expect(page.locator('#pinned .detail')).toHaveText(en['lists.pinnedDetail']);
 
   await page.locator('#pinned-restore').click();
   await expect(tabs(page)).toHaveText(['Game']);
@@ -150,6 +169,18 @@ test('long list names: "Back to" stays inside its notice, the full names are in 
   const [notice, button] = await Promise.all([page.locator('#pinned').boundingBox(), restore.boundingBox()]);
   expect(button.x + button.width).toBeLessThanOrEqual(notice.x + notice.width);
   expect(button.width).toBeLessThanOrEqual(notice.width / 2 + 1);
+});
+
+test('the row of a bookmark says just "Remove", its confirmation "Remove bookmark"', async () => {
+  const en = require('../../locales/en.json');
+  const a = site(server.url('/A'), 'A');
+  o = await launch({ prefs: { lists: [list(null, [a])] } });
+  const { page } = o;
+  const row = page.locator('#lists .site');
+  await row.getByRole('button', { name: en['site.removeInRow'], exact: true }).click();
+  await expect(page.locator('#dialog-ok')).toHaveText(en['site.remove']);
+  await page.locator('#dialog-ok').click();
+  await expect(row).toHaveCount(0);
 });
 
 test('closing the active tab opens the next one, else the previous one, else Browse', async () => {

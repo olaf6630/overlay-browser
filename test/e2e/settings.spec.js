@@ -1,6 +1,8 @@
 // Settings page: options applied at once and saved.
 const { test, expect } = require('@playwright/test');
-const { launch } = require('./helpers');
+const fs = require('node:fs');
+const path = require('node:path');
+const { launch, startServer, site, list } = require('./helpers');
 
 let o;
 test.afterEach(async () => { await o?.close(); o = null; });
@@ -29,6 +31,37 @@ test('accent color, fixed tabs and language are applied and kept', async () => {
   await expect(o.page.locator('body')).toHaveClass(/fixed-icons/);
   await expect(o.page.locator('#home-btn .label')).toHaveText(it['bar.home']);
   await expect.poll(accent).toBe(blue);
+});
+
+test('the buttons of the memory section show their whole label, in every language', async () => {
+  const server = await startServer();
+  try {
+    const a = site(server.url('/A'), 'A'), b = site(server.url('/B'), 'B');
+    o = await launch({ prefs: { lists: [list(null, [a, b], { activeTab: a.id })] } });
+    const { page } = o;
+    await o.inSite(a.url, (d) => d.title);
+    await page.locator('#tabs .tab').nth(1).click();
+    await o.inSite(b.url, (d) => d.title);
+    await page.locator('#settings-btn').click();
+    // Both pages are loaded and not in use: each has its button.
+    const buttons = page.locator('#memory-table td.action button');
+    await expect.poll(() => buttons.count()).toBeGreaterThan(0);
+
+    const languages = fs.readdirSync(path.join(__dirname, '../../locales')).map((f) => path.basename(f, '.json'));
+    for (const language of languages) {
+      await page.locator('#opt-language').selectOption(language);
+      const label = require(`../../locales/${language}.json`)['memory.close'];
+      await expect(buttons.first()).toHaveText(label);
+      // Neither the button nor its cell cuts the label.
+      const cut = await buttons.evaluateAll((all) => all.some((btn) => {
+        const cell = btn.parentElement;
+        return btn.scrollWidth > btn.clientWidth || cell.scrollWidth > cell.clientWidth;
+      }));
+      expect(cut, language).toBe(false);
+    }
+  } finally {
+    await server.close();
+  }
 });
 
 test('the "hide when it loses focus" option reaches the main process', async () => {

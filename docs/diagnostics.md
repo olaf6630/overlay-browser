@@ -8,7 +8,7 @@ Diagnostic log `userData/overlay.log`: only what happens in the app, never the k
 - sites by position in their list, lists by application;
 - address settings as set/empty;
 - for the cookie deletion, the tab and the count, never the domain;
-- for the context menu of a tab, the command and the tab, never the address (also for Copy link and Open page in default browser); for Open link in default browser in the context menu of the pages, only that a link was opened.
+- for the context menu of a tab, the command and the tab, never the address (also for Copy address and Open in default browser); for Open in default browser on a link in the context menu of the pages, only that a link was opened.
 
 A change of what the app stores or sends over the network goes in `store/privacy.md` too.
 

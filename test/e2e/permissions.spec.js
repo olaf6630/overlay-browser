@@ -60,7 +60,7 @@ test('a link to another application asks the user first, showing the site', asyn
   await followLink(o.app, url, 'overlaytest://run/1');
   await expect.poll(() => confirms(o.app).then((c) => c.length)).toBe(1);
   const [options] = await confirms(o.app);
-  expect(options.message).toBe('“127.0.0.1:' + new URL(url).port + '” wants to open a “overlaytest:” link with another application');
+  expect(options.message).toBe('“127.0.0.1:' + new URL(url).port + '” wants to open a “overlaytest:” address with another application');
   expect(options.buttons).toEqual(['Open', 'Cancel']);
   expect(options.cancelId).toBe(1);
   expect(options.defaultId).toBe(1);

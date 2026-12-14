@@ -21,6 +21,10 @@ test('Browse opens an address, Pin turns the page into a tab of the list', async
   expect(await o.inSite(server.url('/Found'), (d) => d.title)).toBe('Found');
 
   await expect(page.locator('#nav-pin')).toBeEnabled();
+  // An icon only, as wide as the other buttons of the bar.
+  await expect(page.locator('#nav-pin')).toHaveText('');
+  const [pin, reload] = await Promise.all(['#nav-pin', '#nav-reload'].map((s) => page.locator(s).boundingBox()));
+  expect(pin.width).toBe(reload.width);
   await page.locator('#nav-pin').click();
   await page.locator('#dialog-ok').click();
   await expect(tabs(page)).toHaveText(['Found']);
@@ -61,7 +65,7 @@ test('a window.open with features opens a popup window above the overlay', async
   await expect.poll(async () => (await popup()).visible).toBe(true);
 });
 
-test('"Open link in new tab" over an application whose list does not exist yet creates it', async () => {
+test('"Open in new tab" over an application whose list does not exist yet creates it', async () => {
   o = await launch({ show: false });
   const { page } = o;
   await o.show({ exe: 'newgame', name: 'New Game' });
@@ -70,7 +74,7 @@ test('"Open link in new tab" over an application whose list does not exist yet c
   await page.locator('#nav-url').press('Enter');
   expect(await o.inSite(server.url('/From'), (d) => d.title)).toBe('From');
 
-  // What main.js sends for the context menu's "Open link in new tab".
+  // What main.js sends for the context menu's "Open in new tab".
   const id = await o.contentsId(server.url('/From'));
   await o.test('send', 'site:openNew', server.url('/Linked'), id);
   await expect(page.locator('#dialog')).toBeVisible();
