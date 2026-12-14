@@ -29,7 +29,7 @@ A REAL BROWSER
 PRIVATE AND FREE
 No account, no ads, no tracking: your lists and settings stay on your computer. Overlay Browser is free and open source (Apache License 2.0).
 
-Available in English, French, German, Italian, Portuguese, Russian and Spanish.
+Available in English, French, German, Italian, Portuguese, Russian, Simplified Chinese and Spanish.
 
 Tip: games in exclusive fullscreen mode may cover any window. If Overlay Browser does not appear over a game, set the game to borderless windowed mode.
 
@@ -54,7 +54,7 @@ The bookmark import finds more browsers and more bookmarks.
 8. The memory of unused pages is freed after a while, and they reload where you left them
 9. Sign-in windows such as "Sign in with Google" work
 10. Accent color and compact tabs
-11. Available in 7 languages
+11. Available in 8 languages
 12. No account, no ads, no tracking; free and open source
 
 ## Screenshots

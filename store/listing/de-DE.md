@@ -29,7 +29,7 @@ EIN ECHTER BROWSER
 PRIVAT UND KOSTENLOS
 Kein Konto, keine Werbung, kein Tracking: Deine Listen und Einstellungen bleiben auf deinem Computer. Overlay Browser ist kostenlos und Open Source (Apache License 2.0).
 
-Verfügbar auf Deutsch, Englisch, Französisch, Italienisch, Portugiesisch, Russisch und Spanisch.
+Verfügbar auf Deutsch, Englisch, Französisch, Italienisch, Portugiesisch, Russisch, Spanisch und vereinfachtem Chinesisch.
 
 Tipp: Spiele im exklusiven Vollbildmodus können jedes Fenster verdecken. Wenn Overlay Browser über einem Spiel nicht erscheint, stelle das Spiel auf randloses Fenster um.
 
@@ -54,7 +54,7 @@ Der Lesezeichen-Import findet mehr Browser und mehr Lesezeichen.
 8. Der Speicher unbenutzter Seiten wird nach einer Weile freigegeben, und sie laden dort neu, wo du sie verlassen hast
 9. Anmeldefenster wie „Mit Google anmelden“ funktionieren
 10. Akzentfarbe und kompakte Tabs
-11. In 7 Sprachen verfügbar
+11. In 8 Sprachen verfügbar
 12. Kein Konto, keine Werbung, kein Tracking; kostenlos und Open Source
 
 ## Screenshots

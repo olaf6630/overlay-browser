@@ -29,7 +29,7 @@ UN NAVEGADOR DE VERDAD
 PRIVADO Y GRATUITO
 Sin cuenta, sin anuncios, sin seguimiento: tus listas y ajustes se quedan en tu ordenador. Overlay Browser es gratuito y de código abierto (Apache License 2.0).
 
-Disponible en español, inglés, francés, alemán, italiano, portugués y ruso.
+Disponible en español, inglés, francés, alemán, italiano, portugués, ruso y chino simplificado.
 
 Consejo: los juegos en pantalla completa exclusiva pueden tapar cualquier ventana. Si Overlay Browser no aparece sobre un juego, pon el juego en modo ventana sin bordes.
 
@@ -54,7 +54,7 @@ La importación de marcadores encuentra más navegadores y más marcadores.
 8. La memoria de las páginas sin usar se libera al cabo de un tiempo, y se vuelven a cargar donde las dejaste
 9. Las ventanas de inicio de sesión como "Iniciar sesión con Google" funcionan
 10. Color de acento y pestañas compactas
-11. Disponible en 7 idiomas
+11. Disponible en 8 idiomas
 12. Sin cuenta, sin anuncios, sin seguimiento; gratuito y de código abierto
 
 ## Screenshots
