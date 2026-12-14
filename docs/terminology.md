@@ -63,7 +63,7 @@ Not used: in Italian "cancella" for erasing (Elimina instead); "Annulla" (en: Ca
 - German: "du", as the texts already did; "Lesezeichen" for the Bookmarks page too, now that "Startseite" is only the start page; "Tastenkombination" for the keyboard shortcut, the usual German term (Windows, browsers); "Surfen" is the Browse tab, so browsing is "Surfverhalten".
 - Spanish: "tú", as the texts already did; "marcador", "pestaña" and "Quitar" for removing, as Chrome; "lista predefinida" stays, since default is "predeterminado"; "página de inicio" for the start page, which alternated with "página inicial".
 - Portuguese (Brazil): "você"; "favorito" and "aba", as Firefox ("guia" is Chrome's); "lista predefinida" stays, since default is "padrão"; "Limpar" for clearing, the log too.
-- Russian: "вы"; "закладка", "вкладка", "сочетание клавиш", as the browsers; plural counts written as "закладок: {count}", since the texts have only the forms one and other. The Browse tab is "Обзор" (also "overview" in Russian): a name to reconsider.
+- Russian: "вы"; "закладка", "вкладка", "сочетание клавиш", as the browsers; plural counts written as "закладок: {count}", since the texts have only the forms one and other. The Browse tab is "Обзор", kept over "Навигация", which suggests maps (a game's map is one of the pages the app shows).
 
 ## Icons
 
