@@ -205,6 +205,8 @@
   "settings.languageLabel": "界面语言：",
   "settings.languageSystem": "系统语言（{name}）",
   "settings.memory": "内存",
+  "settings.keepPages": "从不释放未使用页面的内存",
+  "settings.keepPagesDesc": "你当前没有查看的页面会一直保留在内存中，直到你在下方手动释放。每打开一个页面，占用的内存都会增加。",
   "settings.unloadAfter": "释放未使用页面的内存：",
   "settings.unloadAfterDesc": "你当前没有查看的页面（其他标签页、其他列表的页面，以及 Overlay Browser 隐藏时的所有页面）会在这段时间内保留在内存中，之后其内存将被释放。重新打开标签页时，会重新加载上次访问的地址。列表重新打开时总是回到上次使用的标签页（书签或设置也不例外）。",
   "settings.minutes": "{count} 分钟",

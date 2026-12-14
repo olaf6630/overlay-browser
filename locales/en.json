@@ -205,6 +205,8 @@
   "settings.languageLabel": "Interface language:",
   "settings.languageSystem": "System language ({name})",
   "settings.memory": "Memory",
+  "settings.keepPages": "Never free the memory of unused pages",
+  "settings.keepPagesDesc": "The pages you are not looking at stay in memory until you free it yourself, below. The memory used grows with every page you open.",
   "settings.unloadAfter": "Free the memory of unused pages after:",
   "settings.unloadAfterDesc": "The pages you are not looking at (the other tabs, the pages of the other lists, all of them while Overlay Browser is hidden) stay in memory for this long, then their memory is freed. Opening the tab again reloads the last address visited. A list always opens again on the last tab used (Bookmarks or Settings too).",
   "settings.minutes": "{count} min",

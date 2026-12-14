@@ -205,6 +205,8 @@
   "settings.languageLabel": "Idioma da interface:",
   "settings.languageSystem": "Idioma do sistema ({name})",
   "settings.memory": "Memória",
+  "settings.keepPages": "Nunca liberar a memória das páginas não usadas",
+  "settings.keepPagesDesc": "As páginas que você não está vendo ficam na memória até você liberá-la, aqui embaixo. A memória usada cresce a cada página que você abre.",
   "settings.unloadAfter": "Liberar a memória das páginas não usadas após:",
   "settings.unloadAfterDesc": "As páginas que você não está vendo (as outras abas, as páginas das outras listas, todas enquanto o Overlay Browser está oculto) ficam na memória por esse tempo e depois a memória delas é liberada. Abrir a aba novamente recarrega o último endereço visitado. Uma lista sempre reabre na última aba usada (também Favoritos ou Configurações).",
   "settings.minutes": "{count} min",

@@ -205,6 +205,8 @@
   "settings.languageLabel": "Sprache der Oberfläche:",
   "settings.languageSystem": "Systemsprache ({name})",
   "settings.memory": "Speicher",
+  "settings.keepPages": "Speicher nicht verwendeter Seiten nie freigeben",
+  "settings.keepPagesDesc": "Seiten, die du gerade nicht ansiehst, bleiben im Speicher, bis du ihn unten selbst freigibst. Der belegte Speicher wächst mit jeder geöffneten Seite.",
   "settings.unloadAfter": "Speicher nicht verwendeter Seiten freigeben nach:",
   "settings.unloadAfterDesc": "Seiten, die du gerade nicht ansiehst (die anderen Tabs, die Seiten der anderen Listen, alle, solange Overlay Browser ausgeblendet ist), bleiben so lange im Speicher, dann wird ihr Speicher freigegeben. Beim erneuten Öffnen des Tabs wird die zuletzt besuchte Adresse neu geladen. Eine Liste öffnet sich immer wieder auf dem zuletzt verwendeten Tab (auch Lesezeichen oder Einstellungen).",
   "settings.minutes": "{count} Min.",

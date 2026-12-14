@@ -278,11 +278,13 @@ function showCurrentList({ home = false } = {}) {
 // of them while the overlay is hidden) is closed after some minutes
 // without use (`unloadAfter`, Settings), whatever its list. Going back to
 // it before then finds it as it was; after, its tab loads again the last
-// page visited (without the history).
+// page visited (without the history). With `keepPages` (Settings) none is
+// closed but by hand.
 
 const idleSince = new Map();   // site id -> since when its page is not in use
 const lastUrls = new Map();    // site id -> last page visited, for the pages closed by unloadPage
 let unloadAfter = 30;          // minutes
+let keepPages = false;         // never close the pages not in use
 let overlayVisible = false;    // the window starts hidden (see main.js)
 
 const inUse = (id) => overlayVisible && id === active;
@@ -323,6 +325,7 @@ function closePages(ids) {
 
 function sweepPages() {
   markIdle();
+  if (keepPages) return;
   const now = Date.now();
   let closed = 0;
   for (const [id, since] of [...idleSince]) {
@@ -344,15 +347,30 @@ window.overlay.onVisible((visible) => {
   if (visible && isSite(active) && !webviews.has(active)) activate(active);
 });
 
-// Minutes left before the page of a site is closed, null if it is in use.
+// Minutes left before the page of a site is closed, null if it is in use
+// or the pages are kept.
 function minutesToUnload(id) {
+  if (keepPages) return null;
   const since = idleSince.get(id);
   if (since === undefined) return null;
   return Math.max(1, Math.ceil((since + unloadDelay() - Date.now()) / 60000));
 }
 
-// Settings: the delay's slider.
+// Settings: the "never" checkbox and the delay's slider.
+const keepPagesInput = $('opt-keep-pages');
 const unloadInput = $('opt-unload'), unloadValue = $('opt-unload-value');
+
+function setKeepPages(keep) {
+  // Turned off: the time of the pages not in use starts again now, so
+  // those unused for longer than the delay are not all closed at once.
+  if (keepPages && !keep) {
+    const now = Date.now();
+    for (const id of idleSince.keys()) idleSince.set(id, now);
+  }
+  keepPages = keep;
+  keepPagesInput.checked = keep;
+  unloadInput.disabled = keep;
+}
 
 function showUnloadAfter() {
   unloadValue.textContent = t('settings.minutes', { count: unloadAfter });
@@ -360,6 +378,12 @@ function showUnloadAfter() {
 
 function initUnload(range, settings) {
   unloadAfter = settings.unloadAfter;
+  setKeepPages(settings.keepPages);
+  keepPagesInput.onchange = () => {
+    setKeepPages(keepPagesInput.checked);
+    window.overlay.setSetting('keepPages', keepPages);
+    renderMemory();
+  };
   unloadInput.min = range.min;
   unloadInput.max = range.max;
   unloadInput.value = unloadAfter;

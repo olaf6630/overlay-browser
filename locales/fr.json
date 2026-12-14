@@ -205,6 +205,8 @@
   "settings.languageLabel": "Langue de l'interface :",
   "settings.languageSystem": "Langue du système ({name})",
   "settings.memory": "Mémoire",
+  "settings.keepPages": "Ne jamais libérer la mémoire des pages inutilisées",
+  "settings.keepPagesDesc": "Les pages que vous ne regardez pas restent en mémoire jusqu'à ce que vous la libériez vous-même, ci-dessous. La mémoire utilisée augmente avec chaque page ouverte.",
   "settings.unloadAfter": "Libérer la mémoire des pages inutilisées après :",
   "settings.unloadAfterDesc": "Les pages que vous ne regardez pas (les autres onglets, les pages des autres listes, toutes lorsque Overlay Browser est masqué) restent en mémoire pendant cette durée, puis leur mémoire est libérée. Rouvrir l'onglet recharge la dernière adresse visitée. Une liste se rouvre toujours sur le dernier onglet utilisé (Marque-pages ou Paramètres compris).",
   "settings.minutes": "{count} min",
