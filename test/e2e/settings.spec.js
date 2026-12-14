@@ -64,6 +64,46 @@ test('the buttons of the memory section show their whole label, in every languag
   }
 });
 
+test('"never free the memory of unused pages": no page is closed, and the time starts again when turned off', async () => {
+  const server = await startServer();
+  try {
+    const a = site(server.url('/A'), 'A'), b = site(server.url('/B'), 'B');
+    o = await launch({ prefs: { lists: [list(null, [a, b], { activeTab: a.id })] } });
+    const { page } = o;
+    await o.inSite(a.url, (d) => d.title);
+    await page.locator('#tabs .tab').nth(1).click();
+    await o.inSite(b.url, (d) => d.title);
+    await page.locator('#settings-btn').click();
+    // Both pages loaded, not in use: the delay is shown on their rows.
+    await expect(page.locator('#opt-keep-pages')).not.toBeChecked();
+    await expect(page.locator('#opt-unload')).toBeEnabled();
+    await page.locator('#memory-table tr.group').first().click();
+    await expect(page.locator('#memory-table')).toContainText('(memory freed in');
+
+    await page.locator('#opt-keep-pages').check();
+    await expect(page.locator('#opt-unload')).toBeDisabled();
+    await expect.poll(() => o.savedPrefs().settings).toMatchObject({ keepPages: true, unloadAfter: 30 });
+    await expect(page.locator('#memory-table')).not.toContainText('(memory freed in');
+    // Unused for longer than the delay: still loaded.
+    const age = (min) => page.evaluate((m) => {
+      for (const id of idleSince.keys()) idleSince.set(id, Date.now() - m * 60000);
+      sweepPages();
+      return webviews.size;
+    }, min);
+    expect(await age(120)).toBe(2);
+
+    // Turned off: the time starts again, nothing is closed at once.
+    await page.locator('#opt-keep-pages').uncheck();
+    await expect(page.locator('#opt-unload')).toBeEnabled();
+    await expect.poll(() => o.savedPrefs().settings.keepPages).toBe(false);
+    expect(await page.evaluate(() => { sweepPages(); return webviews.size; })).toBe(2);
+    // After the delay they are closed again.
+    expect(await age(31)).toBe(0);
+  } finally {
+    await server.close();
+  }
+});
+
 test('the "hide when it loses focus" option reaches the main process', async () => {
   o = await launch({ prefs: { settings: { hideOnBlur: false } } });
   const { page, app } = o;

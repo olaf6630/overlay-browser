@@ -9,12 +9,12 @@ test('defaults are valid', () => {
 test('isValidSetting: types, ranges and lists', () => {
   const ok = [['opacity', 0.3], ['opacity', 1], ['unloadAfter', 5], ['unloadAfter', 60], ['accent', 'blue'],
     ['fixedTabs', 'icons'], ['searchEngine', 'custom'], ['browseStart', 'https://a.example/'],
-    ['searchCustom', 'https://s.example/?q=%s'], ['searchCustom', ''], ['hideOnBlur', false]];
+    ['searchCustom', 'https://s.example/?q=%s'], ['searchCustom', ''], ['hideOnBlur', false], ['keepPages', true]];
   const bad = [['opacity', 0.29], ['opacity', 1.01], ['opacity', NaN], ['opacity', '0.5'],
     ['unloadAfter', 4], ['unloadAfter', 61], ['unloadAfter', 10.5], ['accent', 'black'],
     ['fixedTabs', 'none'], ['searchEngine', 'yahoo'], ['browseStart', 'ftp://a.example/'],
     ['browseStart', 'example.com'], ['searchCustom', 'https://s.example/?q='], ['searchCustom', 'javascript:%s'],
-    ['hideOnBlur', 'yes'], ['unknown', 1], ['__proto__', {}], ['toString', 'x']];
+    ['hideOnBlur', 'yes'], ['keepPages', 1], ['unknown', 1], ['__proto__', {}], ['toString', 'x']];
   for (const [k, v] of ok) assert.equal(isValidSetting(k, v), true, `${k}=${v}`);
   for (const [k, v] of bad) assert.equal(isValidSetting(k, v), false, `${k}=${v}`);
 });
@@ -29,6 +29,12 @@ test('the overlay does not hide when it loses focus unless asked; a saved choice
   assert.equal(DEFAULT_SETTINGS.hideOnBlur, false);
   assert.equal(loadSettings({}).hideOnBlur, false);
   assert.equal(loadSettings({ hideOnBlur: true }).hideOnBlur, true);
+});
+
+test('the pages not in use are closed unless asked; the delay is kept while they are kept', () => {
+  assert.equal(DEFAULT_SETTINGS.keepPages, false);
+  assert.equal(loadSettings({}).keepPages, false);
+  assert.deepEqual(loadSettings({ keepPages: true, unloadAfter: 10 }), { ...DEFAULT_SETTINGS, keepPages: true, unloadAfter: 10 });
 });
 
 test('loadSettings: invalid values and unknown keys replaced by the defaults', () => {

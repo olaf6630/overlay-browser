@@ -128,6 +128,7 @@ The code calls it unloading (`unloadPage`, `settings.unloadAfter`); the UI says 
 
 
 - Pages not in use, i.e. all but the active tab of the visible overlay (`win:visible` sent by `main.js`), are each closed after some minutes without use, whatever their list: 5–60, `settings.unloadAfter` (`sweepPages`). Until 1.0 there were two delays: the current list's `unloadCurrentAfter` is migrated to it.
+- "Never free the memory of unused pages" (`settings.keepPages`, checkbox above the delay): no page is closed but by hand; the delay's slider stays visible, disabled, and `unloadAfter` is kept for when the box is unchecked. The memory section's rows show no "(memory freed in N min)" meanwhile. Unchecking it starts again the time without use of every page not in use (`setKeepPages`), so the pages unused for longer than the delay are not all closed at once. With #28 it is meant to become the default of a per-list and per-tab option.
 - Or by hand from the Settings page, memory section: first the app's own processes (interface, main process, GPU, other processes); then, set apart, the processes of the pages grouped by list, each group with its total and a "Free memory" for all its pages, closed at first, opened and closed by clicking its row like the lists on the Bookmarks page (`memoryExpanded`); Browse and processes shared by pages of different lists as single rows; each part sorted by memory. "Free memory" on each page's row (pages sharing a process are freed together; the column is as wide as the label) and "Free the memory of all pages" (`closePages`).
 - Or from the context menu of a tab (see [Bookmark tabs](#bookmark-tabs)).
 - A page whose memory was freed loads again from the last address visited (`lastUrls`, kept in memory only).
@@ -135,7 +136,7 @@ The code calls it unloading (`unloadPage`, `settings.unloadAfter`); the UI says 
 
 ## Settings page
 
-Besides the settings described in the other sections (shortcut, hide on blur, unload delay, search engine, Browse start page, update checks, detailed log), all validated by `settings.js`:
+Besides the settings described in the other sections (shortcut, hide on blur, unload delay and "never" option, search engine, Browse start page, update checks, detailed log), all validated by `settings.js`:
 
 - Window opacity (`settings.opacity`, see [Window, shortcut and tray](#window-shortcut-and-tray)).
 - Accent color (`settings.accent`): a name from the predefined palette; names validated in `main.js` (`ACCENTS`), colors in the page (`ACCENT_COLORS`, CSS variables `--accent`/`--accent-text`); the fixed tabs (Bookmarks, Browse and Settings) have their text in the accent color.

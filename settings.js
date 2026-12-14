@@ -8,6 +8,7 @@ const DEFAULT_SETTINGS = {
   language: 'system',   // 'system' or the code of one of the files in locales/
   opacity: 0.95,        // window opacity, from OPACITY_RANGE.min (most transparent) to 1 (opaque)
   accent: 'amber',      // accent color of the interface, one of ACCENTS
+  keepPages: false,     // never close the pages not in use (unloadAfter is kept for when it is turned off)
   unloadAfter: 30,      // minutes after which the pages not in use (all but the active tab) are closed, UNLOAD_RANGE
   browseStart: '',      // start page of the free browsing tab: an http(s) address, '' = none
   searchEngine: 'google', // search engine of the free browsing tab, one of SEARCH_ENGINES

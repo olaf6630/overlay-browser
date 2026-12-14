@@ -205,6 +205,8 @@
   "settings.languageLabel": "Lingua dell'interfaccia:",
   "settings.languageSystem": "Lingua di sistema ({name})",
   "settings.memory": "Memoria",
+  "settings.keepPages": "Non liberare mai la memoria delle pagine non usate",
+  "settings.keepPagesDesc": "Le pagine che non stai guardando restano in memoria finché non la liberi tu, qui sotto. La memoria usata cresce con ogni pagina che apri.",
   "settings.unloadAfter": "Libera la memoria delle pagine non usate dopo:",
   "settings.unloadAfterDesc": "Le pagine che non stai guardando (le altre schede, le pagine delle altre liste, tutte mentre Overlay Browser è nascosto) restano in memoria per questo tempo, poi la loro memoria viene liberata. Riaprendo la scheda, la pagina si ricarica dall'ultimo indirizzo visitato. Una lista si riapre sempre sull'ultima scheda usata (anche Segnalibri o Impostazioni).",
   "settings.minutes": "{count} min",
