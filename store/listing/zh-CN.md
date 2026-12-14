@@ -6,84 +6,84 @@ Overlay Browser
 
 ## Description
 
-A browser made for gaming: it stays on top of the game, shows and hides with a keyboard shortcut and remembers the bookmarks of each game.
+专为游戏打造的浏览器：始终显示在游戏上方，可通过快捷键显示和隐藏，并记住每款游戏的书签。
 
-Keep wikis, maps, calculators and databases within reach while you play, without leaving the game. Press Win+F10 and Overlay Browser appears over the game; press it again and it disappears, giving the keyboard back to the game. The pages stay exactly where you left them.
+游戏时可随时查阅 wiki、地图、计算器和数据库，无需离开游戏。按 Win+F10，Overlay Browser 就会显示在游戏上方；再次按下便会消失，将键盘交还给游戏。页面会停留在你离开时的位置。
 
-ONE LIST OF BOOKMARKS PER GAME
-Overlay Browser recognizes the game you show it over and shows that game's bookmarks, each in its own tab: its wiki, its map, its build calculator. Over another game you get that game's tabs. Lists are created the first time you add a bookmark and are named after the game. Overlay Browser always reopens on the last tab you used.
+每款游戏一个书签列表
+Overlay Browser 会识别你将其显示在哪款游戏上方，并显示该游戏的书签，每个书签位于各自的标签页中：它的 wiki、地图、配装计算器。换到另一款游戏上方，就会看到那款游戏的标签页。列表在首次添加书签时创建，并以游戏命名。Overlay Browser 总是重新打开你上次使用的标签页。
 
-MADE TO STAY OUT OF THE WAY
-- Always on top of the game, shown and hidden with a keyboard shortcut of your choice.
-- Adjustable window opacity, to glimpse the game behind the window.
-- No taskbar button: Overlay Browser waits in the notification area.
-- The memory of the pages you are not looking at is freed after a while, and they reload where you left them.
+精心设计，不打扰游戏
+- 始终显示在游戏上方，可使用你选择的快捷键显示和隐藏。
+- 可调节窗口不透明度，以便隐约看到窗口后面的游戏。
+- 没有任务栏按钮：Overlay Browser 驻留在通知区域。
+- 你不查看的页面会在一段时间后释放内存，并在你离开的位置重新加载。
 
-A REAL BROWSER
-- Tabs that keep their page, history and sign-in.
-- A Browse tab to open any address or search with the engine you prefer.
-- Add any page to the bookmarks of the game's list, in a tab of its own.
-- Sign-in windows such as "Sign in with Google" work.
-- Import the bookmarks of Chrome, Edge, Firefox, Brave, Opera, Vivaldi and other browsers, or from a bookmark file; export your lists as a bookmark file.
+真正的浏览器
+- 标签页会保留其页面、历史记录和登录状态。
+- 一个“浏览”标签页，可打开任意地址或用你喜欢的搜索引擎进行搜索。
+- 可将任意页面添加到游戏列表的书签中，作为独立的标签页。
+- “使用 Google 账号登录”等登录窗口可正常工作。
+- 从 Chrome、Edge、Firefox、Brave、Opera、Vivaldi 及其他浏览器导入书签，或从书签文件导入；将列表导出为书签文件。
 
-PRIVATE AND FREE
-No account, no ads, no tracking: your lists and settings stay on your computer. Overlay Browser is free and open source (Apache License 2.0).
+私密且免费
+无需账号，无广告，无跟踪：你的列表和设置保存在你的计算机上。Overlay Browser 免费且开源（Apache License 2.0）。
 
-Available in English, French, German, Italian, Portuguese, Russian and Spanish.
+提供英语、法语、德语、意大利语、葡萄牙语、俄语和西班牙语版本。
 
-Tip: games in exclusive fullscreen mode may cover any window. If Overlay Browser does not appear over a game, set the game to borderless windowed mode.
+提示：独占全屏模式下的游戏可能会覆盖任何窗口。如果 Overlay Browser 未显示在游戏上方，请将游戏设置为无边框窗口模式。
 
 ## What's new in this version
 
-The bookmark import finds more browsers and more bookmarks.
-- Firefox installed from the Microsoft Store is now found.
-- Profiles created with Firefox's new profile manager are now listed.
-- If you are signed in to Chrome with a Google account, the bookmarks saved in the account are imported too, not only those on the computer.
-- Chrome Beta, Dev and Canary are now listed, and so are the profiles of Chrome and similar browsers kept in folders with custom names.
-- If a browser is still missing, the detailed log (Settings, Diagnostics) helps to find out why. It never contains your bookmarks.
+书签导入功能可找到更多浏览器和更多书签。
+- 现在可以找到从 Microsoft Store 安装的 Firefox。
+- 现在还会列出使用 Firefox 新配置文件管理器创建的配置文件。
+- 如果你使用 Google 账号登录 Chrome，也会导入保存在该账号中的书签，而不仅仅是计算机上的书签。
+- 现在还会列出 Chrome Beta、Dev 和 Canary，以及 Chrome 及类似浏览器保存在自定义名称文件夹中的配置文件。
+- 如果仍然找不到某个浏览器，详细日志（设置、诊断）有助于查明原因。它绝不会包含你的书签。
 
 ## Product features
 
-1. Stays on top of the game, shown and hidden with a keyboard shortcut (Win+F10 by default)
-2. One list of bookmarks per game, chosen automatically from the game you show it over
-3. Tabs keep their page and position when you switch tab or hide Overlay Browser
-4. Adjustable window opacity to see the game behind the window
-5. Browse tab to open any address or search with your favorite search engine
-6. Add any page to the bookmarks of the game's list
-7. Import bookmarks from your browsers or a bookmark file; export lists as bookmarks
-8. The memory of unused pages is freed after a while, and they reload where you left them
-9. Sign-in windows such as "Sign in with Google" work
-10. Accent color and compact tabs
-11. Available in 7 languages
-12. No account, no ads, no tracking; free and open source
+1. 始终显示在游戏上方，可通过快捷键显示和隐藏（默认 Win+F10）
+2. 每款游戏一个书签列表，根据你将其显示在其上方的游戏自动选择
+3. 切换标签页或隐藏 Overlay Browser 时，标签页会保留其页面和位置
+4. 可调节窗口不透明度，以便看到窗口后面的游戏
+5. “浏览”标签页，可打开任意地址或用你喜欢的搜索引擎搜索
+6. 将任意页面添加到游戏列表的书签中
+7. 从浏览器或书签文件导入书签；将列表导出为书签
+8. 未使用页面的内存会在一段时间后释放，并在你离开的位置重新加载
+9. “使用 Google 账号登录”等登录窗口可正常工作
+10. 强调色和紧凑标签页
+11. 提供 7 种语言
+12. 无需账号，无广告，无跟踪；免费且开源
 
 ## Screenshots
 
-Captions, in the order of the files in `screenshots/zh-CN/`:
+说明文字，按 `screenshots/zh-CN/` 中文件的顺序排列：
 
-1. `1-site.png`: The game's wiki, a key press away from the game
-2. `2-map.png`: Each game has its own tabs: wiki, map, calculators
-3. `3-home.png`: One list of bookmarks per game, chosen automatically
-4. `4-settings.png`: Your keyboard shortcut, opacity, accent color and more
+1. `1-site.png`: 游戏 wiki，一键即可从游戏中打开
+2. `2-map.png`: 每款游戏都有自己的标签页：wiki、地图、计算器
+3. `3-home.png`: 每款游戏一个书签列表，自动选择
+4. `4-settings.png`: 你的快捷键、不透明度、强调色及更多设置
 
 ## Short description
 
-A browser that stays on top of your game: open your game's wiki, map and calculators with a key press, then go back to playing.
+一款始终显示在游戏上方的浏览器：按一个键即可打开游戏的 wiki、地图和计算器，然后继续游戏。
 
 ## Search terms
 
-1. game overlay
-2. overlay browser
-3. gaming browser
-4. game wiki
-5. always on top
-6. in-game browser
-7. second screen
+1. 游戏浮窗
+2. 悬浮浏览器
+3. 游戏浏览器
+4. 游戏 wiki
+5. 始终置顶
+6. 游戏内浏览器
+7. 第二屏幕
 
 ## Copyright and trademark info
 
-© 2026 Fabrizio Di Giuseppe. Licensed under the Apache License 2.0.
+© 2026 Fabrizio Di Giuseppe。依据 Apache License 2.0 许可发布。
 
 ## Additional license terms
 
-Overlay Browser is open-source software, licensed under the Apache License 2.0: https://github.com/siculo/overlay-browser/blob/main/LICENSE
+Overlay Browser 是开源软件，采用 Apache License 2.0 许可：https://github.com/siculo/overlay-browser/blob/main/LICENSE
