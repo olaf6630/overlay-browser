@@ -162,3 +162,20 @@ test('Esc cancels the recording of the shortcut and resumes the hook', async () 
   await expect(page.locator('#shortcut')).toHaveText(before);
   expect((await o.test('hook')).suspended).toBe(false);
 });
+
+test('"Show log file" opens the file manager and hides the overlay without giving the focus back', async () => {
+  o = await launch();
+  const { page, app } = o;
+  await app.evaluate(() => {
+    global.testBeforeHide = 0;
+    global.overlayTest.platform.beforeHide = () => { global.testBeforeHide++; };
+  });
+  await page.locator('#settings-btn').click();
+  await page.locator('#show-log').click();
+  await expect.poll(() => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].isVisible())).toBe(false);
+  const shown = await app.evaluate(() => global.overlayTest.shownInFolder);
+  expect(shown).toHaveLength(1);
+  expect(path.basename(shown[0])).toBe('overlay.log');
+  // The file manager, not the game, must get the focus.
+  expect(await app.evaluate(() => global.testBeforeHide)).toBe(0);
+});

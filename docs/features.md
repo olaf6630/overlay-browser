@@ -142,7 +142,8 @@ Besides the settings described in the other sections (shortcut, hide on blur, un
 - Accent color (`settings.accent`): a name from the predefined palette; names validated in `main.js` (`ACCENTS`), colors in the page (`ACCENT_COLORS`, CSS variables `--accent`/`--accent-text`); the fixed tabs (Bookmarks, Browse and Settings) have their text in the accent color.
 - Fixed tabs with icon and name or icon only (`settings.fixedTabs`: `'labels'`/`'icons'`, class `fixed-icons` on body).
 - Language (see [Localization](architecture.md#localization)).
-- Memory section (see [Freeing memory](#freeing-memory)) and Diagnostics section (see [diagnostics.md](diagnostics.md)).
+- Memory section (see [Freeing memory](#freeing-memory)).
+- Diagnostics section: the detailed log option and buttons to show the log file and to empty it (see [diagnostics.md](diagnostics.md)). "Show log file" (`log:show`) opens the file manager on `overlay.log` (`shell.showItemInFolder`; not in test mode, the file is recorded in `overlayTest.shownInFolder`), then hides the overlay, which is always on top and would cover the file manager. The focus is not given back to the window the overlay was opened over (`hideWindow` without `beforeHide`): the game would take it and could cover the file manager. Same on Windows, Linux and macOS.
 
 ## Bookmarks import and export
 
