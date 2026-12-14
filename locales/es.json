@@ -76,6 +76,8 @@
   "about.copied": "Copiado",
   "about.close": "Cerrar",
   "home.empty": "No hay sitios. Añade uno abajo.",
+  "home.listsDesc": "Cada aplicación tiene su propia lista de marcadores: cuando muestras el navegador sobre una aplicación, por ejemplo un juego, se usa su lista.",
+  "home.listsUse": "Para usar otra lista, haz clic en «{use}».",
 
   "lists.general": "General",
   "lists.others": "Otras listas",
@@ -86,9 +88,11 @@
   "lists.sites.other": "{count} sitios",
   "lists.emptyNew": "No hay sitios. Añade uno abajo: se creará la lista.",
   "lists.use": "Usar",
+  "lists.useTitle": "Usa esta lista con cualquier aplicación, hasta que vuelvas a la de la aplicación.",
   "lists.remove": "Eliminar lista",
   "lists.confirmRemove": "¿Eliminar la lista «{name}» y todos sus sitios?",
   "lists.pinned": "Lista elegida a mano:",
+  "lists.pinnedDetail": "Sigue en uso con cualquier aplicación.",
   "lists.restore": "Volver a {name}",
 
   "preset.found": "Hay una lista predefinida para {name} ({count}).",
@@ -97,6 +101,7 @@
 
   "site.edit": "Editar",
   "site.remove": "Eliminar",
+  "site.removeInRow": "Eliminar",
   "site.save": "Guardar",
   "site.cancel": "Cancelar",
   "site.invalidUrl": "Dirección no válida.",

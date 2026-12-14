@@ -21,6 +21,10 @@ test('Browse opens an address, Pin turns the page into a tab of the list', async
   expect(await o.inSite(server.url('/Found'), (d) => d.title)).toBe('Found');
 
   await expect(page.locator('#nav-pin')).toBeEnabled();
+  // An icon only, as wide as the other buttons of the bar.
+  await expect(page.locator('#nav-pin')).toHaveText('');
+  const [pin, reload] = await Promise.all(['#nav-pin', '#nav-reload'].map((s) => page.locator(s).boundingBox()));
+  expect(pin.width).toBe(reload.width);
   await page.locator('#nav-pin').click();
   await page.locator('#dialog-ok').click();
   await expect(tabs(page)).toHaveText(['Found']);

@@ -76,6 +76,8 @@
   "about.copied": "Kopiert",
   "about.close": "Schließen",
   "home.empty": "Keine Websites. Füge unten eine hinzu.",
+  "home.listsDesc": "Jede Anwendung hat ihre eigene Lesezeichenliste: Wenn du den Browser über einer Anwendung anzeigst, zum Beispiel einem Spiel, wird ihre Liste verwendet.",
+  "home.listsUse": "Um eine andere Liste zu verwenden, klicke auf „{use}“.",
 
   "lists.general": "Allgemein",
   "lists.others": "Andere Listen",
@@ -86,9 +88,11 @@
   "lists.sites.other": "{count} Websites",
   "lists.emptyNew": "Keine Websites. Füge unten eine hinzu: Die Liste wird dann erstellt.",
   "lists.use": "Verwenden",
+  "lists.useTitle": "Diese Liste bei jeder Anwendung verwenden, bis du zur Liste der Anwendung zurückkehrst.",
   "lists.remove": "Liste entfernen",
   "lists.confirmRemove": "Die Liste „{name}“ mit allen Websites entfernen?",
   "lists.pinned": "Manuell gewählte Liste:",
+  "lists.pinnedDetail": "Sie bleibt bei jeder Anwendung in Verwendung.",
   "lists.restore": "Zurück zu {name}",
 
   "preset.found": "Für {name} gibt es eine vordefinierte Liste ({count}).",
@@ -97,6 +101,7 @@
 
   "site.edit": "Bearbeiten",
   "site.remove": "Entfernen",
+  "site.removeInRow": "Entfernen",
   "site.save": "Speichern",
   "site.cancel": "Abbrechen",
   "site.invalidUrl": "Ungültige Adresse.",

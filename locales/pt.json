@@ -76,6 +76,8 @@
   "about.copied": "Copiado",
   "about.close": "Fechar",
   "home.empty": "Nenhum site. Adicione um abaixo.",
+  "home.listsDesc": "Cada aplicativo tem sua própria lista de favoritos: quando você mostra o navegador sobre um aplicativo, um jogo por exemplo, a lista dele é usada.",
+  "home.listsUse": "Para usar outra lista, clique em “{use}”.",
 
   "lists.general": "Geral",
   "lists.others": "Outras listas",
@@ -86,9 +88,11 @@
   "lists.sites.other": "{count} sites",
   "lists.emptyNew": "Nenhum site. Adicione um abaixo: a lista será criada.",
   "lists.use": "Usar",
+  "lists.useTitle": "Usar esta lista com qualquer aplicativo, até voltar à lista do aplicativo.",
   "lists.remove": "Remover lista",
   "lists.confirmRemove": "Remover a lista \"{name}\" e todos os seus sites?",
   "lists.pinned": "Lista escolhida manualmente:",
+  "lists.pinnedDetail": "Continua em uso com qualquer aplicativo.",
   "lists.restore": "Voltar para {name}",
 
   "preset.found": "Existe uma lista predefinida para {name} ({count}).",
@@ -97,6 +101,7 @@
 
   "site.edit": "Editar",
   "site.remove": "Remover",
+  "site.removeInRow": "Remover",
   "site.save": "Salvar",
   "site.cancel": "Cancelar",
   "site.invalidUrl": "Endereço inválido.",

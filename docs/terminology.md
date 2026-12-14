@@ -1,0 +1,85 @@
+# Terminology
+
+The terms the UI uses for the app's entities, in every supported language. The texts in `locales/*.json` use these terms, and nothing else, for these entities.
+
+## Criteria
+
+- Each entity the user deals with has one term, and each term names one entity.
+- The terms are consistent as a whole, across the UI and in every language.
+- Where an entity is the same as in common software (browsers above all), its usual term is used, as found in the translations of that software; a different term only where the entity differs significantly from the common one.
+- When the meaning is clear without a term that could be misread, the term is left out: "Open in new tab" on a link, "Address to add" for a new entry.
+
+## Terms
+
+| Entity | Definition | en | it |
+| --- | --- | --- | --- |
+| Tab | An element of the tab bar that shows a page when chosen. | tab | scheda |
+| Bookmark | An entry of a list: name, address and icon, opened in a tab of its own. The same as a bookmark of a browser: imported from browsers into the lists, exported from the lists to browsers. Also in the names of the browsers' bookmark folders. | bookmark | segnalibro |
+| Address | The URL of a page: what is typed in the address field, saved in a list, copied, opened. | address | indirizzo |
+| Page | What is loaded in a tab, at an address. | page | pagina |
+| Site | A website, as the origin of its pages: who asks to download a file or to open another application, whose cookies are deleted, what an address outside the tab's own leads to. Only in this meaning. | site | sito |
+| Application | Any program on the computer: above all the one the overlay is shown over, which the lists belong to; also what a link or a downloaded file can start. Not Overlay Browser itself, which is called by its name. Games are applications: "game" only as an example, or in presenting the app. | application | applicazione |
+| Overlay Browser | The app itself, and its window shown over the other applications: called by its name. "Window" only where the window as such matters (its opacity, what is behind it). | Overlay Browser | Overlay Browser |
+| Browser | A web browser other than Overlay Browser: the default browser of the system, the browsers whose bookmarks are imported. | browser | browser |
+| Keyboard shortcut | The keys that show and hide Overlay Browser. Just shortcut where the context is the keyboard (the Settings). "Combination" only for its form: a function key or a combination with Ctrl, Alt… | keyboard shortcut | scorciatoia da tastiera |
+| Bookmarks page | The fixed tab with all the lists and their bookmarks, the import and export of bookmarks, the version and About; the code calls it Home (`HOME`, `':home'`). | Bookmarks | Segnalibri |
+| List in use | The list whose bookmarks are in the tab bar: the application's list, or the list chosen by hand. Marked with a badge on the Bookmarks page. | in use | in uso |
+| Application's list | The list of the application the overlay is shown over, the General list when none is detected: the one in use unless a list is chosen by hand. | application's list | lista dell'applicazione |
+| General list | The list used when no application is detected: always there, it cannot be removed. | General | Generale |
+| List chosen by hand | A list made the one in use with "Use": it stays in use with any application, even after a restart, until "Back to" the application's list. The code calls it pinned (`pinnedList`). | chosen by hand | scelta a mano |
+| Ready-made list | A list shipped with the app for a given application, offered on the Bookmarks page when that application has no list (the predefined lists of the code, disabled for now). | ready-made list | lista già pronta |
+| Default | What applies when the user has not chosen otherwise: the default browser of the system, the default shortcut. Only in this meaning. | default | predefinito |
+| Fixed tabs | The tabs always there, which belong to no list: Bookmarks, Browse, Settings. Not to be confused with the pinned tabs of browsers. | fixed tabs | schede fisse |
+| Browse tab | The fixed tab for any address or search, one for all the lists. | Browse | Naviga |
+| Settings | The fixed tab with the options of Overlay Browser. | Settings | Impostazioni |
+| Address bar | The bar below the tabs, with the address field and the buttons of the page (back, forward, reload, add to bookmarks, more). | address bar | barra dell'indirizzo |
+| Browsing | Using the web in general: what the diagnostic log never records. Only in this meaning. | browsing | navigazione |
+| Start page | The page a tab starts from, and goes back to with its button: the bookmark's address for a bookmark's tab, the page chosen in the Settings (if any) for the Browse tab. Named after its tab only where the tab is not in sight (the Settings). | start page | pagina iniziale |
+
+## Actions
+
+| Action | Where | en | it |
+| --- | --- | --- | --- |
+| Add a page to the bookmarks: it becomes a new bookmark of the current list, in a tab of its own | Navigation bar of the Browse tab and of a bookmark's tab, its confirmation | Add to bookmarks | Aggiungi ai segnalibri |
+| Remove a bookmark: take it out of its list, closing its tab | Tab menu, × of the tab, its confirmation; in its row on the Bookmarks page just Remove (it: Rimuovi) | Remove bookmark | Rimuovi segnalibro |
+| Free memory: unload the page of a tab, which loads again from its last address when the tab is opened | Tab menu, Memory in the Settings, the setting that does it on its own after a time | Free memory | Libera memoria |
+| Reload: load the page of a tab again; also what the page does when its tab is opened after its memory was freed ("reloads from the last address visited") | Navigation bar, tab menu, the texts about memory | Reload | Ricarica |
+| Show and hide the overlay | Tray menu, the shortcut and its setting, About, the detailed log's description | Show, Hide | Mostra, Nascondi |
+| Close a window or a notice: About, the update strip, a dialog | Only there | Close | Chiudi |
+
+## Verbs
+
+| Verb | Meaning | en | it |
+| --- | --- | --- | --- |
+| Remove | Take something out of where it is: a bookmark out of its list, a list out of the lists. | Remove | Rimuovi |
+| Delete | Erase data, for good: the cookies, the content of the log. | Delete | Elimina |
+| Clear | Take the content away, the container stays: the log, a field. | Clear | Svuota |
+
+Not used: in Italian "cancella" for erasing (Elimina instead); "Annulla" (en: Cancel) is only for giving up an operation.
+
+## Icons
+
+| Icon | For |
+| --- | --- |
+| Star, filled | The Bookmarks page |
+| Star, outlined | Add to bookmarks |
+
+## Terms not used
+
+Terms not used for an entity, or not used in one of their meanings.
+
+| Term | Why | Instead |
+| --- | --- | --- |
+| site (it: sito), for an entry of a list or an address | A site is many pages, a bookmark or an address is one. | Bookmark for an entry of a list; address for a URL; nothing when the context is enough ("Address to add"). |
+| link (it: link) | Another name for an address. | Nothing when the context is enough (in the context menu of a link: "Open in new tab", "Copy address"), otherwise address. |
+| free browsing (it: navigazione libera) | A second name for the Browse tab. | Browse tab, or what it does ("Open any address or search"). |
+| navigation bar (it: barra di navigazione) | Another name for the address bar. | Address bar. |
+| key combination (it: combinazione di tasti), for the shortcut | Another name for the keyboard shortcut. | Keyboard shortcut, or shortcut. |
+| overlay, for Overlay Browser | A technical term, not known to everyone. | Overlay Browser. |
+| browser, for Overlay Browser | Used for the other browsers. | Overlay Browser. |
+| app, program (it: app, programma) | Other names for an application; "app" was also used for Overlay Browser itself. | Application; Overlay Browser for itself. |
+| game (it: gioco), as the name of the entity | The lists belong to any application, not only games. | Application; game only as an example. |
+| predefined (it: predefinita), for a list shipped with the app | In Italian the same word as default. | Ready-made list. |
+| pin (it: fissa), for adding a page to the bookmarks | In browsers pinning a tab keeps it at the start of the tab bar, another thing. | Add to bookmarks. |
+| home (it: Home), for the Bookmarks page | Translated as start page in several languages (Startseite, Inicio, Accueil, Início), the same as the start page of the Browse tab and of a bookmark's tab. | Bookmarks. |
+| close (it: chiudi), for freeing memory or hiding the overlay | In browsers closing a tab takes it away, here the tab and its bookmark stay; the overlay is hidden, not closed: the app keeps running. | Free memory; hide. |

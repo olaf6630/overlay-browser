@@ -10,7 +10,7 @@ Electron app for Windows, Linux (X11) and macOS: an overlay browser, always on t
 - `main.js` contains no OS-specific code: everything that depends on the OS goes through `platform/`.
 - Pure logic is kept out of `main.js` and the overlay page (`index.html`, `index.js`) so that it can be unit tested. New modules must be added to `build.files` in `package.json`.
 - Preferences format: raise `PREFS_VERSION`, with a conversion in `loadPrefs`, when `prefs.json` changes in a way older versions cannot read.
-- UI texts go in `locales/*.json`, in every language.
+- UI texts go in `locales/*.json`, in every language, with the terms of [`docs/terminology.md`](docs/terminology.md).
 - The diagnostic log never contains the keys pressed nor anything about the browsing (no addresses, page titles or domains).
 - A change of what the app stores or sends over the network goes in `store/privacy.md` too.
 - Keep `docs/` up to date in the same change as the code:
@@ -29,6 +29,7 @@ Read the relevant document when the task needs it, not up front:
 | [`docs/platforms.md`](docs/platforms.md) | Touching `platform/` or anything that behaves differently on Windows, Linux or macOS (focus, foreground app detection, opacity, keyboard hook, memory measurement, bookmark folders). |
 | [`docs/diagnostics.md`](docs/diagnostics.md) | Adding or changing log lines, or anything about what the app records. |
 | [`docs/build.md`](docs/build.md) | Changing packaging, icons, `build.files`, or the Microsoft Store version. |
+| [`docs/terminology.md`](docs/terminology.md) | Writing or changing UI texts in any language: the term for each entity of the app. |
 | [`docs/security.md`](docs/security.md) | Touching the overlay page's protections, IPC, webview options, permissions, popups, downloads, sessions and cookies, fuses or dependencies: the defenses in place, the decisions behind them and the known gaps. |
 | [`test/README.md`](test/README.md) | Writing or running tests, the test mode of `main.js`, the UI test helpers. |
 | [`store/README.md`](store/README.md) | Preparing a Microsoft Store submission. |

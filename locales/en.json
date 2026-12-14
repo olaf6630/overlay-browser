@@ -76,6 +76,8 @@
   "about.copied": "Copied",
   "about.close": "Close",
   "home.empty": "No sites. Add one below.",
+  "home.listsDesc": "Each application has its own list of bookmarks: when you show the browser over an application, a game for example, its list is used.",
+  "home.listsUse": "To use another list, click “{use}”.",
 
   "lists.general": "General",
   "lists.others": "Other lists",
@@ -86,9 +88,11 @@
   "lists.sites.other": "{count} sites",
   "lists.emptyNew": "No sites. Add one below: the list will be created.",
   "lists.use": "Use",
+  "lists.useTitle": "Use this list with any application, until you go back to the application's list.",
   "lists.remove": "Remove list",
   "lists.confirmRemove": "Remove the list \"{name}\" and all its sites?",
   "lists.pinned": "List chosen by hand:",
+  "lists.pinnedDetail": "It stays in use with any application.",
   "lists.restore": "Back to {name}",
 
   "preset.found": "There is a predefined list for {name} ({count}).",
@@ -97,6 +101,7 @@
 
   "site.edit": "Edit",
   "site.remove": "Remove",
+  "site.removeInRow": "Remove",
   "site.save": "Save",
   "site.cancel": "Cancel",
   "site.invalidUrl": "Invalid address.",

@@ -16,13 +16,14 @@ Contents: [Window, shortcut and tray](#window-shortcut-and-tray) · [Site lists]
 
 - `prefs.lists`: one per application, matched on the normalized executable (`{ exe }`; `{ title }` if unknown; `null` = general list, used when nothing is detected, always present and not removable), created only when the first site is added.
 - Named after the application (`foregroundApp().name`, else the window title); lists named after a window title are renamed once the app name is known, except predefined ones (`renameContextList`).
-- The current list is the one chosen by hand (`prefs.pinnedList`) or else the one of the app the overlay was opened over (`foregroundApp()`, sent by `main.js` at every show).
+- The current list is the one chosen by hand (`prefs.pinnedList`) or else the one of the app the overlay was opened over (`foregroundApp()`, sent by `main.js` at every show). "Use" says in its tooltip that the choice lasts (`lists.useTitle`); the notice above the lists says so too (`lists.pinnedDetail`), with "Back to" the application's list.
 - A list always opens on its last tab (`activeTab`: a site id, `':home'`, `':settings'` or `':browse'`), its page reopened if it was closed (`showCurrentList`); except when it is chosen or restored by hand from the Home ("Use", `pinned-restore`): then the Home stays shown.
 - The old single list (`sites`) is migrated to the general list, without the sites of the predefined lists.
 
 ## Home
 
 - At its top (`#home-info`): the logo (`assets/logo.png`: the icon's symbols without the tile) and the app name, below them the version (`app.getVersion()` sent by `main.js`) and the newer version if any (`#app-update`), at the right end the About button (`#about-btn`).
+- Below it, a line telling what the lists are (`#lists-desc`, `home.listsDesc`): one per application the overlay is shown over; when there are other lists, also how to choose one (`home.listsUse`, with the label of "Use").
 - Then all site lists: current one first, others collapsible; edit sites, use a list, remove a list. Site rows reordered by dragging (`makeSortable`).
 - At the end, the Bookmarks section: "Import bookmarks…" and "Export bookmarks…" (see [Bookmarks](#bookmarks-import-and-export)); predefined lists offered on the Home when enabled (see [Predefined lists](#predefined-lists)).
 - About dialog (`#about-dialog`, `openAboutDialog`): logo, name, version and newer version, description, versions of Electron/Chromium/Node and the system (`state.about`, `aboutInfo`); links to the project, to report a problem, to this version's release notes and to the license, opened by `main.js` in the system browser by name (`about:open`, `ABOUT_LINKS` under `REPO_URL`; not in test mode, only logged); copyright; "Copy information" (`about:copy`: `aboutText`, versions and system in English for a bug report, copied by `main.js`).

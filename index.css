@@ -100,7 +100,7 @@ body.dragging webview { pointer-events: none; }
 #bar > .fixed { display: flex; align-items: center; gap: 6px; padding: 0 12px; border-radius: 6px; color: var(--accent-text); font-weight: 500; }
 #bar > .fixed:hover { background: #222; color: var(--accent-text); }
 #bar > .fixed.active { height: 32px; margin-bottom: 0; border-radius: 8px 8px 0 0; background: var(--sheet); box-shadow: inset 0 2px 0 var(--accent); }
-/* Icons: Material Icons "home", "language" and "settings" (Apache 2.0) */
+/* Icons: Material Icons "star", "language" and "settings" (Apache 2.0) */
 .fixed .icon { flex: none; width: 16px; height: 16px; fill: currentColor; }
 body.fixed-icons #bar > .fixed { padding: 0 9px; }
 body.fixed-icons .fixed .label { display: none; }
@@ -157,7 +157,7 @@ body.fixed-icons .fixed .label { display: none; }
 #nav { display: flex; align-items: center; gap: 4px; padding: 6px; -webkit-app-region: drag; }
 #nav button { -webkit-app-region: no-drag; min-width: 32px; }
 /* Icons of the navigation buttons: Material Icons "keyboard_tab"
-   (mirrored), "arrow_back", "arrow_forward", "refresh", "push_pin" and
+   (mirrored), "arrow_back", "arrow_forward", "refresh", "star_border" and
    "more_horiz" (Apache 2.0) */
 #nav button .icon { flex: none; width: 16px; height: 16px; fill: currentColor; }
 #nav-site, #nav-back, #nav-forward, #nav-reload, #nav-pin, #nav-more { display: flex; align-items: center; justify-content: center; align-self: stretch; }
@@ -168,7 +168,6 @@ button:disabled:hover { background: #2a2a2a; }
 /* In the sites' tabs: the address only, selectable but not editable,
    without border and background */
 #nav-url.invalid, #opt-browse-start.invalid, #opt-search-custom.invalid { border-color: #c55; }
-#nav-pin { -webkit-app-region: no-drag; display: flex; align-items: center; gap: 6px; }
 /* Menu of the "..." button, right of the address: further operations on the page */
 #nav { position: relative; }
 #nav-menu { position: absolute; top: calc(100% - 2px); right: 6px; z-index: 50; min-width: 200px; max-width: calc(100vw - 32px); padding: 4px; background: #1c1c1c; border: 1px solid #444; border-radius: 6px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5); -webkit-app-region: no-drag; }
@@ -210,7 +209,7 @@ button:disabled:hover { background: #2a2a2a; }
 .page h1 + h2 { margin-top: 8px; }
 /* Head of the Home: logo and app name, below it the version, the newer
    version if any; at its right end the About button */
-#home-info { display: flex; align-items: center; gap: 14px; max-width: 720px; margin-bottom: 48px; padding-bottom: 20px; border-bottom: 1px solid #333; }
+#home-info { display: flex; align-items: center; gap: 14px; max-width: 720px; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid #333; }
 #app-logo { flex: none; height: 44px; }
 /* name and version 3 px above the logo's center, to line up with it */
 #home-info > div { position: relative; top: -3px; }
@@ -244,6 +243,8 @@ button:disabled:hover { background: #2a2a2a; }
 #home > *, #settings > * { margin-inline: auto; }
 #settings > * { max-width: 720px; }
 /* Site lists: the current one first, then the others (collapsed) */
+/* What the lists are, above them */
+#lists-desc { max-width: 720px; margin-top: 0; margin-bottom: 20px; font-size: 13px; color: #999; }
 #lists { display: flex; flex-direction: column; gap: 18px; max-width: 720px; margin-top: 8px; }
 /* More room between the boxes above the lists and the current list */
 #pinned:not([hidden]) ~ #lists, #preset:not([hidden]) ~ #lists { margin-top: 20px; }
@@ -302,11 +303,13 @@ input[type=range] { width: 220px; padding: 0; border: none; background: none; }
 #memory-total { font-size: 16px; }
 #memory-close-all { font-size: 13px; padding: 2px 10px; }
 #opt-unload-value { min-width: 4em; font-variant-numeric: tabular-nums; }
-#memory-table { width: 100%; margin-top: 10px; border-collapse: collapse; table-layout: fixed; font-size: 13px; }
+#memory-table { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: 13px; }
 #memory-table td { padding: 5px 0; border-bottom: 1px solid #2a2a2a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#memory-table td.size { width: 7em; text-align: right; font-variant-numeric: tabular-nums; color: #bbb; }
-/* Close button of the pages' rows */
-#memory-table td.action { width: 6.5em; padding: 3px 0 3px 10px; text-align: right; }
+/* The name takes the room left by the other columns, cut with an ellipsis */
+#memory-table td:first-child { width: 100%; max-width: 0; }
+#memory-table td.size { width: 7em; min-width: 7em; text-align: right; font-variant-numeric: tabular-nums; color: #bbb; }
+/* Free memory button of the pages' rows: as wide as its label, in any language */
+#memory-table td.action { width: 1%; padding: 3px 0 3px 10px; text-align: right; }
 #memory-table td.action button { font-size: 12px; padding: 1px 8px; }
 /* The app's own processes first, set apart from the pages */
 #memory-table tr.own-end td { border-bottom-color: #555; }
