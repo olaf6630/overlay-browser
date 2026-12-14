@@ -6,32 +6,32 @@ Overlay Browser
 
 ## Description
 
-Un navegador hecho para jugar: se queda encima del juego, se abre y se cierra con una combinación de teclas y recuerda los sitios de cada juego.
+Un navegador hecho para jugar: se queda encima del juego, se muestra y se oculta con un atajo de teclado y recuerda los marcadores de cada juego.
 
-Ten a mano wikis, mapas, calculadoras y bases de datos mientras juegas, sin salir del juego. Pulsa Win+F10 y el overlay aparece sobre el juego; vuelve a pulsarlo y desaparece, devolviendo el teclado al juego. Las páginas se quedan exactamente donde las dejaste.
+Ten a mano wikis, mapas, calculadoras y bases de datos mientras juegas, sin salir del juego. Pulsa Win+F10 y Overlay Browser aparece sobre el juego; vuelve a pulsarlo y desaparece, devolviendo el teclado al juego. Las páginas se quedan exactamente donde las dejaste.
 
-UNA LISTA DE SITIOS PARA CADA JUEGO
-Overlay Browser reconoce el juego sobre el que lo abres y muestra los sitios de ese juego: su wiki, su mapa, su calculadora de builds. Sobre otro juego encontrarás las pestañas de ese juego. Las listas se crean al añadir el primer sitio y llevan el nombre del juego. El overlay siempre se vuelve a abrir en la última pestaña que usaste.
+UNA LISTA DE MARCADORES PARA CADA JUEGO
+Overlay Browser reconoce el juego sobre el que lo muestras y muestra los marcadores de ese juego, cada uno en su pestaña: su wiki, su mapa, su calculadora de builds. Sobre otro juego encontrarás las pestañas de ese juego. Las listas se crean al añadir el primer marcador y llevan el nombre del juego. Overlay Browser siempre se vuelve a abrir en la última pestaña que usaste.
 
 HECHO PARA NO ESTORBAR
-- Siempre encima del juego, se muestra y se oculta con la combinación de teclas que elijas.
-- Opacidad de la ventana ajustable, para ver el juego detrás del overlay.
-- Sin botón en la barra de tareas: la aplicación espera en el área de notificación.
-- Las páginas que no estás mirando se cierran al cabo de un tiempo para ahorrar memoria, y se vuelven a cargar donde las dejaste.
+- Siempre encima del juego, se muestra y se oculta con el atajo de teclado que elijas.
+- Opacidad de la ventana ajustable, para ver el juego detrás de la ventana.
+- Sin botón en la barra de tareas: Overlay Browser espera en el área de notificación.
+- La memoria de las páginas que no estás mirando se libera al cabo de un tiempo, y se vuelven a cargar donde las dejaste.
 
 UN NAVEGADOR DE VERDAD
 - Pestañas que conservan su página, su historial y tu sesión.
-- Una pestaña Navegar para abrir cualquier página o buscar con el motor que prefieras.
-- Fija cualquier página como nueva pestaña de la lista del juego.
+- Una pestaña Navegar para abrir cualquier dirección o buscar con el motor que prefieras.
+- Añade cualquier página a los marcadores de la lista del juego, en su propia pestaña.
 - Las ventanas de inicio de sesión como "Iniciar sesión con Google" funcionan.
-- Importa sitios desde los marcadores de Chrome, Edge, Firefox, Brave, Opera, Vivaldi y otros navegadores, o desde un archivo de marcadores; exporta tus listas como archivo de marcadores.
+- Importa los marcadores de Chrome, Edge, Firefox, Brave, Opera, Vivaldi y otros navegadores, o desde un archivo de marcadores; exporta tus listas como archivo de marcadores.
 
 PRIVADO Y GRATUITO
 Sin cuenta, sin anuncios, sin seguimiento: tus listas y ajustes se quedan en tu ordenador. Overlay Browser es gratuito y de código abierto (Apache License 2.0).
 
 Disponible en español, inglés, francés, alemán, italiano, portugués y ruso.
 
-Consejo: los juegos en pantalla completa exclusiva pueden tapar cualquier ventana. Si el overlay no aparece sobre un juego, pon el juego en modo ventana sin bordes.
+Consejo: los juegos en pantalla completa exclusiva pueden tapar cualquier ventana. Si Overlay Browser no aparece sobre un juego, pon el juego en modo ventana sin bordes.
 
 ## What's new in this version
 
@@ -44,14 +44,14 @@ La importación de marcadores encuentra más navegadores y más marcadores.
 
 ## Product features
 
-1. Se queda encima del juego, se muestra y se oculta con una combinación de teclas (Win+F10 por defecto)
-2. Una lista de sitios para cada juego, elegida automáticamente según el juego sobre el que lo abres
-3. Las pestañas conservan su página y posición al cambiar de pestaña u ocultar el overlay
-4. Opacidad de la ventana ajustable para ver el juego detrás del overlay
-5. Pestaña Navegar para abrir cualquier página o buscar con tu buscador favorito
-6. Fija cualquier página como nueva pestaña de la lista del juego
-7. Importa sitios desde los marcadores de los navegadores o desde un archivo; exporta las listas como marcadores
-8. Las páginas sin usar se cierran al cabo de un tiempo para ahorrar memoria, y se vuelven a cargar donde las dejaste
+1. Se queda encima del juego, se muestra y se oculta con un atajo de teclado (Win+F10 por defecto)
+2. Una lista de marcadores para cada juego, elegida automáticamente según el juego sobre el que lo muestras
+3. Las pestañas conservan su página y posición al cambiar de pestaña u ocultar Overlay Browser
+4. Opacidad de la ventana ajustable para ver el juego detrás de la ventana
+5. Pestaña Navegar para abrir cualquier dirección o buscar con tu buscador favorito
+6. Añade cualquier página a los marcadores de la lista del juego
+7. Importa marcadores de los navegadores o de un archivo; exporta las listas como marcadores
+8. La memoria de las páginas sin usar se libera al cabo de un tiempo, y se vuelven a cargar donde las dejaste
 9. Las ventanas de inicio de sesión como "Iniciar sesión con Google" funcionan
 10. Color de acento y pestañas compactas
 11. Disponible en 7 idiomas
@@ -63,8 +63,8 @@ Leyendas, en el orden de los archivos de `screenshots/es-ES/`:
 
 1. `1-site.png`: La wiki del juego, a una tecla de distancia del juego
 2. `2-map.png`: Cada juego tiene sus pestañas: wiki, mapa, calculadoras
-3. `3-home.png`: Una lista de sitios para cada juego, elegida automáticamente
-4. `4-settings.png`: Tu combinación de teclas, opacidad, color de acento y más
+3. `3-home.png`: Una lista de marcadores para cada juego, elegida automáticamente
+4. `4-settings.png`: Tu atajo de teclado, opacidad, color de acento y más
 
 ## Short description
 
