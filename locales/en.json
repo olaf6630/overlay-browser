@@ -55,6 +55,7 @@
 
   "browse.empty": "Search or type an address in the bar above.",
   "browse.example": "Try for example:",
+  "browse.dropHint": "You can also drag an address here from another browser.",
   "browse.startHint": "You can set a start page in the Settings.",
   "browse.suggestTitle": "Search for “{name}”",
 
