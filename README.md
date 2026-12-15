@@ -107,6 +107,7 @@ Open the **Settings** tab (or *Settings* from the icon menu).
 - **Appearance**: accent color; fixed tabs with icon and name, or icon only; **window opacity** (from 30% to 100%, i.e. opaque), to glimpse the game behind the window.
 - **Language**: the app uses the system language if it is available (English, French, German, Italian, Portuguese, Russian, Spanish), otherwise English; you can choose another one here.
 - **Memory**: after how long the memory of unused pages is freed, and the memory used by Overlay Browser and by each page, with buttons to free it.
+- **History**: how long the pages you visit in the tabs are kept on your computer (7, 30, 90 or 365 days; 90 by default), and *Clear history*.
 - **Diagnostics**: the detailed log, useful to report a problem. The log never contains the addresses or anything about your browsing.
 
 Changes apply immediately.
@@ -125,7 +126,7 @@ Lists, bookmarks, settings and window position are saved in:
 ~/Library/Application Support/overlay-browser/prefs.json   (macOS)
 ```
 
-The same folder holds the log, `overlay.log`, and the browsing data (cookies, cache). To start from scratch, close the app and delete the folder.
+The same folder holds the browsing history, `history.json`, the log, `overlay.log`, and the browsing data (cookies, cache). To start from scratch, close the app and delete the folder.
 
 The version installed from the **Microsoft Store** keeps its data in its own package folder instead, where Windows redirects `%APPDATA%`:
 

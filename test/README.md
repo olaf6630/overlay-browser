@@ -15,7 +15,7 @@ trace (`npx playwright show-trace trace.zip`) of the failure.
 ## Unit tests (`test/unit/`)
 
 `node:test`, no dependencies: the modules that do not need Electron
-(`urls.js`, `settings.js`, `versions.js`, `accelerator.js`, `context-menu.js`,
+(`urls.js`, `settings.js`, `history.js`, `versions.js`, `accelerator.js`, `context-menu.js`,
 `bookmarks.js`, `platform/hosted.js`,
 `platform/desktop-entries.js`) and the data shipped with the app
 (locales: same keys and placeholders as `en.json`, keys used by the code
@@ -31,14 +31,17 @@ like a web page. `helpers.js`:
   `prefs` (English, no hide on blur, no update checks unless given):
   the user's preferences, sessions and log are never touched, and the app
   can run while the real one is open. `launch({ dir })` restarts on the
-  same folder (persistence). In test mode `main.js` starts no keyboard hook
+  same folder (persistence); `history` writes a `history.json` too.
+  In test mode `main.js` starts no keyboard hook
   and no update check, and exposes `global.overlayTest` to the test.
 - `o.show(app)` / `o.hide()`: shows and hides the overlay as the shortcut
   does; `app` (`{ exe, name, title }`, null = none) is the application it
   is opened over, which chooses the current list.
 - `o.inSite(urlPrefix, fn)`: runs `fn(document)` in a site's `<webview>`
   (reached from the main process: Playwright does not see webviews as pages).
-- `o.savedPrefs()`: `prefs.json` as on disk.
+- `o.savedPrefs()`: `prefs.json` as on disk; `o.savedHistory()`: `history.json`
+  (`o.test('history')`: the entries in memory, `o.test('saveHistory')`:
+  written now instead of after the delay).
 - `o.close({ keepDir })`: closes the app (and removes its folder unless
   `keepDir`); a JavaScript error in the overlay page, or a violation of its
   Content-Security-Policy, fails the test there.

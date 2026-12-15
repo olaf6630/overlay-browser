@@ -34,6 +34,7 @@ The terms the UI uses for the app's entities, in every supported language. The t
 | Settings | The fixed tab with the options of Overlay Browser. | Settings | Impostazioni | Paramètres | Einstellungen | Ajustes | Configurações | Настройки | 设置 |
 | Address bar | The bar below the tabs, with the address field and the buttons of the page (back, forward, reload, add to bookmarks, more). | address bar | barra dell'indirizzo | barre d'adresse | Adressleiste | barra de direcciones | barra de endereço | адресная строка | 地址栏 |
 | Browsing | Using the web in general: what the diagnostic log never records. Only in this meaning. | browsing | navigazione | navigation | Surfverhalten | navegación | navegação | просмотр страниц | 浏览 |
+| History | The pages visited in the tabs, kept on the computer for the chosen number of days (Settings, History section). | history | cronologia | historique | Verlauf | historial | histórico | история | 历史记录 |
 | Start page | The page a tab starts from, and goes back to with its button: the bookmark's address for a bookmark's tab, the page chosen in the Settings (if any) for the Browse tab. Named after its tab only where the tab is not in sight (the Settings). | start page | pagina iniziale | page d'accueil | Startseite | página de inicio | página inicial | начальная страница | 起始页 |
 
 ## Actions
@@ -54,7 +55,7 @@ The terms the UI uses for the app's entities, in every supported language. The t
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Remove | Take something out of where it is: a bookmark out of its list, a list out of the lists. | Remove | Rimuovi | Supprimer | Entfernen | Quitar | Remover | Удалить | 移除 |
 | Delete | Erase data, for good: the cookies, the content of the log. | Delete | Elimina | Supprimer | Löschen | Eliminar | Excluir | Удалить | 删除 |
-| Clear | Take the content away, the container stays: the log, a field. | Clear | Svuota | Vider | Leeren | Vaciar | Limpar | Очистить | 清空 |
+| Clear | Take the content away, the container stays: the log, the history, a field. | Clear | Svuota | Vider | Leeren | Vaciar | Limpar | Очистить | 清空 |
 
 Not used: in Italian "cancella" for erasing (Elimina instead); "Annulla" (en: Cancel, fr: Annuler) is only for giving up an operation. In French and Russian Remove and Delete are the same verb ("Supprimer", "Удалить"), as in the browsers in those languages.
 

@@ -20,12 +20,14 @@ function testPrefs({ settings, ...rest } = {}) {
 
 // Starts the app. `dir`: data folder to reuse (to restart the app on the
 // same preferences), otherwise a new one with `prefs` (`prefsText`: the
-// file's content as it is). `presets`: the predefined lists on (disabled in
-// the app for now, see PRESETS_ENABLED in main.js).
-async function launch({ prefs, prefsText, dir, foregroundApp = null, show = true, presets = false } = {}) {
+// file's content as it is; `history`: the content of history.json, if
+// any, a string as it is). `presets`: the predefined lists on (disabled in the app for now,
+// see PRESETS_ENABLED in main.js).
+async function launch({ prefs, prefsText, history, dir, foregroundApp = null, show = true, presets = false } = {}) {
   if (!dir) {
     dir = fs.mkdtempSync(path.join(os.tmpdir(), 'overlay-e2e-'));
     fs.writeFileSync(path.join(dir, 'prefs.json'), prefsText ?? JSON.stringify(testPrefs(prefs)));
+    if (history) fs.writeFileSync(path.join(dir, 'history.json'), typeof history === 'string' ? history : JSON.stringify(history));
   }
   const env = { ...process.env, OVERLAY_TEST_DIR: dir, OVERLAY_TEST_PRESETS: presets ? '1' : '' };
   delete env.ELECTRON_RUN_AS_NODE;
@@ -59,6 +61,10 @@ async function launch({ prefs, prefsText, dir, foregroundApp = null, show = true
     },
     // The preferences as saved on disk.
     savedPrefs: () => JSON.parse(fs.readFileSync(path.join(dir, 'prefs.json'), 'utf8')),
+    // history.json as on disk (null if missing).
+    savedHistory() {
+      try { return JSON.parse(fs.readFileSync(path.join(dir, 'history.json'), 'utf8')); } catch { return null; }
+    },
     // Runs `fn(document)` in the page of a site's webview (the one whose
     // address starts with `urlPrefix`, waited for up to 10 s once loaded),
     // from the main process. Returns what `fn` returns (it must be

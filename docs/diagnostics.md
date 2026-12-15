@@ -4,7 +4,7 @@
 
 Diagnostic log `userData/overlay.log`: only what happens in the app, never the keys pressed nor anything about the browsing:
 
-- no addresses or page titles;
+- no addresses or page titles; of the browsing history, at most its number of entries, never its addresses, titles or lists;
 - sites by position in their list, lists by application;
 - address settings as set/empty;
 - for the cookie deletion, the tab and the count, never the domain;
@@ -34,4 +34,5 @@ With the detailed log (`settings.verboseLog`; Settings, Diagnostics section, wit
 - the permissions (`permission: <name> denied`, with the permission's name only) and the links to other applications (`external link: opened`/`cancelled`/`denied`), never the site nor the link;
 - the site popups (`popup opened by a site page`, `popup closed`, `popup denied: too many open`), without the address;
 - the downloads (`download: saved`, `cancelled`, `cancelled in the save dialog`, `denied (overlay hidden or confirmation already open)`, `failed (<state>)`), never the site nor the file's name; errors: `download: ERROR in the confirmation`, `download: ERROR saving the file (<code>)`;
+- the browsing history: `history: <n> entries` at startup, `history: <n> entries dropped (limits)` when the age or size limit drops some, `history: cleared (<n> entries)`; errors (always logged): `history: cannot read the file, starting empty: <reason>`, `history: ERROR cannot save: <reason>`, `history: format <n> newer than <n>, copy kept in history.v<n>.json`; the reason is `invalid JSON` or the error code, never the error's message, which can quote the file or have its path;
 - the memory (`memory:` lines, `logMemory`, `log:memory`: total as on the Settings page, processes, open site pages) when a page is first loaded and after pages are closed for inactivity.

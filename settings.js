@@ -14,10 +14,12 @@ const DEFAULT_SETTINGS = {
   searchEngine: 'google', // search engine of the free browsing tab, one of SEARCH_ENGINES
   searchCustom: '',     // address of the 'custom' search engine, with %s in place of the text; '' = none
   fixedTabs: 'labels',  // fixed tabs (Home, Browse, Settings): 'labels' (icon and name) or 'icons' (icon only)
+  historyDays: 90,      // days the browsing history is kept (history.js), one of HISTORY_DAYS
   checkUpdates: true,   // look for a newer version on GitHub (see 'new versions' in main.js); not in the Store version
   verboseLog: false,   // overlay.log: also what happens (shows, focus...), not only errors and crashes
 };
 const UNLOAD_RANGE = { min: 5, max: 60 };
+const HISTORY_DAYS = [7, 30, 90, 365];
 // Names of the search engines; their addresses are defined by the page (index.js).
 const SEARCH_ENGINES = ['google', 'bing', 'duckduckgo', 'brave', 'ecosia', 'startpage', 'custom'];
 // Names of the predefined accent colors; the colors themselves are defined by the page (index.js, index.css).
@@ -40,6 +42,7 @@ function isValidSetting(key, value, isLanguage = () => true) {
   if (key === 'fixedTabs') return value === 'labels' || value === 'icons';
   if (key === 'searchEngine') return SEARCH_ENGINES.includes(value);
   if (key === 'searchCustom') return value === '' || (value.includes('%s') && isHttpUrl(value.replaceAll('%s', 'x')));
+  if (key === 'historyDays') return HISTORY_DAYS.includes(value);
   if (key === 'unloadAfter') {
     return Number.isInteger(value) && value >= UNLOAD_RANGE.min && value <= UNLOAD_RANGE.max;
   }
@@ -68,4 +71,4 @@ function loadSettings(saved) {
   return settings;
 }
 
-module.exports = { DEFAULT_SETTINGS, UNLOAD_RANGE, SEARCH_ENGINES, ACCENTS, OPACITY_RANGE, isValidSetting, loadSettings };
+module.exports = { DEFAULT_SETTINGS, UNLOAD_RANGE, HISTORY_DAYS, SEARCH_ENGINES, ACCENTS, OPACITY_RANGE, isValidSetting, loadSettings };

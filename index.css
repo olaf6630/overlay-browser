@@ -249,7 +249,7 @@ button:disabled:hover { background: #2a2a2a; }
 .setting.check { align-items: flex-start; cursor: pointer; max-width: 720px; }
 .setting.check input { margin: 3px 0 0; width: 16px; height: 16px; cursor: pointer; }
 .setting .desc { display: block; font-size: 13px; color: #999; margin-top: 2px; }
-#show-log-setting { margin-top: 14px; }
+#show-log-setting, #history-clear-setting { margin-top: 14px; }
 /* Content of the Home (notices and lists) and of the Settings, at most
    720px wide, centered in the page */
 #home > *, #settings > * { margin-inline: auto; }

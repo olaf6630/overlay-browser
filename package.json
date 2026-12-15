@@ -50,6 +50,7 @@
       "downloads.js",
       "overlay-page.js",
       "languages.js",
+      "history.js",
       "platform/**/*",
       "index.html",
       "index.js",

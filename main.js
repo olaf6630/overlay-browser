@@ -3,7 +3,8 @@ const fs = require('fs');
 const path = require('path');
 const platform = require('./platform');
 const bookmarks = require('./bookmarks');
-const { OPACITY_RANGE, UNLOAD_RANGE, isValidSetting, loadSettings } = require('./settings');
+const { OPACITY_RANGE, UNLOAD_RANGE, HISTORY_DAYS, isValidSetting, loadSettings } = require('./settings');
+const history = require('./history');
 const { newestRelease } = require('./versions');
 const { parseAccelerator, acceleratorLabel } = require('./accelerator');
 const { contextMenuItems, tabMenuItems } = require('./context-menu');
@@ -187,6 +188,69 @@ function savePrefs() {
   const tmp = prefsFile() + '.tmp';
   fs.writeFileSync(tmp, JSON.stringify(prefs, null, 2));
   fs.renameSync(tmp, prefsFile());
+}
+
+// ---------- browsing history ----------
+//
+// The pages visited in the site tabs and in the Browse tab, sent by the page
+// (see 'history' in index.js; the popups are not recorded), kept in
+// userData/history.json (history.js): a file of its own, since it changes
+// at every navigation. Saved a little after the last change (and at quit),
+// like the prefs through a temporary file. Visits older than
+// settings.historyDays are dropped at load and at every save. The log
+// never has its addresses, titles or lists: at most how many entries.
+
+const historyPath = () => path.join(app.getPath('userData'), 'history.json');
+const HISTORY_SAVE_DELAY = 2000;
+let historyEntries = [];
+let historySaveTimer = null;
+
+const historyLimits = () => ({ now: Date.now(), days: prefs.settings.historyDays });
+// The reason of a failure, for the log: never the error's message, which
+// can quote the file (an address) or have its path.
+const historyError = (err) => (err instanceof SyntaxError ? 'invalid JSON' : err?.code || 'unknown error');
+
+function loadHistoryFile() {
+  let data = null;
+  try {
+    data = JSON.parse(fs.readFileSync(historyPath(), 'utf8'));
+  } catch (err) {
+    if (err?.code !== 'ENOENT') logError(`history: cannot read the file, starting empty: ${historyError(err)}`);
+  }
+  if (Number.isInteger(data?.version) && data.version > history.HISTORY_VERSION) {
+    // Written by a newer version: read as far as possible, a copy is kept.
+    const copy = path.join(path.dirname(historyPath()), `history.v${data.version}.json`);
+    try {
+      if (!fs.existsSync(copy)) fs.copyFileSync(historyPath(), copy);
+      logError(`history: format ${data.version} newer than ${history.HISTORY_VERSION}, copy kept in ${path.basename(copy)}`);
+    } catch (err) {
+      logError(`history: ERROR keeping the format ${data.version} file: ${historyError(err)}`);
+    }
+  }
+  historyEntries = history.loadHistory(data, historyLimits());
+  log(`history: ${historyEntries.length} entries`);
+}
+
+function saveHistory() {
+  clearTimeout(historySaveTimer);
+  historySaveTimer = null;
+  const before = historyEntries.length;
+  historyEntries = history.pruneHistory(historyEntries, historyLimits());
+  if (historyEntries.length < before) log(`history: ${before - historyEntries.length} entries dropped (limits)`);
+  try {
+    fs.mkdirSync(path.dirname(historyPath()), { recursive: true });
+    const tmp = historyPath() + '.tmp';
+    fs.writeFileSync(tmp, JSON.stringify(history.historyFile(historyEntries)));
+    fs.renameSync(tmp, historyPath());
+    return true;
+  } catch (err) {
+    logError(`history: ERROR cannot save: ${historyError(err)}`);
+    return false;
+  }
+}
+
+function scheduleHistorySave() {
+  if (!historySaveTimer) historySaveTimer = setTimeout(saveHistory, HISTORY_SAVE_DELAY);
 }
 
 // ---------- localization ----------
@@ -1256,6 +1320,7 @@ handle('state:load', () => ({
     browserBookmarks: bookmarkStores().length > 0,   // else bookmarks are imported from a file only
   },
   unloadRange: UNLOAD_RANGE,
+  historyDays: HISTORY_DAYS,   // choices of settings.historyDays
   version: app.getVersion(),   // shown at the top of the Home and in the About dialog
   about: aboutInfo(),          // versions and system, shown in the About dialog
   updates: UPDATES_ENABLED,    // false: no check for new versions, the option is hidden
@@ -1279,6 +1344,7 @@ function setSetting(key, value) {
   if (key === 'opacity') applyOpacity();
   if (key === 'checkUpdates') { if (value) checkForUpdate(); else setAvailableUpdate(null); }
   if (key === 'hideOnBlur') updateTray();
+  if (key === 'historyDays') saveHistory();   // the older visits are dropped at once
 }
 // Memory used by the app, process by process (measured by the platform
 // module, see memoryUsage in platform/index.js). For each process: its type
@@ -1507,6 +1573,27 @@ handle('presets:applied', (_e, exe) => {
   if (typeof exe !== 'string' || !exe || prefs.presetsApplied.includes(exe)) return;
   prefs.presetsApplied.push(exe);
   savePrefs();
+});
+// A page visited in a site tab or in the Browse tab: { url, list, title,
+// count } (see recordVisit in history.js), and the title a page reports.
+on('history:visit', (_e, visit) => {
+  if (!visit || typeof visit !== 'object') return;
+  const { url, list, title, count } = visit;
+  const entry = history.recordVisit(historyEntries, {
+    url, list, time: Date.now(), title: typeof title === 'string' ? title : '', count: count !== false,
+  });
+  if (entry) scheduleHistorySave();
+});
+on('history:title', (_e, url, title) => {
+  if (history.updateTitle(historyEntries, url, title)) scheduleHistorySave();
+});
+// "Clear history" in the Settings: emptied in memory and on disk.
+handle('history:clear', () => {
+  const count = historyEntries.length;
+  historyEntries = [];
+  const saved = saveHistory();
+  log(`history: cleared (${count} entries)`);
+  return saved;
 });
 handle('site:title', (_e, url) => fetchTitle(url));
 handle('site:icon', (_e, url) => fetchIcon(url));
@@ -1744,6 +1831,7 @@ function start() {
   setupDownloads();
   setupOverlayPage();
   log('verbose log on');   // with the verbose log, the session line is written at startup
+  loadHistoryFile();
 
   win = new BrowserWindow({
     ...initialBounds(),
@@ -1797,6 +1885,7 @@ app.on('web-contents-created', (_e, contents) => {
 app.on('before-quit', () => log('quit'));
 
 app.on('will-quit', () => {
+  if (historySaveTimer) saveHistory();
   globalShortcut.unregisterAll();
   try { uiohook?.uIOhook.stop(); } catch { /* already stopped */ }
 });
@@ -1814,6 +1903,9 @@ if (TEST_DIR) {
     shownInFolder: [],     // files, see 'log:show'
     platform,              // to replace what depends on the real focus
     prefs: () => prefs,
+    history: () => historyEntries,
+    // Writes history.json now instead of after the delay.
+    saveHistory: () => saveHistory(),
     // The keyboard hook's state (the hook itself is not started in tests).
     hook: () => ({ available: !!uiohook, suspended: hookSuspended, combo: hookCombo }),
     // A message to the page, as main.js sends it.
