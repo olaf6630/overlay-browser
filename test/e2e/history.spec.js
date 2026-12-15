@@ -48,12 +48,17 @@ test('the pages visited are recorded with their list: site tabs and Browse, not 
   await page.locator('#nav-url').press('Enter');
   await expect.poll(async () => (await history())[server.url('/C')]).toEqual({ title: 'C', visits: 1, lists: [GAME] });
 
-  // Over no application: the general list's; a page keeps every list.
+  // Over no application: the general list's; a page keeps every list. The
+  // Browse tab is still on C: reloaded (a visit), not typed again. Enter on
+  // the address the tab is already on would hang the test about one time in
+  // three: the page moves the keyboard to the webview at the keydown, the
+  // keyup goes to the page being reloaded, and Playwright waits forever for
+  // its acknowledgement (a real keyboard does not wait for it).
   await o.hide();
   await o.show(null);
   await page.locator('#browse-btn').click();
-  await page.locator('#nav-url').fill(server.url('/C'));
-  await page.locator('#nav-url').press('Enter');
+  await expect(page.locator('#nav-url')).toHaveValue(server.url('/C'));
+  await page.locator('#nav-reload').click();
   await expect.poll(async () => (await history())[server.url('/C')]).toEqual({ title: 'C', visits: 2, lists: [GAME, null] });
 
   expect(Object.keys(await history()).some((url) => url.includes('Popup'))).toBe(false);
