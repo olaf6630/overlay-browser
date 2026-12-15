@@ -133,6 +133,60 @@ function button(text, onclick, type = 'button') {
   return b;
 }
 
+// ---------- menus and panels ----------
+//
+// The "..." menu, the downloads panel and the zoom button's menu, each
+// opened by its button: one open at a time. Closed by the code that opened
+// it, a click elsewhere, Esc (the focus back to the button), the window
+// losing the focus, moved or resized (see 'win:moved'), a tab change and
+// when the overlay hides. While one is open the bars are not drag regions,
+// where the page gets no click: a click on them closes it too.
+let openPopup = null;
+
+// `panel`: the menu or panel; `opener`: its button; `below`: placed under
+// the button, aligned to its right (otherwise placed by the style sheet).
+function makePopup(panel, opener, { below = false } = {}) {
+  const p = {
+    get isOpen() { return !panel.hidden; },
+    contains: (target) => panel.contains(target) || opener.contains(target),
+    opener,
+    open() {
+      if (openPopup && openPopup !== p) openPopup.close();
+      if (below) {
+        const { bottom, right } = opener.getBoundingClientRect();
+        panel.style.top = `${bottom + 4}px`;
+        panel.style.right = `${Math.max(6, window.innerWidth - right)}px`;
+      }
+      panel.hidden = false;
+      opener.setAttribute('aria-expanded', 'true');
+      document.body.classList.add('popup-open');
+      openPopup = p;
+    },
+    close() {
+      if (panel.hidden) return;
+      panel.hidden = true;
+      opener.setAttribute('aria-expanded', 'false');
+      if (openPopup !== p) return;
+      openPopup = null;
+      document.body.classList.remove('popup-open');
+    },
+  };
+  return p;
+}
+
+const closePopup = () => openPopup?.close();
+document.addEventListener('mousedown', (e) => {
+  if (openPopup && !openPopup.contains(e.target)) closePopup();
+});
+window.addEventListener('blur', closePopup);
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || !openPopup || closeDialog) return;
+  e.preventDefault();
+  const { opener } = openPopup;
+  closePopup();
+  opener.focus();
+});
+
 // Input whose text survives the Home being rendered again (see renderHome).
 function draftInput(key, initial) {
   const input = el('input');
@@ -278,8 +332,7 @@ function closeWebview(id) {
 function activate(id) {
   if (id !== SETTINGS) cancelCapture();
   if (id !== active) logAction(`tab ${tabRef(id)}`);
-  closeNavMenu();
-  closeDownloadsPanel();
+  closePopup();
   closeSuggest();
   // The list's last tab: a site, the Home or the Settings page (not the
   // download history page, opened on demand).
@@ -400,7 +453,7 @@ setInterval(sweepPages, 30000);
 
 window.overlay.onVisible((visible) => {
   overlayVisible = visible;
-  if (!visible) { closeNavMenu(); closeDownloadsPanel(); closeZoomMenu(); closeSuggest(); }
+  if (!visible) { closePopup(); closeSuggest(); }
   // Files of the downloads deleted or moved while the overlay was hidden.
   if (visible && (active === DOWNLOADS || !downloadsPanel.hidden)) window.overlay.checkDownloads();
   // Pages visited meanwhile (by a site on its own), times to update.
@@ -999,25 +1052,15 @@ attachSuggest(navUrl, {
 });
 
 // "..." menu right of the address: further operations on the active page.
-// Closed by a second click, a click elsewhere (also in the page: the
-// window loses the focus to the webview), Esc, a tab change and when the
-// overlay hides.
-function closeNavMenu() {
-  navMenu.hidden = true;
-  navMore.setAttribute('aria-expanded', 'false');
-}
+// Closed by a second click and as the other menus (see 'menus and panels';
+// a click in the page: the window loses the focus to the webview).
+const navPopup = makePopup(navMenu, navMore);
 navMore.onclick = () => {
-  if (!navMenu.hidden) { closeNavMenu(); return; }
-  navMenu.hidden = false;
+  if (navPopup.isOpen) { navPopup.close(); return; }
+  navPopup.open();
   updateNav();
-  navMore.setAttribute('aria-expanded', 'true');
 };
-document.addEventListener('mousedown', (e) => {
-  if (!navMenu.hidden && !e.target.closest('#nav-menu, #nav-more')) closeNavMenu();
-});
-window.addEventListener('blur', closeNavMenu);
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !navMenu.hidden) { e.preventDefault(); closeNavMenu(); navMore.focus(); }
   const modifier = (e.ctrlKey && !e.metaKey) || (window.overlay.isMac && e.metaKey && !e.ctrlKey);
   if (e.defaultPrevented || e.altKey || !modifier || !webviews.has(active) || closeDialog) return;
   let direction;
@@ -1058,7 +1101,7 @@ navZoomIn.onclick = () => zoomPage(1);
 window.overlay.onPageZoom(zoomPage);
 
 navCookies.onclick = async () => {
-  closeNavMenu();
+  navPopup.close();
   const id = active;
   let url = '';
   try { url = webviews.get(id)?.getURL() ?? ''; } catch { /* not ready yet */ }
@@ -2503,10 +2546,13 @@ settingsBtn.onclick = () => activate(SETTINGS);
 // A click zooms the window or brings it back (see 'window zoom' in main.js);
 // held, or with the right click, Shift+F10 or the Menu key, it opens the
 // menu under the button: the zoom, the saved positions (each with its button
-// to remove it) and saving the current one. Closed like the "..." menu.
+// to remove it) and saving the current one. Closed as the other menus (see
+// 'menus and panels').
 // Opened by holding, the item under the pointer when the button is released
 // is chosen, as in the system menus.
 const zoomBtn = $('zoom-btn'), zoomMenu = $('zoom-menu');
+const zoomPopup = makePopup(zoomMenu, zoomBtn, { below: true });
+const closeZoomMenu = () => zoomPopup.close();
 const ZOOM_HOLD = 400;   // ms
 let zoomHold = null, zoomHeld = false;
 let zoomDragging = false;   // held, the mouse button not released yet
@@ -2559,25 +2605,9 @@ const zoomMenuItems = () => [...zoomMenu.querySelectorAll('button:not(:disabled)
 
 async function openZoomMenu(keyboard = false) {
   const state = await window.overlay.zoomMenuState();
-  closeNavMenu();
-  closeDownloadsPanel();
   renderZoomMenu(state);
-  const { bottom, right } = zoomBtn.getBoundingClientRect();
-  zoomMenu.style.top = `${bottom + 4}px`;
-  zoomMenu.style.right = `${Math.max(6, window.innerWidth - right)}px`;
-  zoomMenu.hidden = false;
-  zoomBtn.setAttribute('aria-expanded', 'true');
-  // The bars stop being drag regions, where the page gets no click: a click
-  // on them closes the menu.
-  document.body.classList.add('zoom-menu-open');
+  zoomPopup.open();
   if (keyboard) zoomMenuItems()[0]?.focus();
-}
-
-function closeZoomMenu() {
-  if (zoomMenu.hidden) return;
-  zoomMenu.hidden = true;
-  zoomBtn.setAttribute('aria-expanded', 'false');
-  document.body.classList.remove('zoom-menu-open');
 }
 
 zoomBtn.onpointerdown = (e) => {
@@ -2607,10 +2637,6 @@ zoomBtn.oncontextmenu = (e) => {
   // Shift+F10 and the Menu key come with no button pressed.
   openZoomMenu(e.button !== 2);
 };
-document.addEventListener('mousedown', (e) => {
-  if (!zoomMenu.hidden && !e.target.closest('#zoom-menu, #zoom-btn')) closeZoomMenu();
-});
-window.addEventListener('blur', closeZoomMenu);
 zoomMenu.addEventListener('keydown', (e) => {
   if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
   e.preventDefault();
@@ -2619,21 +2645,13 @@ zoomMenu.addEventListener('keydown', (e) => {
   const next = e.key === 'ArrowDown' ? i + 1 : (i < 0 ? items.length : i) - 1;
   items[(next + items.length) % items.length]?.focus();
 });
-document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape' || zoomMenu.hidden || closeDialog) return;
-  e.preventDefault();
-  closeZoomMenu();
-  zoomBtn.focus();
-});
 window.overlay.onZoomed((zoomed) => {
   zoomBtn.classList.toggle('zoomed', zoomed);
-  // Maximized or restored meanwhile (a double click on the bar): the menu
-  // would show what no longer is.
-  closeZoomMenu();
+  // Maximized or restored meanwhile (a double click on the bar): the zoom
+  // menu would show what no longer is.
+  closePopup();
 });
-// Moved or resized (dragged by the bar, where the page gets no click): the
-// same.
-window.overlay.onMoved(closeZoomMenu);
+window.overlay.onMoved(closePopup);
 
 window.overlay.onSettings(() => activate(SETTINGS));
 $('add-tab').onclick = promptAddTab;
@@ -3109,34 +3127,17 @@ function renderDownloadsPanel() {
   $('downloads-clear-list').disabled = !shown.some((e) => e.state !== 'progressing');
 }
 
+// Closed by a second click and as the other menus (see 'menus and panels').
+const downloadsPopup = makePopup(downloadsPanel, downloadsBtn, { below: true });
+const closeDownloadsPanel = () => downloadsPopup.close();
+
 function openDownloadsPanel() {
-  closeNavMenu();
-  const { bottom, right } = downloadsBtn.getBoundingClientRect();
-  downloadsPanel.style.top = `${bottom + 4}px`;
-  downloadsPanel.style.right = `${Math.max(6, window.innerWidth - right)}px`;
-  downloadsPanel.hidden = false;
-  downloadsBtn.setAttribute('aria-expanded', 'true');
+  downloadsPopup.open();
   renderDownloadsPanel();
   window.overlay.checkDownloads();
 }
 
-function closeDownloadsPanel() {
-  if (downloadsPanel.hidden) return;
-  downloadsPanel.hidden = true;
-  downloadsBtn.setAttribute('aria-expanded', 'false');
-}
-
 downloadsBtn.onclick = () => { if (downloadsPanel.hidden) openDownloadsPanel(); else closeDownloadsPanel(); };
-document.addEventListener('mousedown', (e) => {
-  if (!downloadsPanel.hidden && !e.target.closest('#downloads-panel, #downloads-btn')) closeDownloadsPanel();
-});
-window.addEventListener('blur', closeDownloadsPanel);
-document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape' || downloadsPanel.hidden || closeDialog) return;
-  e.preventDefault();
-  closeDownloadsPanel();
-  downloadsBtn.focus();
-});
 $('downloads-clear-list').onclick = () => window.overlay.clearDownloadList();
 $('downloads-show-all').onclick = () => activate(DOWNLOADS);
 

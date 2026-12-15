@@ -31,6 +31,9 @@ button.primary:hover { background: var(--accent-text); border-color: var(--accen
    the other buttons are centered on the tabs' height. */
 #bar { display: flex; align-items: flex-end; gap: 4px; padding: 6px 6px 0; background: var(--strip); -webkit-app-region: drag; }
 #bar button { -webkit-app-region: no-drag; }
+/* While a menu or panel is open, a click on the bars closes it rather than
+   starting a drag of the window (see 'menus and panels' in index.js). */
+body.popup-open #bar, body.popup-open #nav { -webkit-app-region: no-drag; }
 /* Flat buttons in the bar: background only on hover */
 #bar > button, #tabs-wrap > button { height: 26px; margin-bottom: 3px; background: none; border: none; color: #bbb; }
 #bar > button:hover:not(:disabled), #tabs-wrap > button:hover:not(:disabled) { background: #222; color: #fff; }
@@ -370,9 +373,6 @@ input[type=range] { width: 220px; padding: 0; border: none; background: none; }
 #zoom-btn .icon { width: 16px; height: 16px; fill: currentColor; }
 #zoom-btn .zoom-out, #zoom-btn.zoomed .zoom-in { display: none; }
 #zoom-btn.zoomed .zoom-out { display: block; }
-/* While the zoom button's menu is open, a click on the bars closes it
-   rather than starting a drag of the window. */
-body.zoom-menu-open #bar, body.zoom-menu-open #nav { -webkit-app-region: no-drag; }
 /* Menu of the zoom button: like the "..." menu, a check before the
    position the window has, the button to remove each one on its right. */
 #zoom-menu { position: fixed; z-index: 60; min-width: 220px; max-width: calc(100vw - 12px); padding: 4px; background: #1c1c1c; border: 1px solid #444; border-radius: 6px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5); -webkit-app-region: no-drag; }

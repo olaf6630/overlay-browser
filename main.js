@@ -2239,7 +2239,7 @@ function start() {
   win.on('blur', () => onOverlayBlur(win));
   trackBounds(win);
   win.on('maximize', sendZoomed);
-  // Moved or resized: the page closes the zoom button's menu.
+  // Moved or resized: the page closes its menus and panels.
   const sendMoved = () => win.webContents.send('win:moved');
   win.on('move', sendMoved);
   win.on('resize', sendMoved);
