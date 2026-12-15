@@ -45,7 +45,7 @@ Read the relevant document when the task needs it, not up front:
 | `chrome-hints.js` | Session preload of the site pages (Chrome's Client Hints, for the Google login). |
 | `platform/` | One module per OS behind a common interface. |
 | `bookmarks.js` | Bookmark import (read-only) and export. |
-| `urls.js`, `settings.js`, `versions.js`, `accelerator.js`, `context-menu.js`, `permissions.js`, `data-dir.js`, `downloads.js`, `overlay-page.js`, `languages.js` | Pure logic modules, unit tested. |
+| `urls.js`, `suggest.js`, `settings.js`, `versions.js`, `accelerator.js`, `context-menu.js`, `permissions.js`, `data-dir.js`, `downloads.js`, `overlay-page.js`, `languages.js` | Pure logic modules, unit tested. |
 | `locales/*.json` | UI texts, one file per language. |
 | `lists/` | Predefined lists shipped with the app (disabled for now). |
 | `assets/` | Tray icons, logo. |

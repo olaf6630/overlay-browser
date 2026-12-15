@@ -53,6 +53,10 @@
   "nav.cookiesRemove": "删除",
   "nav.otherSiteConfirm": "{host} 是另一个网站：是否在“浏览”标签页中打开？此标签页将保留在其页面上。",
   "nav.otherSiteOpen": "在“浏览”中打开",
+  "suggest.list": "书签 — {list}",
+  "suggest.otherLists": "其他列表",
+  "suggest.history": "历史记录",
+  "suggest.switchTab": "切换到标签页",
 
   "browse.empty": "在上方地址栏中搜索或输入地址。",
   "browse.example": "例如尝试：",

@@ -252,6 +252,7 @@ function activate(id) {
   if (id !== active) logAction(`tab ${tabRef(id)}`);
   closeNavMenu();
   closeDownloadsPanel();
+  closeSuggest();
   // The list's last tab: a site, the Home or the Settings page (not the
   // download history page, opened on demand).
   const cur = currentList();
@@ -369,7 +370,7 @@ setInterval(sweepPages, 30000);
 
 window.overlay.onVisible((visible) => {
   overlayVisible = visible;
-  if (!visible) { closeNavMenu(); closeDownloadsPanel(); }
+  if (!visible) { closeNavMenu(); closeDownloadsPanel(); closeSuggest(); }
   // Files of the downloads deleted or moved while the overlay was hidden.
   if (visible && (active === DOWNLOADS || !downloadsPanel.hidden)) window.overlay.checkDownloads();
   sweepPages();
@@ -471,7 +472,10 @@ function updateNav(showUrl = false) {
   navPin.title = match ? t('nav.pinned', { name: siteName(match) }) : t('nav.pinTitle');
   markMatch(match && match.id !== active ? match.id : null);
   if (showUrl || document.activeElement !== navUrl) {
-    navUrl.value = /^https?:/i.test(url) ? url : '';
+    const shown = /^https?:/i.test(url) ? url : '';
+    // What was typed is replaced: its suggestions go with it.
+    if (suggestField?.input === navUrl && navUrl.value !== shown) closeSuggest();
+    navUrl.value = shown;
     navUrl.classList.remove('invalid');
   }
 }
@@ -641,12 +645,17 @@ navSite.onclick = () => {
 };
 navUrl.onkeydown = (e) => {
   if (e.key === 'Escape') { updateNav(true); webviews.get(active)?.focus(); return; }
-  if (e.key !== 'Enter') return;
-  const url = addressOrSearch(navUrl.value);
+  if (e.key === 'Enter') openTyped(navUrl.value);
+};
+
+// What is typed in the address field (or chosen among its suggestions),
+// opened in the active tab: see addressOrSearch and openInSiteTab.
+function openTyped(text) {
+  const url = addressOrSearch(text);
   if (!url) { navUrl.classList.add('invalid'); return; }
   if (active === BROWSE) { browseTo(url); webviews.get(BROWSE)?.focus(); return; }
   openInSiteTab(active, url);
-};
+}
 
 // An address typed in a site's tab: on the host of its page it opens
 // there; on another host (or a search) the tab would leave its site, so
@@ -678,6 +687,284 @@ async function openInSiteTab(id, url) {
 navUrl.oninput = () => navUrl.classList.remove('invalid');
 navUrl.onfocus = () => navUrl.select();
 navPin.onclick = pinPage;
+
+// ---------- address suggestions ----------
+//
+// The address fields suggest, as the address bar of the browsers, the
+// bookmarks of the lists (the current list first, then the others) and the
+// pages of the history (searched by main.js: 'history:suggest') that match
+// what is typed (suggest.js): the address bar, the address of the add
+// dialog and the start page of the Browse tab in the Settings. One dropdown
+// (#suggest) for all, under the field being typed in, with the ARIA
+// combobox pattern: arrows to move, Enter or a click to choose, Esc to
+// close it (then Esc does what it does in the field). Closed when the
+// field loses the focus, at a tab change and when the overlay hides.
+// Inline completion: when the text typed starts the host of a suggestion,
+// the rest of the host follows it, selected (not while deleting).
+
+const suggestEl = $('suggest');
+let suggestField = null;   // field whose suggestions are open (see attachSuggest)
+let suggestItems = [];     // the suggestions shown: { url, title, icon, site, list, source, switchTo }
+let suggestIndex = -1;     // the one highlighted, -1 none
+let suggestTyped = '';     // the text typed, without the inline completion
+let suggestRequest = 0;    // ignores the answers of the history no longer current
+
+// The bookmarks of the lists as candidates: the current list's first, those
+// of `exclude` (a list) left out.
+function siteCandidates(exclude = null) {
+  const cur = currentList();
+  return [cur, ...lists.filter((l) => l !== cur)]
+    .filter((l) => !exclude || (l !== exclude && !(l.id && l.id === exclude.id)))
+    .flatMap((l) => l.sites.map((s) => ({ url: s.url, title: siteName(s), icon: s.icon, site: s, list: l, current: l === cur })));
+}
+
+// Makes `input` an address field with suggestions. `sites()`: the bookmarks
+// to suggest (siteCandidates); `hide()`: addresses not to suggest;
+// `onPick(item)`: a suggestion chosen, its address already in the field;
+// `switchTab`: the current list's bookmarks are offered as their tab (the
+// address bar).
+function attachSuggest(input, { sites, hide = () => [], onPick, switchTab = false }) {
+  const field = { input, sites, hide, onPick, switchTab };
+  input.setAttribute('role', 'combobox');
+  input.setAttribute('aria-autocomplete', 'both');
+  input.setAttribute('aria-expanded', 'false');
+  input.setAttribute('aria-controls', 'suggest');
+  input.autocomplete = 'off';
+  input.addEventListener('input', (e) => {
+    updateSuggest(field, !e.isComposing && !(e.inputType ?? '').startsWith('delete'));
+  });
+  // Before the field's own handlers (capture runs first on the target):
+  // the keys that act on the dropdown stop there.
+  input.addEventListener('keydown', (e) => suggestKey(field, e), true);
+  input.addEventListener('blur', () => { if (suggestField === field) closeSuggest(); });
+}
+
+// Suggestions for the text in the field; `complete`: with the inline
+// completion. The bookmarks are shown at once, the history once main.js
+// answers.
+function updateSuggest(field, complete) {
+  const { input } = field;
+  const typed = input.value;
+  suggestTyped = typed;
+  const request = ++suggestRequest;
+  const sites = field.sites();
+  const hide = field.hide();
+  const show = (history) => {
+    const res = OverlaySuggest.suggest(typed, { sites, history, hide });
+    renderSuggest(field, typed, res, sites);
+    if (complete) completeInline(input, typed, [...res.sites, ...res.history].map((i) => i.url));
+  };
+  show([]);
+  if (!OverlaySuggest.queryWords(typed).length) return;
+  window.overlay.suggestHistory(typed).then((history) => {
+    if (request === suggestRequest && document.activeElement === input) show(history);
+  });
+}
+
+// The rest of the host after the text typed, selected so that the next key
+// replaces it; only while the field holds just the text typed, the cursor
+// at its end.
+function completeInline(input, typed, urls) {
+  if (input.value !== typed || input.selectionStart !== typed.length || input.selectionEnd !== typed.length) return;
+  const rest = OverlaySuggest.inlineCompletion(typed, urls);
+  if (!rest) return;
+  input.value = typed + rest;
+  input.setSelectionRange(typed.length, input.value.length, 'backward');
+}
+
+// The inline completion, if still there, taken away.
+function removeCompletion(input) {
+  if (input.value !== suggestTyped && input.value.startsWith(suggestTyped) &&
+      input.selectionStart === suggestTyped.length && input.selectionEnd === input.value.length) {
+    input.value = suggestTyped;
+  }
+}
+
+// `text` with the parts matching the words in <mark>.
+function markedText(text, words) {
+  const frag = document.createDocumentFragment();
+  let at = 0;
+  for (const [start, end] of OverlaySuggest.highlights(text, words)) {
+    if (start > at) frag.append(text.slice(at, start));
+    frag.append(el('mark', null, text.slice(start, end)));
+    at = end;
+  }
+  if (at < text.length) frag.append(text.slice(at));
+  return frag;
+}
+
+// The favicon of a suggestion: its bookmark's, otherwise that of a bookmark
+// on the same host, if any.
+function suggestIcon(item, sites) {
+  if (item.icon) return item.icon;
+  return sites.find((s) => s.icon && sameHost(s.url, item.url))?.icon ?? null;
+}
+
+function renderSuggest(field, typed, res, sites) {
+  const { input } = field;
+  const words = OverlaySuggest.queryWords(typed);
+  const highlighted = suggestItems[suggestIndex]?.url;
+  const cur = currentList();
+  const groups = [
+    { label: t('suggest.list', { list: listName(cur) }), items: res.sites.filter((s) => s.current), source: 'bookmark' },
+    { label: t('suggest.otherLists'), items: res.sites.filter((s) => !s.current), source: 'bookmark' },
+    { label: t('suggest.history'), items: res.history, source: 'history' },
+  ];
+  suggestItems = [];
+  suggestEl.replaceChildren();
+  for (const [g, { label, items, source }] of groups.entries()) {
+    if (!items.length) continue;
+    const box = el('div', 'suggest-group');
+    box.setAttribute('role', 'group');
+    const head = el('div', 'suggest-head', label);
+    head.setAttribute('aria-hidden', 'true');   // the group's name, through aria-labelledby
+    head.id = `suggest-group-${g}`;
+    box.setAttribute('aria-labelledby', head.id);
+    box.append(head);
+    for (const candidate of items) {
+      const item = { ...candidate, source, switchTo: field.switchTab && !!candidate.current && candidate.site.id !== active };
+      const index = suggestItems.push(item) - 1;
+      const row = el('div', 'suggest-item');
+      row.id = `suggest-${index}`;
+      row.setAttribute('role', 'option');
+      row.dataset.index = index;
+      const icon = suggestIcon(item, sites);
+      const img = el(icon ? 'img' : 'span', 'suggest-icon');
+      if (icon) { img.src = icon; img.alt = ''; }
+      const text = el('div', 'suggest-text');
+      const address = OverlaySuggest.displayUrl(item.url);
+      const name = el('span', 'suggest-name');
+      name.append(markedText(item.title || address, words));
+      const url = el('span', 'suggest-url');
+      url.append(markedText(address, words));
+      text.append(name, url);
+      row.append(img, text);
+      if (item.switchTo) row.append(el('span', 'suggest-tag', t('suggest.switchTab')));
+      else if (item.list && !item.current) row.append(el('span', 'suggest-list', listName(item.list)));
+      box.append(row);
+    }
+    suggestEl.append(box);
+  }
+  suggestIndex = suggestItems.findIndex((i) => i.url === highlighted);
+  // None (yet: the history may still answer).
+  if (!suggestItems.length) { hideSuggest(); return; }
+  suggestField = field;
+  suggestEl.hidden = false;
+  input.setAttribute('aria-expanded', 'true');
+  placeSuggest(input);
+  highlightSuggest();
+}
+
+// Under the field, as wide as it (at least 320 px), within the window.
+function placeSuggest(input) {
+  const r = input.getBoundingClientRect();
+  const width = Math.min(Math.max(r.width, 320), window.innerWidth - 16);
+  suggestEl.style.left = `${Math.max(8, Math.min(r.left, window.innerWidth - width - 8))}px`;
+  suggestEl.style.top = `${r.bottom + 2}px`;
+  suggestEl.style.width = `${width}px`;
+  suggestEl.style.maxHeight = `${Math.max(120, window.innerHeight - r.bottom - 10)}px`;
+}
+
+function highlightSuggest() {
+  for (const row of suggestEl.querySelectorAll('.suggest-item')) {
+    const on = Number(row.dataset.index) === suggestIndex;
+    row.setAttribute('aria-selected', on);
+    if (on) row.scrollIntoView({ block: 'nearest' });
+  }
+  if (suggestIndex >= 0) suggestField?.input.setAttribute('aria-activedescendant', `suggest-${suggestIndex}`);
+  else suggestField?.input.removeAttribute('aria-activedescendant');
+}
+
+// Closes the dropdown; the answer of the history still awaited is ignored.
+function closeSuggest() {
+  suggestRequest++;
+  hideSuggest();
+}
+
+function hideSuggest() {
+  if (suggestField) {
+    suggestField.input.setAttribute('aria-expanded', 'false');
+    suggestField.input.removeAttribute('aria-activedescendant');
+  }
+  suggestField = null;
+  suggestItems = [];
+  suggestIndex = -1;
+  suggestEl.hidden = true;
+  suggestEl.replaceChildren();
+}
+
+function suggestKey(field, e) {
+  if (e.isComposing) return;
+  const open = suggestField === field;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    if (!open) {
+      // Down arrow on a field with text: its suggestions.
+      if (e.key === 'ArrowDown' && field.input.value.trim()) { e.preventDefault(); updateSuggest(field, false); }
+      return;
+    }
+    e.preventDefault();
+    const n = suggestItems.length;
+    if (e.key === 'ArrowDown') suggestIndex = suggestIndex + 1 >= n ? -1 : suggestIndex + 1;
+    else suggestIndex = suggestIndex < 0 ? n - 1 : suggestIndex - 1;
+    highlightSuggest();
+    return;
+  }
+  if (!open) return;
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    removeCompletion(field.input);
+    closeSuggest();
+  } else if (e.key === 'Enter') {
+    if (suggestIndex < 0) { closeSuggest(); return; }   // the field's own Enter, on the text
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    pickSuggest(suggestItems[suggestIndex]);
+  } else if (e.key === 'Tab') {
+    closeSuggest();
+  }
+}
+
+function pickSuggest(item) {
+  const field = suggestField;
+  closeSuggest();
+  if (!field || !item) return;
+  field.input.value = item.url;
+  field.onPick(item);
+}
+
+// The mouse: the field keeps the focus (no blur closing the dropdown).
+suggestEl.addEventListener('mousedown', (e) => e.preventDefault());
+suggestEl.addEventListener('click', (e) => {
+  const row = e.target.closest('.suggest-item');
+  if (row) pickSuggest(suggestItems[Number(row.dataset.index)]);
+});
+suggestEl.addEventListener('mousemove', (e) => {
+  const row = e.target.closest('.suggest-item');
+  if (row && Number(row.dataset.index) !== suggestIndex) { suggestIndex = Number(row.dataset.index); highlightSuggest(); }
+});
+window.addEventListener('blur', closeSuggest);
+window.addEventListener('resize', closeSuggest);
+// A page scrolled (the Settings) would leave it away from its field.
+// Not the dropdown's own scrolling, nor the field's (a long text).
+document.addEventListener('scroll', (e) => {
+  if (suggestField && e.target !== suggestEl && e.target !== suggestField.input) closeSuggest();
+}, true);
+
+attachSuggest(navUrl, {
+  sites: () => siteCandidates(),
+  switchTab: true,
+  onPick: (item) => {
+    if (item.switchTo) {
+      logAction(`address suggestion: switched to ${siteRef(item.site.id)}`);
+      activate(item.site.id);
+      webviews.get(item.site.id)?.focus();
+      return;
+    }
+    logAction(`address suggestion: ${item.source} opened in ${tabRef(active)}`);
+    openTyped(item.url);
+  },
+});
 
 // "..." menu right of the address: further operations on the active page.
 // Closed by a second click, a click elsewhere (also in the page: the
@@ -1920,6 +2207,7 @@ function openAddDialog(tab, { home = false } = {}) {
   return new Promise((resolve) => {
     closeDialog = (result) => {
       closeDialog = null;
+      closeSuggest();
       if (!result) logAction('add dialog cancelled');
       else if (result.url) logAction('add dialog: address confirmed');
       else {
@@ -1948,6 +2236,13 @@ function openAddDialog(tab, { home = false } = {}) {
 }
 $('add-cancel').onclick = () => closeDialog?.(null);
 addDialog.addEventListener('mousedown', (e) => { if (e.target === addDialog) closeDialog?.(null); });
+// Suggestions: the bookmarks of the other lists and the history, without
+// the pages already in the target list; one chosen is added at once.
+attachSuggest(addInput, {
+  sites: () => siteCandidates(bm.target),
+  hide: () => bm.target?.sites.map((s) => s.url) ?? [],
+  onPick: (item) => { logAction(`address suggestion: ${item.source} in the add dialog`); addForm.requestSubmit(); },
+});
 
 // ---------- add to another list ----------
 //
@@ -2661,6 +2956,14 @@ window.overlay.onUpdate((u) => { update = u; renderUpdate(); });
 
 const browseStartInput = $('opt-browse-start'), browseStartHint = $('browse-start-hint');
 const browseStartClear = $('browse-start-clear');
+// Suggestions: one chosen is saved at once, as with Enter.
+attachSuggest(browseStartInput, {
+  sites: () => siteCandidates(),
+  onPick: (item) => {
+    logAction(`address suggestion: ${item.source} as the start page`);
+    browseStartInput.dispatchEvent(new Event('change'));
+  },
+});
 
 function initBrowseStart(value) {
   browseStart = value;

@@ -53,6 +53,10 @@
   "nav.cookiesRemove": "Eliminar",
   "nav.otherSiteConfirm": "{host} es otro sitio: ¿abrirlo en la pestaña Navegar? Esta pestaña se queda en su página.",
   "nav.otherSiteOpen": "Abrir en Navegar",
+  "suggest.list": "Marcadores — {list}",
+  "suggest.otherLists": "Otras listas",
+  "suggest.history": "Historial",
+  "suggest.switchTab": "Cambiar a la pestaña",
 
   "browse.empty": "Busca o escribe una dirección en la barra de arriba.",
   "browse.example": "Prueba por ejemplo:",

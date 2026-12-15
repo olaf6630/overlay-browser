@@ -29,6 +29,7 @@ contextBridge.exposeInMainWorld('overlay', {
   historyVisit: (visit) => ipcRenderer.send('history:visit', visit),
   historyTitle: (url, title) => ipcRenderer.send('history:title', url, title),
   clearHistory: () => ipcRenderer.invoke('history:clear'),
+  suggestHistory: (text) => ipcRenderer.invoke('history:suggest', text),
   downloads: () => ipcRenderer.invoke('downloads:get'),
   chooseDownloadDir: () => ipcRenderer.invoke('downloads:chooseDir'),
   downloadList: (id, list) => ipcRenderer.send('downloads:list', id, list),

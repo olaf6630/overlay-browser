@@ -53,6 +53,10 @@
   "nav.cookiesRemove": "Excluir",
   "nav.otherSiteConfirm": "{host} é outro site: abri-lo na aba Navegar? Esta aba continua na sua página.",
   "nav.otherSiteOpen": "Abrir em Navegar",
+  "suggest.list": "Favoritos — {list}",
+  "suggest.otherLists": "Outras listas",
+  "suggest.history": "Histórico",
+  "suggest.switchTab": "Alternar para a aba",
 
   "browse.empty": "Pesquise ou digite um endereço na barra acima.",
   "browse.example": "Experimente, por exemplo:",

@@ -53,6 +53,10 @@
   "nav.cookiesRemove": "Löschen",
   "nav.otherSiteConfirm": "{host} ist eine andere Website: im Tab Surfen öffnen? Dieser Tab bleibt auf seiner Seite.",
   "nav.otherSiteOpen": "In Surfen öffnen",
+  "suggest.list": "Lesezeichen — {list}",
+  "suggest.otherLists": "Andere Listen",
+  "suggest.history": "Verlauf",
+  "suggest.switchTab": "Zum Tab wechseln",
 
   "browse.empty": "Gib oben in der Leiste einen Suchbegriff oder eine Adresse ein.",
   "browse.example": "Probier zum Beispiel:",
