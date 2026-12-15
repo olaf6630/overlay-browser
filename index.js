@@ -2567,6 +2567,9 @@ async function openZoomMenu(keyboard = false) {
   zoomMenu.style.right = `${Math.max(6, window.innerWidth - right)}px`;
   zoomMenu.hidden = false;
   zoomBtn.setAttribute('aria-expanded', 'true');
+  // The bars stop being drag regions, where the page gets no click: a click
+  // on them closes the menu.
+  document.body.classList.add('zoom-menu-open');
   if (keyboard) zoomMenuItems()[0]?.focus();
 }
 
@@ -2574,6 +2577,7 @@ function closeZoomMenu() {
   if (zoomMenu.hidden) return;
   zoomMenu.hidden = true;
   zoomBtn.setAttribute('aria-expanded', 'false');
+  document.body.classList.remove('zoom-menu-open');
 }
 
 zoomBtn.onpointerdown = (e) => {
