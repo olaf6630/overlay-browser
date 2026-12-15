@@ -28,6 +28,8 @@
   "bar.home": "Lesezeichen",
   "bar.browse": "Surfen",
   "bar.browseTitle": "Beliebige Adresse öffnen oder suchen",
+  "bar.history": "Verlauf",
+  "bar.historyTitle": "Besuchte Seiten, nach Website",
   "bar.addSite": "Lesezeichen hinzufügen",
   "bar.settings": "Einstellungen",
 
@@ -298,5 +300,20 @@
   "downloads.none": "Keine Downloads.",
   "downloads.noMatch": "Keine Downloads gefunden.",
   "downloads.clearHistory": "Download-Verlauf leeren",
-  "downloads.clearHistoryConfirm": "Download-Verlauf leeren? Die heruntergeladenen Dateien bleiben, wo sie sind."
+  "downloads.clearHistoryConfirm": "Download-Verlauf leeren? Die heruntergeladenen Dateien bleiben, wo sie sind.",
+
+  "history.title": "Verlauf",
+  "history.search": "Verlauf durchsuchen",
+  "history.onlyList": "Nur {list}",
+  "history.pages.one": "1 Seite",
+  "history.pages.other": "{count} Seiten",
+  "history.justNow": "Gerade eben",
+  "history.inList": "Bereits in der Liste",
+  "history.delete": "Löschen",
+  "history.deleteSite": "Die Seiten dieser Website löschen",
+  "history.deleteSiteConfirm.one": "Die auf {host} besuchte Seite aus dem Verlauf löschen?",
+  "history.deleteSiteConfirm.other": "Die {count} auf {host} besuchten Seiten aus dem Verlauf löschen?",
+  "history.showAll": "Alle anzeigen ({count})",
+  "history.none": "Keine Seiten im Verlauf.",
+  "history.noMatch": "Keine Seiten gefunden."
 }

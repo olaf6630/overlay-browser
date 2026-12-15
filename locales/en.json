@@ -28,6 +28,8 @@
   "bar.home": "Bookmarks",
   "bar.browse": "Browse",
   "bar.browseTitle": "Open any address or search",
+  "bar.history": "History",
+  "bar.historyTitle": "Pages visited, by site",
   "bar.addSite": "Add a bookmark",
   "bar.settings": "Settings",
 
@@ -298,5 +300,20 @@
   "downloads.none": "No downloads.",
   "downloads.noMatch": "No downloads found.",
   "downloads.clearHistory": "Clear download history",
-  "downloads.clearHistoryConfirm": "Clear the download history? The downloaded files stay where they are."
+  "downloads.clearHistoryConfirm": "Clear the download history? The downloaded files stay where they are.",
+
+  "history.title": "History",
+  "history.search": "Search history",
+  "history.onlyList": "Only {list}",
+  "history.pages.one": "1 page",
+  "history.pages.other": "{count} pages",
+  "history.justNow": "Just now",
+  "history.inList": "Already in the list",
+  "history.delete": "Delete",
+  "history.deleteSite": "Delete the pages of this site",
+  "history.deleteSiteConfirm.one": "Delete from the history the page visited on {host}?",
+  "history.deleteSiteConfirm.other": "Delete from the history the {count} pages visited on {host}?",
+  "history.showAll": "Show all ({count})",
+  "history.none": "No pages in the history.",
+  "history.noMatch": "No pages found."
 }

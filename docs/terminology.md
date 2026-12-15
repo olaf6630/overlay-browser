@@ -29,12 +29,12 @@ The terms the UI uses for the app's entities, in every supported language. The t
 | List chosen by hand | A list made the one in use with "Use": it stays in use with any application, even after a restart, until "Back to" the application's list. The code calls it pinned (`pinnedList`). | chosen by hand | scelta a mano | choisie manuellement | manuell gewählt | elegida manualmente | escolhida manualmente | выбран вручную | 手动选择 |
 | Ready-made list | A list shipped with the app for a given application, offered on the Bookmarks page when that application has no list (the predefined lists of the code, disabled for now). | ready-made list | lista già pronta | liste toute prête | vorgefertigte Liste | lista predefinida | lista predefinida | готовый список | 预设列表 |
 | Default | What applies when the user has not chosen otherwise: the default browser of the system, the default shortcut. Only in this meaning. | default | predefinito | par défaut | Standard | predeterminado | padrão | по умолчанию | 默认 |
-| Fixed tabs | The tabs always there, which belong to no list: Bookmarks, Browse, Settings. Not to be confused with the pinned tabs of browsers. | fixed tabs | schede fisse | onglets fixes | feste Tabs | pestañas fijas | abas fixas | постоянные вкладки | 固定标签页 |
+| Fixed tabs | The tabs always there, which belong to no list: Bookmarks, Browse, History, Settings. Not to be confused with the pinned tabs of browsers. | fixed tabs | schede fisse | onglets fixes | feste Tabs | pestañas fijas | abas fixas | постоянные вкладки | 固定标签页 |
 | Browse tab | The fixed tab for any address or search, one for all the lists. | Browse | Naviga | Naviguer | Surfen | Navegar | Navegar | Обзор | 浏览 |
 | Settings | The fixed tab with the options of Overlay Browser. | Settings | Impostazioni | Paramètres | Einstellungen | Ajustes | Configurações | Настройки | 设置 |
 | Address bar | The bar below the tabs, with the address field and the buttons of the page (back, forward, reload, add to bookmarks, more). | address bar | barra dell'indirizzo | barre d'adresse | Adressleiste | barra de direcciones | barra de endereço | адресная строка | 地址栏 |
 | Browsing | Using the web in general: what the diagnostic log never records. Only in this meaning. | browsing | navigazione | navigation | Surfverhalten | navegación | navegação | просмотр страниц | 浏览 |
-| History | The pages visited in the tabs, kept on the computer for the chosen number of days (Settings, History section). | history | cronologia | historique | Verlauf | historial | histórico | история | 历史记录 |
+| History | The pages visited in the tabs, kept on the computer for the chosen number of days (Settings, History section); also the fixed tab that shows them, by site. | history | cronologia | historique | Verlauf | historial | histórico | история | 历史记录 |
 | Download | A file downloaded from a site, after the confirmation: the Downloads button and its panel, the download history page and its Settings section. The download history is not the History (the pages visited). | download | download | téléchargement | Download | descarga | download | загрузка | 下载 |
 | Start page | The page a tab starts from, and goes back to with its button: the bookmark's address for a bookmark's tab, the page chosen in the Settings (if any) for the Browse tab. Named after its tab only where the tab is not in sight (the Settings). | start page | pagina iniziale | page d'accueil | Startseite | página de inicio | página inicial | начальная страница | 起始页 |
 
@@ -55,7 +55,7 @@ The terms the UI uses for the app's entities, in every supported language. The t
 | Verb | Meaning | en | it | fr | de | es | pt | ru | zh-Hans |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Remove | Take something out of where it is: a bookmark out of its list, a list out of the lists. | Remove | Rimuovi | Supprimer | Entfernen | Quitar | Remover | Удалить | 移除 |
-| Delete | Erase data, for good: the cookies, the content of the log. | Delete | Elimina | Supprimer | Löschen | Eliminar | Excluir | Удалить | 删除 |
+| Delete | Erase data, for good: the cookies, the content of the log, pages of the history. | Delete | Elimina | Supprimer | Löschen | Eliminar | Excluir | Удалить | 删除 |
 | Clear | Take the content away, the container stays: the log, the history, a field. | Clear | Svuota | Vider | Leeren | Vaciar | Limpar | Очистить | 清空 |
 
 Not used: in Italian "cancella" for erasing (Elimina instead); "Annulla" (en: Cancel, fr: Annuler) is only for giving up an operation. In French and Russian Remove and Delete are the same verb ("Supprimer", "Удалить"), as in the browsers in those languages.

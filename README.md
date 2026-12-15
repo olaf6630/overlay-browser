@@ -62,7 +62,7 @@ Each game (more generally, each application) has its **own list of bookmarks**, 
 
 ### Tabs
 
-The top bar has the fixed tabs **Bookmarks**, **Browse** and **Settings**, then one tab per bookmark of the list, and the **+** button to add a bookmark. If the tabs don't fit, use the ◀ ▶ arrows or the mouse wheel over the bar. Tabs can be reordered by dragging them.
+The top bar has the fixed tabs **Bookmarks**, **Browse**, **History** and **Settings**, then one tab per bookmark of the list, and the **+** button to add a bookmark. If the tabs don't fit, use the ◀ ▶ arrows or the mouse wheel over the bar. Tabs can be reordered by dragging them.
 
 - A tab takes its name and icon from its bookmark's page.
 - Each tab keeps its page: when you switch to another tab and come back, you'll find the page exactly where you left it.
@@ -91,6 +91,10 @@ The **Bookmarks** page shows the list in use first, then the other ones (click a
 - Sign-in windows, such as "Sign in with Google", open in a window over Overlay Browser.
 - The **…** menu, next to the address, has the page zoom (**−**, **+**, click the percentage to return to 100%; also **Ctrl++**, **Ctrl+-** and **Ctrl+0**, with **⌘** on macOS) and **Delete cookies** for the site, to sign out or start over on it.
 
+### History
+
+The **History** tab shows the pages you visited in the tabs, grouped by site, the most recent first: click a site to see its pages, click a page to open it in the **Browse** tab. Type in the search box to find a page by its title, address, site or description. **Only …** shows only the pages visited from the list in use. Each page can be added to the list's bookmarks or deleted from the history; the **×** of a site deletes all its pages.
+
 ### Downloads
 
 When a site downloads a file, Overlay Browser asks where to save it, or saves it in the download folder: by default it asks only for programs and scripts, and in the Settings you can choose to be asked for every file or never. Then the **Downloads** button appears in the tab bar, with the progress of the downloads in progress around its icon: click it for the downloads of the session, to cancel them, show them in their folder or open them (programs and scripts are only shown in their folder). **Show all downloads**, or **Ctrl+J** (**Cmd+Shift+J** on macOS), opens the download history, by day, with a search and a filter by list.
@@ -111,7 +115,7 @@ Open the **Settings** tab (or *Settings* from the icon menu).
 - **Appearance**: accent color; fixed tabs with icon and name, or icon only; **window opacity** (from 30% to 100%, i.e. opaque), to glimpse the game behind the window.
 - **Language**: the app uses the system language if it is available (English, French, German, Italian, Portuguese, Russian, Spanish), otherwise English; you can choose another one here.
 - **Memory**: after how long the memory of unused pages is freed, and the memory used by Overlay Browser and by each page, with buttons to free it.
-- **History**: how long the pages you visit in the tabs are kept on your computer (7, 30, 90 or 365 days; 90 by default), and *Clear history*.
+- **History**: how long the pages you visit in the tabs are kept on your computer (7, 30, 90 or 365 days; 90 by default), and *Clear history*. The pages are shown in the **History** tab.
 - **Downloads**: which files ask where to save (every file, only programs and scripts, or none); the folder where downloads are saved (the system's Downloads folder by default); keep the download history (on by default), show it, clear it.
 - **Diagnostics**: the detailed log, useful to report a problem. The log never contains the addresses or anything about your browsing.
 

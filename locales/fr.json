@@ -28,6 +28,8 @@
   "bar.home": "Marque-pages",
   "bar.browse": "Naviguer",
   "bar.browseTitle": "Ouvrir n'importe quelle adresse ou faire une recherche",
+  "bar.history": "Historique",
+  "bar.historyTitle": "Pages visitées, par site",
   "bar.addSite": "Ajouter un marque-page",
   "bar.settings": "Paramètres",
 
@@ -298,5 +300,20 @@
   "downloads.none": "Aucun téléchargement.",
   "downloads.noMatch": "Aucun téléchargement trouvé.",
   "downloads.clearHistory": "Vider l'historique des téléchargements",
-  "downloads.clearHistoryConfirm": "Vider l'historique des téléchargements ? Les fichiers téléchargés restent où ils sont."
+  "downloads.clearHistoryConfirm": "Vider l'historique des téléchargements ? Les fichiers téléchargés restent où ils sont.",
+
+  "history.title": "Historique",
+  "history.search": "Rechercher dans l'historique",
+  "history.onlyList": "Seulement {list}",
+  "history.pages.one": "1 page",
+  "history.pages.other": "{count} pages",
+  "history.justNow": "À l'instant",
+  "history.inList": "Déjà dans la liste",
+  "history.delete": "Supprimer",
+  "history.deleteSite": "Supprimer les pages de ce site",
+  "history.deleteSiteConfirm.one": "Supprimer de l'historique la page visitée sur {host} ?",
+  "history.deleteSiteConfirm.other": "Supprimer de l'historique les {count} pages visitées sur {host} ?",
+  "history.showAll": "Tout afficher ({count})",
+  "history.none": "Aucune page dans l'historique.",
+  "history.noMatch": "Aucune page trouvée."
 }

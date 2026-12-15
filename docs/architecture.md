@@ -40,7 +40,7 @@
 +------------+                                                      +--------------+
 ```
 
-- `index.html` loads `urls.js`, `suggest.js`, `accelerator.js`, `downloads.js` and `index.js`. `main.js` uses `urls.js`, `suggest.js`, `settings.js`, `history.js`, `versions.js`, `accelerator.js`, `context-menu.js`, `permissions.js`, `downloads.js` and `overlay-page.js`.
+- `index.html` loads `urls.js`, `suggest.js`, `accelerator.js`, `downloads.js`, `history.js` and `index.js`. `main.js` uses `urls.js`, `suggest.js`, `settings.js`, `history.js`, `versions.js`, `accelerator.js`, `context-menu.js`, `permissions.js`, `downloads.js` and `overlay-page.js`.
 - `platform/index.js` selects the adapter. The adapters build on `generic.js`, call native APIs through `koffi`, and use `hosted.js` to identify applications such as Minecraft Java Edition. The Linux adapter also uses `desktop-entries.js`.
 - `main.js` gets browser profile paths from the adapter and passes them to `bookmarks.js`, which reads bookmarks and handles HTML import and export.
 - Electron loads `index.html` and its bridge in the overlay’s `BrowserWindow`. `chrome-hints.js` is a separate session preload that exposes Client Hints to web pages.
@@ -61,7 +61,7 @@ IPC channels, grouped by subject:
 | State and navigation | `state:load`, `nav:home`, `nav:settings`, `win:visible`, `app:foreground` |
 | Lists and sites | `lists:save`, `lists:pin`, `site:open`, `site:openNew`, `site:title`, `site:icon`, `site:zoom`, `tab:menu`, `cookies:clear` |
 | Settings | `settings:set`, `settings:changed`, `language:set`, `shortcut:set`, `shortcut:suspend` |
-| Browsing history | `history:visit`, `history:title`, `history:suggest`, `history:clear` |
+| Browsing history | `history:visit`, `history:title`, `history:description`, `history:icon`, `history:suggest`, `history:get`, `history:remove`, `history:removeHost`, `history:clear` |
 | Downloads | `downloads:get`, `downloads:chooseDir`, `downloads:changed`, `downloads:whichList`, `downloads:list`, `downloads:check`, `downloads:cancel`, `downloads:show`, `downloads:open`, `downloads:remove`, `downloads:clearList`, `downloads:clearHistory`, `downloads:page` |
 | Predefined lists | `presets:find`, `presets:applied` |
 | Bookmarks | `bookmarks:sources`, `bookmarks:read`, `bookmarks:file`, `bookmarks:export` |
@@ -119,8 +119,8 @@ References · [List data](../index.js#L8) · [Webview creation](../index.js#L140
 
 ### History File
 
-- `userData/history.json`, next to `prefs.json`: the browsing history (see [features.md](features.md#browsing-history)), in a file of its own since it grows and changes at every navigation. The page sends the visits and titles (`history:visit`, `history:title`), `main.js` keeps the entries in memory (`historyEntries`) and writes the file 2 s after the last change and at quit (`saveHistory`), through a temporary file and a rename, like the prefs.
-- Contents: `version` (`HISTORY_VERSION`) and `entries`, each `{ url, title, lastVisit, visits, lists }` (`history.js`). Read by `loadHistory`, which keeps the valid entries within the limits; a missing or unreadable file starts an empty history. A file of a newer format is first copied to `history.v<N>.json`.
+- `userData/history.json`, next to `prefs.json`: the browsing history (see [features.md](features.md#browsing-history)), in a file of its own since it grows and changes at every navigation. The page sends the visits, titles, descriptions and favicons (`history:visit`, `history:title`, `history:description`, `history:icon`), `main.js` keeps the entries and the favicons in memory (`historyEntries`, `historyIcons`) and writes the file 2 s after the last change and at quit (`saveHistory`), through a temporary file and a rename, like the prefs.
+- Contents: `version` (`HISTORY_VERSION`), `entries`, each `{ url, title, description, lastVisit, visits, lists }` (`history.js`; `description` only when the page has one), and `icons`, `{ host: data: URL }`, one favicon per host of the entries. Read by `loadHistory` and `loadIcons`, which keep the valid entries within the limits and the favicons of their hosts; a missing or unreadable file starts an empty history. The description and the favicons were added without changing `HISTORY_VERSION`: an older version reads the file, ignoring them (and drops them at its next save). A file of a newer format is first copied to `history.v<N>.json`.
 
 ### Download File
 
@@ -133,7 +133,7 @@ Kept out of `main.js` and the overlay page so that they can be unit tested:
 
 - `urls.js`: the page's addresses, loaded by `index.html` with a `<script>` as `OverlayUrls`: `normalizeUrl`, `addressOrSearch`, `droppedUrl` (the address of a link dropped on the overlay's pages), `pageKey` used by `pageMatch`, `samePage`, `sameHost`, `cookieDomain`, `tabPageUrl` (the address opened in the system browser for a tab); also used by `main.js` for `isLocalUrl` (the addresses the site pages never navigate to) and `popupTitle` (the title of the site popups, their page's origin).
 - `suggest.js`: the suggestions of the address fields, loaded by `index.html` as `OverlaySuggest` and used by `main.js` for the history: `queryWords`, `matchTier` (how well a page matches), `frecency`, `searchHistory` (the history entries matching a text, the best first), `suggest` (the bookmarks and history pages to show, grouped, without the same page twice), `highlights`, `displayUrl`, `inlineCompletion`.
-- `history.js`: the browsing history's entries: `historyKey` (the entry of an address, by `pageKey`), `listMatch` (the key of a list), `recordVisit`, `updateTitle`, `pruneHistory` (the age and size limits), `loadHistory` and `historyFile` (the content of `history.json`).
+- `history.js`: the browsing history's entries: `historyKey` (the entry of an address, by `pageKey`), `listMatch` (the key of a list), `recordVisit`, `updateTitle`, `cleanDescription` and `updateDescription` (the page's description, untrusted), `historyHost` (the host the entries are grouped by), `removeEntry`, `removeHost`, `setIcon` and `pruneIcons` (the favicons per host), `pruneHistory` (the age and size limits), `loadHistory`, `loadIcons` and `historyFile` (the content of `history.json`); also loaded by `index.html` as `OverlayHistory`, for the History page: `groupHistory` (grouping, order, search and filter by list), `normalizeText`, `visitAge`, `ofHost`.
 - `settings.js`: `DEFAULT_SETTINGS` (`keepDownloads` among them), ranges, `HISTORY_DAYS`, `ACCENTS`, `SEARCH_ENGINES`, `isValidSetting`, `loadSettings`.
 - `languages.js`: `matchLanguage`, the app's language that matches the system languages (exact tag, then the Chinese variant by script or region, then the base language).
 - `versions.js`: `parseVersion`, `compareVersions`, `newestRelease` (which GitHub release is offered).

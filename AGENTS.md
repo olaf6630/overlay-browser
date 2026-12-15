@@ -25,7 +25,7 @@ Read the relevant document when the task needs it, not up front:
 | Document | Read it when |
 | --- | --- |
 | [`docs/architecture.md`](docs/architecture.md) | Changing how `main.js`, `preload.js` and `index.html` communicate (IPC channels), the preferences file or its format, the data model of lists and sites, the pure logic modules, the localization; or needing an overview of the components. |
-| [`docs/features.md`](docs/features.md) | Changing or fixing a feature: window, shortcut and tray, lists, Bookmarks page (Home), tabs, Browse tab, page menu, popups, context menu, freeing memory, Settings, bookmarks import and export, ready-made lists, update checks, Google login. |
+| [`docs/features.md`](docs/features.md) | Changing or fixing a feature: window, shortcut and tray, lists, Bookmarks page (Home), tabs, Browse tab, browsing history and History page, page menu, popups, context menu, freeing memory, Settings, bookmarks import and export, ready-made lists, update checks, Google login. |
 | [`docs/platforms.md`](docs/platforms.md) | Touching `platform/` or anything that behaves differently on Windows, Linux or macOS (focus, foreground app detection, opacity, keyboard hook, memory measurement, bookmark folders). |
 | [`docs/diagnostics.md`](docs/diagnostics.md) | Adding or changing log lines, or anything about what the app records. |
 | [`docs/build.md`](docs/build.md) | Changing packaging, icons, `build.files`, or the Microsoft Store version. |
@@ -40,12 +40,12 @@ Read the relevant document when the task needs it, not up front:
 | Path | Content |
 | --- | --- |
 | `main.js` | Main process: window, preferences, tray, shortcut, popups, updates, context menu, permissions of the site pages, Client Hints, diagnostic log, IPC handlers. |
-| `index.html`, `index.js`, `index.css` | The overlay page (renderer): Bookmarks page (Home), lists, tabs with one `<webview>` per site, Browse tab, Settings. Markup, script and style in separate files: the page's Content-Security-Policy allows no inline scripts or styles. |
+| `index.html`, `index.js`, `index.css` | The overlay page (renderer): Bookmarks page (Home), lists, tabs with one `<webview>` per site, Browse tab, History page, Settings. Markup, script and style in separate files: the page's Content-Security-Policy allows no inline scripts or styles. |
 | `preload.js` | IPC bridge between the page and the main process (`window.overlay`). |
 | `chrome-hints.js` | Session preload of the site pages (Chrome's Client Hints, for the Google login). |
 | `platform/` | One module per OS behind a common interface. |
 | `bookmarks.js` | Bookmark import (read-only) and export. |
-| `urls.js`, `suggest.js`, `settings.js`, `versions.js`, `accelerator.js`, `context-menu.js`, `permissions.js`, `data-dir.js`, `downloads.js`, `overlay-page.js`, `languages.js` | Pure logic modules, unit tested. |
+| `urls.js`, `suggest.js`, `settings.js`, `history.js`, `versions.js`, `accelerator.js`, `context-menu.js`, `permissions.js`, `data-dir.js`, `downloads.js`, `overlay-page.js`, `languages.js` | Pure logic modules, unit tested. |
 | `locales/*.json` | UI texts, one file per language. |
 | `lists/` | Predefined lists shipped with the app (disabled for now). |
 | `assets/` | Tray icons, logo. |

@@ -4,6 +4,7 @@ const homeBtn = $('home-btn'), tabsEl = $('tabs'), leftBtn = $('left'), rightBtn
 const home = $('home'), listsEl = $('lists'), views = $('views');
 const settingsBtn = $('settings-btn'), settingsPage = $('settings'), browseBtn = $('browse-btn');
 const downloadsBtn = $('downloads-btn'), downloadsPanel = $('downloads-panel'), downloadsPage = $('downloads-page');
+const historyBtn = $('history-btn'), historyPage = $('history-page');
 
 // ---------- site lists ----------
 //
@@ -13,7 +14,7 @@ const downloadsBtn = $('downloads-btn'), downloadsPanel = $('downloads-panel'), 
 // null (no application detected: the general list, which always exists
 // and cannot be removed). `name` is the application's name, or the window
 // title when the list was created (null for the general list). `activeTab`
-// is the tab the list was left on: a site's id, HOME, SETTINGS or BROWSE.
+// is the tab the list was left on: a site's id, HOME, SETTINGS, BROWSE or HISTORY.
 //
 // The current list, whose sites are the tabs, is the one chosen by hand
 // (pinnedId) if any, otherwise the one of the application the overlay was
@@ -28,9 +29,10 @@ const SETTINGS = ':settings'; // value of `active` for the Settings page
 const HOME = ':home';         // a list's `activeTab` when it was left on the Home (`active` null)
 const BROWSE = ':browse';     // value of `active` for the free browsing tab (one for all lists)
 const DOWNLOADS = ':downloads'; // value of `active` for the download history page (not a tab, never a list's `activeTab`)
-let active = null;            // id of the active site, null = Home, SETTINGS = Settings, BROWSE = free browsing
+const HISTORY = ':history';   // value of `active` for the History page
+let active = null;            // id of the active site, null = Home, SETTINGS = Settings, BROWSE = free browsing, HISTORY = History
 // Whether a tab shows a page (webview): the sites and the free browsing tab.
-const isSite = (id) => id !== null && id !== SETTINGS && id !== DOWNLOADS;
+const isSite = (id) => id !== null && id !== SETTINGS && id !== DOWNLOADS && id !== HISTORY;
 let editing = null;           // id of the site being edited on the Home page
 const expanded = new Set();   // ids of the other lists opened on the Home page
 const collapsed = new Set();  // keys (listKey) of the lists closed on the Home page while current
@@ -71,7 +73,7 @@ function siteRef(id) {
   return `site ${l.sites.findIndex((s) => s.id === id) + 1}/${l.sites.length} of ${listRef(l)}`;
 }
 const tabRef = (id) => (id === null ? 'Home' : id === SETTINGS ? 'Settings' : id === BROWSE ? 'Browse'
-  : id === DOWNLOADS ? 'Downloads' : siteRef(id));
+  : id === DOWNLOADS ? 'Downloads' : id === HISTORY ? 'History' : siteRef(id));
 const save = () => window.overlay.saveLists(lists);
 
 // Lists created before the application's name was detected are named
@@ -190,6 +192,9 @@ function getWebview(id, url = lastUrls.get(id) ?? (id === BROWSE ? browseStart :
     wv.addEventListener('page-favicon-updated', (e) => {
       const src = e.favicons?.find((f) => /^(https?|data):/i.test(f)) ?? null;
       wv.dataset.favicon = src ?? '';
+      let page = '';
+      try { page = wv.getURL(); } catch { /* not ready yet */ }
+      if (src && /^https?:/i.test(page)) window.overlay.historyIcon(page, src);
       const s = findSite(idOf());
       if (!s || !src || s.iconSrc === src) return;
       let url = '';
@@ -219,6 +224,22 @@ function getWebview(id, url = lastUrls.get(id) ?? (id === BROWSE ? browseStart :
       try { url = wv.getURL(); } catch { return; }
       if (e.title) window.overlay.historyTitle(url, e.title);
     });
+    // The page's description, for the search of the History page: read in
+    // the page once it has loaded, and after an in-page navigation. The
+    // result is the site's to choose (main.js keeps only a short string);
+    // dropped if the page changed meanwhile.
+    const readDescription = async () => {
+      let url = '';
+      try { url = wv.getURL(); } catch { return; }
+      if (!/^https?:/i.test(url)) return;
+      let text;
+      try { text = await wv.executeJavaScript(DESCRIPTION_SCRIPT); } catch { return; }
+      let now = '';
+      try { now = wv.getURL(); } catch { return; }
+      if (now === url && typeof text === 'string') window.overlay.historyDescription(url, text);
+    };
+    wv.addEventListener('did-stop-loading', readDescription);
+    wv.addEventListener('did-navigate-in-page', (e) => { if (e.isMainFrame) readDescription(); });
     // History changes on every navigation: update Back/Forward (and the address).
     for (const ev of ['dom-ready', 'did-navigate', 'did-navigate-in-page', 'did-stop-loading']) {
       wv.addEventListener(ev, () => { if (active === idOf()) updateNav(ev !== 'did-stop-loading'); });
@@ -228,6 +249,13 @@ function getWebview(id, url = lastUrls.get(id) ?? (id === BROWSE ? browseStart :
   }
   return wv;
 }
+
+// Reads the page's <meta name="description">, or og:description when it has
+// none (see readDescription in getWebview).
+const DESCRIPTION_SCRIPT = `(() => {
+  const content = (selector) => { const m = document.querySelector(selector); return m ? String(m.content || '') : ''; };
+  return content('meta[name="description" i]') || content('meta[property="og:description" i]') || content('meta[name="og:description" i]');
+})()`;
 
 // Gives the site the favicon at `src` (see page-favicon-updated in
 // getWebview); kept as it was if it cannot be downloaded.
@@ -264,6 +292,8 @@ function activate(id) {
   home.hidden = id !== null;
   settingsPage.hidden = id !== SETTINGS;
   downloadsPage.hidden = id !== DOWNLOADS;
+  historyPage.hidden = id !== HISTORY;
+  if (id === HISTORY) loadHistoryPage();
   if (id === DOWNLOADS) { renderDownloadsPage(); window.overlay.checkDownloads(); }
   views.hidden = !isSite(id);
   for (const [wid, wv] of webviews) wv.style.display = wid === id ? 'flex' : 'none';
@@ -292,7 +322,7 @@ function showCurrentList({ home = false } = {}) {
   const last = cur.activeTab;
   let id;
   if (home || last === HOME) id = null;
-  else if (last === SETTINGS || last === BROWSE) id = last;
+  else if (last === SETTINGS || last === BROWSE || last === HISTORY) id = last;
   else if (cur.sites.some((s) => s.id === last)) id = last;
   else id = cur.sites[0]?.id ?? null;
   logAction(`current list: ${listRef(cur)}${pinnedId ? ' (chosen by hand)' : ''}, ${cur.sites.length} sites`);
@@ -373,6 +403,8 @@ window.overlay.onVisible((visible) => {
   if (!visible) { closeNavMenu(); closeDownloadsPanel(); closeSuggest(); }
   // Files of the downloads deleted or moved while the overlay was hidden.
   if (visible && (active === DOWNLOADS || !downloadsPanel.hidden)) window.overlay.checkDownloads();
+  // Pages visited meanwhile (by a site on its own), times to update.
+  if (visible && active === HISTORY) loadHistoryPage();
   sweepPages();
   // The page of the active tab was closed while the overlay was hidden:
   // it is opened again.
@@ -1207,6 +1239,7 @@ function renderTabs() {
   settingsBtn.classList.toggle('active', active === SETTINGS);
   downloadsBtn.classList.toggle('active', active === DOWNLOADS);
   browseBtn.classList.toggle('active', active === BROWSE);
+  historyBtn.classList.toggle('active', active === HISTORY);
   const { sites } = currentList();
   // The focus given with the keyboard survives the render.
   const focused = tabsEl.querySelector('.tab:focus-visible')?.dataset.id;
@@ -1480,7 +1513,7 @@ function renderHome() {
   focusKey = null;
 }
 
-function render() { renderTabs(); renderHome(); }
+function render() { renderTabs(); renderHome(); if (active === HISTORY) renderHistoryPage(); }
 
 // ---------- scroll arrows ----------
 
@@ -2462,6 +2495,7 @@ browseBtn.onkeydown = (e) => {
   e.preventDefault();
   openTabMenu(BROWSE, true);
 };
+historyBtn.onclick = () => activate(HISTORY);
 settingsBtn.onclick = () => activate(SETTINGS);
 window.overlay.onSettings(() => activate(SETTINGS));
 $('add-tab').onclick = promptAddTab;
@@ -2616,6 +2650,160 @@ $('history-clear').onclick = async () => {
   const done = await window.overlay.clearHistory();
   historyHint.textContent = t(done ? 'settings.historyCleared' : 'settings.historyClearError');
   historyHint.classList.toggle('err', !done);
+};
+
+// ---------- History page ----------
+//
+// The browsing history kept by main.js (see 'browsing history' there),
+// grouped by host and searched here (history.js, window.OverlayHistory):
+// asked again when the page opens, when the overlay is shown again and after
+// a deletion. Nothing of it goes to the log, the searches neither.
+
+const OH = OverlayHistory;
+const historySearch = $('history-search'), historyOnly = $('history-only');
+const historyGroups = $('history-groups'), historyEmpty = $('history-empty');
+const HISTORY_PAGES_SHOWN = 10;   // pages of a group shown before "Show all"
+let historyData = { entries: [], icons: {} };
+let historyOnlyList = false;      // "Only <list>": kept until the app is closed
+const historyOpen = new Map();    // host -> expanded or not, as chosen (default: the first group only)
+const historyAll = new Set();     // hosts showing all their pages
+// Generic icon of a site without favicon: Material Icons "public" (Apache 2.0).
+const SITE_ICON = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>';
+const CHEVRON_ICON = '<svg class="icon hg-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>';
+
+async function loadHistoryPage() {
+  historyData = await window.overlay.history();
+  if (active === HISTORY) renderHistoryPage();
+}
+
+// When a page was visited: how long ago today ("5 min ago"), otherwise the
+// day and time.
+function visitTime(time) {
+  const age = OH.visitAge(time, Date.now());
+  if (!age) return new Date(time).toLocaleString(i18n.language, { dateStyle: 'medium', timeStyle: 'short' });
+  if (age.minutes === 0) return t('history.justNow');
+  const rtf = new Intl.RelativeTimeFormat(i18n.language, { numeric: 'auto', style: 'short' });
+  return age.minutes !== undefined ? rtf.format(-age.minutes, 'minute') : rtf.format(-age.hours, 'hour');
+}
+
+function iconButton(icon, label, onclick, className) {
+  const b = button('', onclick);
+  b.className = `dl-icon ${className}`;
+  b.innerHTML = icon;
+  b.title = label;
+  b.setAttribute('aria-label', label);
+  return b;
+}
+
+function historyRow(e) {
+  const row = el('div', 'he');
+  const open = button('', () => {
+    logAction('history: page opened in Browse');
+    browseTo(e.url);
+  });
+  open.className = 'he-open';
+  open.title = e.url;
+  open.append(el('span', 'he-title', e.title || e.url), el('span', 'he-url', e.url));
+  const time = el('span', 'he-time', visitTime(e.lastVisit));
+  const add = button(t('nav.pin'), () => addFromHistory(e));
+  add.className = 'he-add';
+  add.disabled = !!pageMatch(e.url);
+  if (add.disabled) add.title = t('history.inList');
+  const remove = iconButton(CLOSE_ICON, t('history.delete'), async () => {
+    if (await window.overlay.removeHistoryEntry(e.url)) loadHistoryPage();
+  }, 'he-delete');
+  row.append(open, time, add, remove);
+  return row;
+}
+
+function historyGroup(group, expanded, query) {
+  const section = el('section', 'hg');
+  section.dataset.host = group.host;
+  const head = el('div', 'hg-head');
+  const toggle = button('', () => {
+    historyOpen.set(group.host, !expanded);
+    renderHistoryPage();
+  });
+  toggle.className = 'hg-toggle';
+  toggle.setAttribute('aria-expanded', String(expanded));
+  toggle.disabled = !!query;
+  const icon = historyData.icons[group.host];
+  let iconEl;
+  if (icon) { iconEl = el('img', 'hg-icon'); iconEl.src = icon; iconEl.alt = ''; } else { iconEl = el('span', 'hg-icon'); iconEl.innerHTML = SITE_ICON; }
+  const count = group.entries.length;
+  toggle.innerHTML = CHEVRON_ICON;
+  toggle.append(iconEl, el('span', 'hg-host', group.host),
+    el('span', 'hg-count', t(count === 1 ? 'history.pages.one' : 'history.pages.other', { count })),
+    el('span', 'hg-time', visitTime(group.lastVisit)));
+  const remove = iconButton(CLOSE_ICON, t('history.deleteSite'), () => deleteHistoryHost(group.host), 'hg-delete');
+  head.append(toggle, remove);
+  section.append(head);
+  if (!expanded) return section;
+  const all = !!query || historyAll.has(group.host) || count <= HISTORY_PAGES_SHOWN;
+  const pages = el('div', 'hg-pages');
+  pages.append(...(all ? group.entries : group.entries.slice(0, HISTORY_PAGES_SHOWN)).map(historyRow));
+  section.append(pages);
+  if (!all) {
+    const more = button(t('history.showAll', { count }), () => {
+      historyAll.add(group.host);
+      renderHistoryPage();
+    });
+    more.className = 'hg-more';
+    section.append(more);
+  }
+  return section;
+}
+
+function renderHistoryPage() {
+  const cur = currentList();
+  $('history-only-label').textContent = t('history.onlyList', { list: listName(cur) });
+  historyOnly.checked = historyOnlyList;
+  const query = historySearch.value.trim();
+  const groups = OH.groupHistory(historyData.entries, { query, list: historyOnlyList ? cur.match : undefined });
+  // The keyboard stays on the group it was in (its header), the rows being built again.
+  const focusHost = document.activeElement?.closest('#history-groups .hg')?.dataset.host;
+  historyGroups.replaceChildren(...groups.map((g, i) => historyGroup(g, !!query || (historyOpen.get(g.host) ?? i === 0), query)));
+  if (focusHost) {
+    const head = [...historyGroups.children].find((g) => g.dataset.host === focusHost);
+    head?.querySelector(query ? '.hg-delete' : '.hg-toggle').focus();
+  }
+  historyEmpty.hidden = groups.length > 0;
+  historyEmpty.textContent = query ? t('history.noMatch') : t('history.none');
+}
+
+// "Add to the list": the page becomes a bookmark at the end of the current
+// list, with its title and the favicon of its site.
+function addFromHistory(e) {
+  const url = normalizeUrl(e.url);
+  if (!url || pageMatch(url)) return;
+  const site = { id: crypto.randomUUID(), url, title: e.title || null };
+  const icon = historyData.icons[OH.historyHost(url)];
+  if (icon) site.icon = icon;
+  materialize(currentList()).sites.push(site);
+  logAction(`site added from the history: ${siteRef(site.id)}`);
+  save();
+  render();
+  if (!site.title) resolveTitle(site);
+}
+
+async function deleteHistoryHost(host) {
+  const count = OH.ofHost(historyData.entries, host).length;
+  const ok = await openDialog({
+    message: t(count === 1 ? 'history.deleteSiteConfirm.one' : 'history.deleteSiteConfirm.other', { host, count }),
+    okLabel: t('history.delete'),
+    danger: true,
+  });
+  if (!ok) return;
+  await window.overlay.removeHistoryHost(host);
+  historyOpen.delete(host);
+  historyAll.delete(host);
+  loadHistoryPage();
+}
+
+historySearch.oninput = renderHistoryPage;
+historyOnly.onchange = () => {
+  historyOnlyList = historyOnly.checked;
+  renderHistoryPage();
 };
 
 // ---------- downloads ----------

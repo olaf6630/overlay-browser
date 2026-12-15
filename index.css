@@ -414,5 +414,40 @@ input[type=range] { width: 220px; padding: 0; border: none; background: none; }
 /* The download folder: its path, cut with an ellipsis (whole in the tooltip) */
 #download-dir { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: #bbb; }
 
+/* History page, like the download history page: the pages visited
+   grouped by site, each group a header (favicon, host, count, last visit)
+   and its pages */
+#history-page > * { max-width: 720px; margin-inline: auto; }
+#history-tools { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+#history-search { flex: 1; min-width: 0; }
+#history-only-list { display: flex; align-items: center; gap: 6px; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; font-size: 13px; color: #ccc; }
+#history-only { margin: 0; width: 16px; height: 16px; cursor: pointer; }
+#history-empty { color: #999; }
+.hg { margin-bottom: 4px; }
+.hg-head { display: flex; align-items: center; gap: 6px; border-radius: 4px; }
+.hg-head:hover { background: #222; }
+.hg-toggle { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 6px 8px; background: none; border: none; color: inherit; text-align: start; }
+.hg-toggle:disabled { opacity: 1; cursor: default; }
+.hg-toggle .hg-chevron { flex: none; width: 16px; height: 16px; fill: #888; transition: transform 0.15s; }
+.hg-toggle[aria-expanded="true"] .hg-chevron { transform: rotate(90deg); }
+.hg-icon { flex: none; width: 16px; height: 16px; object-fit: contain; }
+span.hg-icon .icon { width: 16px; height: 16px; fill: #888; }
+.hg-host { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.hg-count, .hg-time { flex: none; font-size: 12px; color: #999; font-variant-numeric: tabular-nums; }
+.hg-time { margin-inline-start: auto; }
+.hg-head .dl-icon, .he .dl-icon { display: flex; align-items: center; justify-content: center; flex: none; width: 26px; height: 24px; padding: 0; background: none; border: none; color: #888; }
+.hg-head .dl-icon .icon, .he .dl-icon .icon { width: 16px; height: 16px; fill: currentColor; }
+.hg-head .dl-icon:hover, .he .dl-icon:hover { background: #3a3a3a; color: #fff; }
+.hg-pages { margin-inline-start: 32px; }
+.he { display: flex; align-items: center; gap: 8px; padding: 2px 0 2px 8px; border-radius: 4px; }
+.he:hover { background: #222; }
+.he-open { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; padding: 4px 0; background: none; border: none; color: inherit; text-align: start; }
+.he-title, .he-url { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.he-url { font-size: 12px; color: #999; }
+.he-open:hover .he-title { text-decoration: underline; }
+.he-time { flex: none; font-size: 12px; color: #999; font-variant-numeric: tabular-nums; }
+.he-add { flex: none; font-size: 12px; padding: 2px 8px; }
+.hg-more { margin: 4px 0 8px 40px; font-size: 12px; padding: 2px 8px; }
+
 #views { flex: 1; display: flex; }
 #views webview { flex: 1; }
