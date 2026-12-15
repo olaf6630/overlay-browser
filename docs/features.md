@@ -176,7 +176,7 @@ The code calls it unloading (`unloadPage`, `settings.unloadAfter`); the UI says 
 
 ## History page
 
-The fixed tab `HISTORY` (`':history'`, `#history-btn`, Material Icons "history"), after Browse: icon and name, or icon only, like the other fixed tabs (`settings.fixedTabs`). A page like the Settings (`#history-page`), a list's `activeTab` too. Meant to find again a page visited in the last days and not bookmarked, so organized by site rather than as a flat list by date.
+The fixed tab `HISTORY` (`':history'`, `#history-btn`, Material Icons "history"), on the right of the tab bar, left of Settings (after the Downloads button when it shows): icon and name, or icon only, like the other fixed tabs (`settings.fixedTabs`). A page like the Settings (`#history-page`), a list's `activeTab` too. Meant to find again a page visited in the last days and not bookmarked, so organized by site rather than as a flat list by date.
 
 - The page gets the whole history and the favicons from `main.js` when it opens, when the overlay is shown again on it and after a deletion (`history:get`, `loadHistoryPage`); grouping, search and filter run in the page, in memory (`groupHistory` in `history.js`, loaded by `index.html` as `OverlayHistory`): the history has at most a few thousand entries.
 - Groups by host (`historyHost`: "www." ignored, like `sameHost`), not by registrable domain: every Fandom wiki is a subdomain of `fandom.com`, grouping them together would make the groups useless (and no Public Suffix List is needed). Groups ordered by their most recent visit, the pages of a group by their last visit, the most recent first.

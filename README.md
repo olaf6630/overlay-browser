@@ -62,7 +62,7 @@ Each game (more generally, each application) has its **own list of bookmarks**, 
 
 ### Tabs
 
-The top bar has the fixed tabs **Bookmarks**, **Browse**, **History** and **Settings**, then one tab per bookmark of the list, and the **+** button to add a bookmark. If the tabs don't fit, use the ◀ ▶ arrows or the mouse wheel over the bar. Tabs can be reordered by dragging them.
+The top bar has the fixed tabs **Bookmarks** and **Browse**, then one tab per bookmark of the list and the **+** button to add a bookmark, and on the right **History** and **Settings**. If the tabs don't fit, use the ◀ ▶ arrows or the mouse wheel over the bar. Tabs can be reordered by dragging them.
 
 - A tab takes its name and icon from its bookmark's page.
 - Each tab keeps its page: when you switch to another tab and come back, you'll find the page exactly where you left it.

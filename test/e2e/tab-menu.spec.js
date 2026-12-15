@@ -300,7 +300,7 @@ test('Add to another list: disabled when there is no other list', async () => {
 
 test('keyboard: arrows between the tabs, Enter opens, Shift+F10 opens the menu', async () => {
   const { page, app } = await start();
-  await page.locator('#history-btn').focus();   // the fixed tab before the bookmarks' tabs
+  await page.locator('#browse-btn').focus();
   await page.keyboard.press('Tab');
   await expect(tabs(page).nth(0)).toBeFocused();
   await page.keyboard.press('ArrowRight');
