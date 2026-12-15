@@ -106,11 +106,15 @@ test('Esc closes the suggestions first, then does what it does in the field; clo
 
   // Down arrow opens them again on the text; hiding the overlay closes them.
   await field.fill('other');
-  await page.locator('#suggest').evaluate((e) => { e.hidden = true; });
+  await expect(names(page)).toHaveText(['Other wiki']);
+  await field.press('Escape');
+  await expect(page.locator('#suggest')).toBeHidden();
   await field.press('ArrowDown');
   await expect(names(page)).toHaveText(['Other wiki']);
   await o.hide();
   await expect(page.locator('#suggest')).toBeHidden();
+  // Shown again: the app does not quit hidden.
+  await o.show();
 });
 
 test('inline completion of a host, not while deleting', async () => {
