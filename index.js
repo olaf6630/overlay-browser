@@ -2504,9 +2504,12 @@ settingsBtn.onclick = () => activate(SETTINGS);
 // held, or with the right click, Shift+F10 or the Menu key, it opens the
 // menu under the button: the zoom, the saved positions (each with its button
 // to remove it) and saving the current one. Closed like the "..." menu.
+// Opened by holding, the item under the pointer when the button is released
+// is chosen, as in the system menus.
 const zoomBtn = $('zoom-btn'), zoomMenu = $('zoom-menu');
 const ZOOM_HOLD = 400;   // ms
 let zoomHold = null, zoomHeld = false;
+let zoomDragging = false;   // held, the mouse button not released yet
 const cancelZoomHold = () => { clearTimeout(zoomHold); zoomHold = null; };
 
 function renderZoomMenu(state, focusIndex = null) {
@@ -2577,8 +2580,14 @@ zoomBtn.onpointerdown = (e) => {
   if (e.button !== 0) return;
   zoomHeld = false;
   cancelZoomHold();
-  zoomHold = setTimeout(() => { zoomHold = null; zoomHeld = true; openZoomMenu(); }, ZOOM_HOLD);
+  zoomHold = setTimeout(() => { zoomHold = null; zoomHeld = zoomDragging = true; openZoomMenu(); }, ZOOM_HOLD);
 };
+document.addEventListener('pointerup', (e) => {
+  if (!zoomDragging || e.button !== 0) return;
+  zoomDragging = false;
+  const item = e.target.closest?.('#zoom-menu button');
+  if (item && !item.disabled && !zoomMenu.hidden) item.click();
+});
 zoomBtn.onpointerup = cancelZoomHold;
 zoomBtn.onpointerleave = cancelZoomHold;
 zoomBtn.onpointercancel = cancelZoomHold;
