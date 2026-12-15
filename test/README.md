@@ -51,7 +51,7 @@ like a web page. `helpers.js`:
   Content-Security-Policy, fails the test there.
 - `startServer()`: local web server with test pages (`/<name>` has the
   title `<name>`, `?blank=` a `target=_blank` link, `?open=` a
-  `window.open` button, `?download=` a file to save, with `&slow=1` one
+  `window.open` button, `?desc=` and `?og=` a meta description and an `og:description`, `?download=` a file to save, with `&slow=1` one
   that stays in progress, a favicon): tests never use the network, except
   the predefined list test, whose sites are real.
 - `o.test(name, ...args)`: calls `global.overlayTest[name]` in the main

@@ -28,6 +28,8 @@
   "bar.home": "Закладки",
   "bar.browse": "Обзор",
   "bar.browseTitle": "Открыть любой адрес или выполнить поиск",
+  "bar.history": "История",
+  "bar.historyTitle": "Посещённые страницы, по сайтам",
   "bar.addSite": "Добавить закладку",
   "bar.settings": "Настройки",
 
@@ -298,5 +300,20 @@
   "downloads.none": "Загрузок нет.",
   "downloads.noMatch": "Загрузки не найдены.",
   "downloads.clearHistory": "Очистить историю загрузок",
-  "downloads.clearHistoryConfirm": "Очистить историю загрузок? Загруженные файлы останутся на месте."
+  "downloads.clearHistoryConfirm": "Очистить историю загрузок? Загруженные файлы останутся на месте.",
+
+  "history.title": "История",
+  "history.search": "Поиск в истории",
+  "history.onlyList": "Только {list}",
+  "history.pages.one": "1 страница",
+  "history.pages.other": "страниц: {count}",
+  "history.justNow": "Только что",
+  "history.inList": "Уже в списке",
+  "history.delete": "Удалить",
+  "history.deleteSite": "Удалить страницы этого сайта",
+  "history.deleteSiteConfirm.one": "Удалить из истории страницу, посещённую на {host}?",
+  "history.deleteSiteConfirm.other": "Удалить из истории страницы, посещённые на {host} (страниц: {count})?",
+  "history.showAll": "Показать все ({count})",
+  "history.none": "В истории нет страниц.",
+  "history.noMatch": "Страницы не найдены."
 }

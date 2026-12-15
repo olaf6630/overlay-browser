@@ -28,6 +28,8 @@
   "bar.home": "书签",
   "bar.browse": "浏览",
   "bar.browseTitle": "打开任意地址或进行搜索",
+  "bar.history": "历史记录",
+  "bar.historyTitle": "已访问的页面，按网站分组",
   "bar.addSite": "添加书签",
   "bar.settings": "设置",
 
@@ -298,5 +300,20 @@
   "downloads.none": "没有下载。",
   "downloads.noMatch": "未找到下载。",
   "downloads.clearHistory": "清空下载历史记录",
-  "downloads.clearHistoryConfirm": "清空下载历史记录？已下载的文件保留在原处。"
+  "downloads.clearHistoryConfirm": "清空下载历史记录？已下载的文件保留在原处。",
+
+  "history.title": "历史记录",
+  "history.search": "搜索历史记录",
+  "history.onlyList": "仅 {list}",
+  "history.pages.one": "1 个页面",
+  "history.pages.other": "{count} 个页面",
+  "history.justNow": "刚刚",
+  "history.inList": "已在列表中",
+  "history.delete": "删除",
+  "history.deleteSite": "删除此网站的页面",
+  "history.deleteSiteConfirm.one": "从历史记录中删除在 {host} 上访问的页面？",
+  "history.deleteSiteConfirm.other": "从历史记录中删除在 {host} 上访问的 {count} 个页面？",
+  "history.showAll": "全部显示（{count}）",
+  "history.none": "历史记录中没有页面。",
+  "history.noMatch": "未找到页面。"
 }

@@ -28,6 +28,8 @@
   "bar.home": "Marcadores",
   "bar.browse": "Navegar",
   "bar.browseTitle": "Abre cualquier dirección o haz una búsqueda",
+  "bar.history": "Historial",
+  "bar.historyTitle": "Páginas visitadas, por sitio",
   "bar.addSite": "Añadir un marcador",
   "bar.settings": "Ajustes",
 
@@ -298,5 +300,20 @@
   "downloads.none": "No hay descargas.",
   "downloads.noMatch": "No se han encontrado descargas.",
   "downloads.clearHistory": "Vaciar el historial de descargas",
-  "downloads.clearHistoryConfirm": "¿Vaciar el historial de descargas? Los archivos descargados se quedan donde están."
+  "downloads.clearHistoryConfirm": "¿Vaciar el historial de descargas? Los archivos descargados se quedan donde están.",
+
+  "history.title": "Historial",
+  "history.search": "Buscar en el historial",
+  "history.onlyList": "Solo {list}",
+  "history.pages.one": "1 página",
+  "history.pages.other": "{count} páginas",
+  "history.justNow": "Ahora mismo",
+  "history.inList": "Ya está en la lista",
+  "history.delete": "Eliminar",
+  "history.deleteSite": "Eliminar las páginas de este sitio",
+  "history.deleteSiteConfirm.one": "¿Eliminar del historial la página visitada en {host}?",
+  "history.deleteSiteConfirm.other": "¿Eliminar del historial las {count} páginas visitadas en {host}?",
+  "history.showAll": "Mostrar todas ({count})",
+  "history.none": "No hay páginas en el historial.",
+  "history.noMatch": "No se encontraron páginas."
 }

@@ -18,13 +18,14 @@ What it saves stays on your computer.
   app's data folder. A list is linked to the application it belongs to by the
   name of that application's executable or, when it cannot be known, by the
   title of its window.
-- **Your browsing history**: the addresses and titles of the pages you
-  visit in the app's tabs, when you last visited them, how many times, and
-  the lists you visited them from, in a `history.json` file in the same
-  folder, to find them again. Visits older than the number of days you
-  choose in the settings (90 by default) are deleted, and you can clear the
-  whole history from the settings (*Clear history*). It never leaves your
-  computer.
+- **Your browsing history**: the addresses, titles and descriptions of the
+  pages you visit in the app's tabs, the icon of their sites, when you last
+  visited them, how many times, and the lists you visited them from, in a
+  `history.json` file in the same folder, to find them again (*History*
+  tab). Visits older than the number of days you choose in the settings (90
+  by default) are deleted; you can delete a page or all the pages of a site
+  from the *History* tab, and clear the whole history from the settings
+  (*Clear history*). It never leaves your computer.
 - **Browsing data**: cookies, cache and the data that websites store, like
   in any browser, in the same folder. The cookies are encrypted with your
   operating system's keys, as Chrome does. You can delete the cookies of a

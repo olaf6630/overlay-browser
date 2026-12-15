@@ -139,8 +139,13 @@ async function startServer() {
     }
     const blank = url.searchParams.get('blank');
     const open = url.searchParams.get('open');
+    const esc = (text) => text.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+    const desc = url.searchParams.get('desc');
+    const og = url.searchParams.get('og');
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-    res.end(`<!doctype html><html><head><title>${name}</title><link rel="icon" href="/icon.png"></head>
+    res.end(`<!doctype html><html><head><title>${name}</title><link rel="icon" href="/icon.png">
+${desc ? `<meta name="description" content="${esc(desc)}">` : ''}
+${og ? `<meta property="og:description" content="${esc(og)}">` : ''}</head>
 <body><h1 id="name">${name}</h1>
 ${blank ? `<a id="blank" href="${blank}" target="_blank">blank</a>` : ''}
 ${open ? `<button id="open" onclick="window.open('${open}')">open</button>` : ''}

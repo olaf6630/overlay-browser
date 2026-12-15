@@ -207,6 +207,8 @@ function savePrefs() {
 const historyPath = () => path.join(app.getPath('userData'), 'history.json');
 const HISTORY_SAVE_DELAY = 2000;
 let historyEntries = [];
+let historyIcons = {};          // host -> favicon (data: URL), see history.js
+const historyIconSrcs = new Map();   // host -> address of the favicon last fetched (this session)
 let historySaveTimer = null;
 
 const historyLimits = () => ({ now: Date.now(), days: prefs.settings.historyDays });
@@ -232,6 +234,7 @@ function loadHistoryFile() {
     }
   }
   historyEntries = history.loadHistory(data, historyLimits());
+  historyIcons = history.loadIcons(data, historyEntries);
   log(`history: ${historyEntries.length} entries`);
 }
 
@@ -241,10 +244,11 @@ function saveHistory() {
   const before = historyEntries.length;
   historyEntries = history.pruneHistory(historyEntries, historyLimits());
   if (historyEntries.length < before) log(`history: ${before - historyEntries.length} entries dropped (limits)`);
+  historyIcons = history.pruneIcons(historyIcons, historyEntries);
   try {
     fs.mkdirSync(path.dirname(historyPath()), { recursive: true });
     const tmp = historyPath() + '.tmp';
-    fs.writeFileSync(tmp, JSON.stringify(history.historyFile(historyEntries)));
+    fs.writeFileSync(tmp, JSON.stringify(history.historyFile(historyEntries, historyIcons)));
     fs.renameSync(tmp, historyPath());
     return true;
   } catch (err) {
@@ -1802,6 +1806,42 @@ on('history:visit', (_e, visit) => {
 on('history:title', (_e, url, title) => {
   if (history.updateTitle(historyEntries, url, title)) scheduleHistorySave();
 });
+// The meta description read from a page (untrusted: cleaned by
+// updateDescription).
+on('history:description', (_e, url, text) => {
+  if (history.updateDescription(historyEntries, url, text)) scheduleHistorySave();
+});
+// The favicon of a page (its address, or a data: URL): kept for its host,
+// downloaded as the tabs' icons are (fetchIcon), once per address and session.
+on('history:icon', async (_e, url, src) => {
+  const host = history.historyHost(url);
+  if (!host || typeof src !== 'string' || !history.ofHost(historyEntries, host).length) return;
+  if (/^data:/i.test(src)) {
+    if (history.setIcon(historyIcons, historyEntries, url, src)) scheduleHistorySave();
+    return;
+  }
+  if (historyIconSrcs.get(host) === src && historyIcons[host]) return;
+  historyIconSrcs.set(host, src);
+  const icon = await fetchIcon(src);
+  if (icon && history.setIcon(historyIcons, historyEntries, url, icon)) scheduleHistorySave();
+});
+// The History page: all the entries and the favicons, grouped and searched
+// there (history.js).
+handle('history:get', () => ({ entries: historyEntries, icons: historyIcons }));
+// "Delete" on a page and on a site of the History page.
+handle('history:remove', (_e, url) => {
+  if (!history.removeEntry(historyEntries, url)) return false;
+  log('history: 1 entry deleted');
+  scheduleHistorySave();
+  return true;
+});
+handle('history:removeHost', (_e, host) => {
+  const count = typeof host === 'string' ? history.removeHost(historyEntries, host) : 0;
+  if (!count) return 0;
+  log(`history: ${count} entries of a site deleted`);
+  scheduleHistorySave();
+  return count;
+});
 // Suggestions of the address fields (see 'address suggestions' in
 // index.js): the entries matching the text typed, the best first
 // (suggest.js), as { url, title }. Searched here so that the page does not
@@ -1812,6 +1852,7 @@ handle('history:suggest', (_e, text) => (typeof text === 'string' && text.length
 handle('history:clear', () => {
   const count = historyEntries.length;
   historyEntries = [];
+  historyIcons = {};
   const saved = saveHistory();
   log(`history: cleared (${count} entries)`);
   return saved;
@@ -2187,6 +2228,7 @@ if (TEST_DIR) {
     platform,              // to replace what depends on the real focus
     prefs: () => prefs,
     history: () => historyEntries,
+    historyIcons: () => historyIcons,
     // Writes history.json now instead of after the delay.
     saveHistory: () => saveHistory(),
     // The downloads as kept by main.js (with their path).

@@ -28,6 +28,8 @@
   "bar.home": "Segnalibri",
   "bar.browse": "Naviga",
   "bar.browseTitle": "Apri qualsiasi indirizzo o fai una ricerca",
+  "bar.history": "Cronologia",
+  "bar.historyTitle": "Pagine visitate, per sito",
   "bar.addSite": "Aggiungi un segnalibro",
   "bar.settings": "Impostazioni",
 
@@ -298,5 +300,20 @@
   "downloads.none": "Nessun download.",
   "downloads.noMatch": "Nessun download trovato.",
   "downloads.clearHistory": "Svuota la cronologia dei download",
-  "downloads.clearHistoryConfirm": "Svuotare la cronologia dei download? I file scaricati restano dove sono."
+  "downloads.clearHistoryConfirm": "Svuotare la cronologia dei download? I file scaricati restano dove sono.",
+
+  "history.title": "Cronologia",
+  "history.search": "Cerca nella cronologia",
+  "history.onlyList": "Solo {list}",
+  "history.pages.one": "1 pagina",
+  "history.pages.other": "{count} pagine",
+  "history.justNow": "Adesso",
+  "history.inList": "Già nella lista",
+  "history.delete": "Elimina",
+  "history.deleteSite": "Elimina le pagine di questo sito",
+  "history.deleteSiteConfirm.one": "Eliminare dalla cronologia la pagina visitata su {host}?",
+  "history.deleteSiteConfirm.other": "Eliminare dalla cronologia le {count} pagine visitate su {host}?",
+  "history.showAll": "Mostra tutte ({count})",
+  "history.none": "Nessuna pagina nella cronologia.",
+  "history.noMatch": "Nessuna pagina trovata."
 }

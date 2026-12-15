@@ -15,6 +15,7 @@ const PAGE_FILES = new Map([
   ['suggest.js', 'text/javascript; charset=utf-8'],
   ['accelerator.js', 'text/javascript; charset=utf-8'],
   ['downloads.js', 'text/javascript; charset=utf-8'],
+  ['history.js', 'text/javascript; charset=utf-8'],
   ['assets/logo.png', 'image/png'],
 ]);
 
