@@ -32,6 +32,13 @@
   "bar.historyTitle": "Pages visitées, par site",
   "bar.addSite": "Ajouter un marque-page",
   "bar.settings": "Paramètres",
+  "bar.zoom": "Agrandir ou restaurer",
+  "bar.zoomTitle": "Agrandir ou restaurer la fenêtre. Maintenir ou clic droit : positions enregistrées",
+  "window.zoom": "Agrandir",
+  "window.restore": "Restaurer",
+  "window.position": "{width} × {height} · {x}, {y}",
+  "window.savePosition": "Enregistrer la position actuelle",
+  "window.removePosition": "Supprimer la position",
 
   "nav.siteHome": "Revenir à la page d'accueil",
   "nav.back": "Précédent",

@@ -32,6 +32,13 @@
   "bar.historyTitle": "Páginas visitadas, por sitio",
   "bar.addSite": "Añadir un marcador",
   "bar.settings": "Ajustes",
+  "bar.zoom": "Maximizar o restaurar",
+  "bar.zoomTitle": "Maximizar o restaurar la ventana. Mantener pulsado o clic derecho: posiciones guardadas",
+  "window.zoom": "Maximizar",
+  "window.restore": "Restaurar",
+  "window.position": "{width} × {height} · {x}, {y}",
+  "window.savePosition": "Guardar la posición actual",
+  "window.removePosition": "Quitar posición",
 
   "nav.siteHome": "Volver a la página de inicio",
   "nav.back": "Atrás",

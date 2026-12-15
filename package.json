@@ -52,6 +52,7 @@
       "languages.js",
       "history.js",
       "suggest.js",
+      "window-zoom.js",
       "platform/**/*",
       "index.html",
       "index.js",

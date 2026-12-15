@@ -32,6 +32,13 @@
   "bar.historyTitle": "已访问的页面，按网站分组",
   "bar.addSite": "添加书签",
   "bar.settings": "设置",
+  "bar.zoom": "最大化或还原",
+  "bar.zoomTitle": "最大化或还原窗口。长按或右键：已保存的位置",
+  "window.zoom": "最大化",
+  "window.restore": "还原",
+  "window.position": "{width} × {height} · {x}, {y}",
+  "window.savePosition": "保存当前位置",
+  "window.removePosition": "删除位置",
 
   "nav.siteHome": "返回起始页",
   "nav.back": "后退",

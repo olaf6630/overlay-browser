@@ -400,7 +400,7 @@ setInterval(sweepPages, 30000);
 
 window.overlay.onVisible((visible) => {
   overlayVisible = visible;
-  if (!visible) { closeNavMenu(); closeDownloadsPanel(); closeSuggest(); }
+  if (!visible) { closeNavMenu(); closeDownloadsPanel(); closeZoomMenu(); closeSuggest(); }
   // Files of the downloads deleted or moved while the overlay was hidden.
   if (visible && (active === DOWNLOADS || !downloadsPanel.hidden)) window.overlay.checkDownloads();
   // Pages visited meanwhile (by a site on its own), times to update.
@@ -2497,6 +2497,131 @@ browseBtn.onkeydown = (e) => {
 };
 historyBtn.onclick = () => activate(HISTORY);
 settingsBtn.onclick = () => activate(SETTINGS);
+
+// ---------- zoom button ----------
+//
+// A click zooms the window or brings it back (see 'window zoom' in main.js);
+// held, or with the right click, Shift+F10 or the Menu key, it opens the
+// menu under the button: the zoom, the saved positions (each with its button
+// to remove it) and saving the current one. Closed like the "..." menu.
+const zoomBtn = $('zoom-btn'), zoomMenu = $('zoom-menu');
+const ZOOM_HOLD = 400;   // ms
+let zoomHold = null, zoomHeld = false;
+const cancelZoomHold = () => { clearTimeout(zoomHold); zoomHold = null; };
+
+function renderZoomMenu(state, focusIndex = null) {
+  const item = (text, onclick, role = 'menuitem') => {
+    const b = button(text, onclick);
+    b.className = 'zoom-item';
+    b.setAttribute('role', role);
+    return b;
+  };
+  const rows = [item(t(state.zoomed ? 'window.restore' : 'window.zoom'), () => {
+    closeZoomMenu();
+    window.overlay.zoomWindow();
+  })];
+  const sep = el('div', 'zoom-sep');
+  sep.setAttribute('role', 'separator');
+  rows.push(sep);
+  state.positions.forEach((p, index) => {
+    const row = el('div', 'zoom-position');
+    const apply = item(t('window.position', p), () => {
+      closeZoomMenu();
+      window.overlay.applyWindowPosition(index);
+    }, 'menuitemradio');
+    apply.setAttribute('aria-checked', String(p.current));
+    apply.disabled = !p.visible;
+    const remove = iconButton(CLOSE_ICON, t('window.removePosition'), async () => {
+      renderZoomMenu(await window.overlay.removeWindowPosition(index), index);
+    }, 'zoom-remove');
+    remove.setAttribute('role', 'menuitem');
+    row.append(apply, remove);
+    rows.push(row);
+  });
+  const save = item(t('window.savePosition'), async () => {
+    closeZoomMenu();
+    await window.overlay.saveWindowPosition();
+  });
+  save.disabled = !state.canSave;
+  rows.push(save);
+  zoomMenu.replaceChildren(...rows);
+  // After a removal: the focus on the next position's button, if any.
+  if (focusIndex !== null) {
+    const removes = zoomMenu.querySelectorAll('.zoom-remove');
+    (removes[Math.min(focusIndex, removes.length - 1)] ?? zoomMenuItems()[0])?.focus();
+  }
+}
+
+const zoomMenuItems = () => [...zoomMenu.querySelectorAll('button:not(:disabled)')];
+
+async function openZoomMenu(keyboard = false) {
+  const state = await window.overlay.zoomMenuState();
+  closeNavMenu();
+  closeDownloadsPanel();
+  renderZoomMenu(state);
+  const { bottom, right } = zoomBtn.getBoundingClientRect();
+  zoomMenu.style.top = `${bottom + 4}px`;
+  zoomMenu.style.right = `${Math.max(6, window.innerWidth - right)}px`;
+  zoomMenu.hidden = false;
+  zoomBtn.setAttribute('aria-expanded', 'true');
+  if (keyboard) zoomMenuItems()[0]?.focus();
+}
+
+function closeZoomMenu() {
+  if (zoomMenu.hidden) return;
+  zoomMenu.hidden = true;
+  zoomBtn.setAttribute('aria-expanded', 'false');
+}
+
+zoomBtn.onpointerdown = (e) => {
+  if (e.button !== 0) return;
+  zoomHeld = false;
+  cancelZoomHold();
+  zoomHold = setTimeout(() => { zoomHold = null; zoomHeld = true; openZoomMenu(); }, ZOOM_HOLD);
+};
+zoomBtn.onpointerup = cancelZoomHold;
+zoomBtn.onpointerleave = cancelZoomHold;
+zoomBtn.onpointercancel = cancelZoomHold;
+zoomBtn.onclick = () => {
+  // The click that ends a hold: the menu was opened instead.
+  if (zoomHeld) { zoomHeld = false; return; }
+  closeZoomMenu();
+  window.overlay.zoomWindow();
+};
+zoomBtn.oncontextmenu = (e) => {
+  e.preventDefault();
+  cancelZoomHold();
+  // Shift+F10 and the Menu key come with no button pressed.
+  openZoomMenu(e.button !== 2);
+};
+document.addEventListener('mousedown', (e) => {
+  if (!zoomMenu.hidden && !e.target.closest('#zoom-menu, #zoom-btn')) closeZoomMenu();
+});
+window.addEventListener('blur', closeZoomMenu);
+zoomMenu.addEventListener('keydown', (e) => {
+  if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+  e.preventDefault();
+  const items = zoomMenuItems();
+  const i = items.indexOf(document.activeElement);
+  const next = e.key === 'ArrowDown' ? i + 1 : (i < 0 ? items.length : i) - 1;
+  items[(next + items.length) % items.length]?.focus();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || zoomMenu.hidden || closeDialog) return;
+  e.preventDefault();
+  closeZoomMenu();
+  zoomBtn.focus();
+});
+window.overlay.onZoomed((zoomed) => {
+  zoomBtn.classList.toggle('zoomed', zoomed);
+  // Maximized or restored meanwhile (a double click on the bar): the menu
+  // would show what no longer is.
+  closeZoomMenu();
+});
+// Moved or resized (dragged by the bar, where the page gets no click): the
+// same.
+window.overlay.onMoved(closeZoomMenu);
+
 window.overlay.onSettings(() => activate(SETTINGS));
 $('add-tab').onclick = promptAddTab;
 window.overlay.onHome(() => activate(null));

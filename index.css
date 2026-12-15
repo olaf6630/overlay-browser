@@ -365,6 +365,24 @@ input[type=range] { width: 220px; padding: 0; border: none; background: none; }
 /* Downloads button, left of the Settings: the icon in a ring that fills
    with the progress of the downloads in progress (turning while their size
    is not known) */
+/* Window zoom: the icon of what a click does. */
+#zoom-btn { display: flex; align-items: center; justify-content: center; width: 32px; padding: 0; }
+#zoom-btn .icon { width: 16px; height: 16px; fill: currentColor; }
+#zoom-btn .zoom-out, #zoom-btn.zoomed .zoom-in { display: none; }
+#zoom-btn.zoomed .zoom-out { display: block; }
+/* Menu of the zoom button: like the "..." menu, a check before the
+   position the window has, the button to remove each one on its right. */
+#zoom-menu { position: fixed; z-index: 60; min-width: 220px; max-width: calc(100vw - 12px); padding: 4px; background: #1c1c1c; border: 1px solid #444; border-radius: 6px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5); -webkit-app-region: no-drag; }
+#zoom-menu .zoom-item { position: relative; display: block; width: 100%; text-align: left; background: none; border: none; padding: 6px 10px 6px 26px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#zoom-menu .zoom-item:hover:not(:disabled) { background: #2a2a2a; }
+#zoom-menu .zoom-item:disabled:hover { background: none; }
+#zoom-menu .zoom-item[aria-checked="true"]::before { content: "✓"; position: absolute; left: 9px; color: var(--accent-text); }
+.zoom-sep { margin: 4px 0; border-top: 1px solid #333; }
+.zoom-position { display: flex; align-items: center; gap: 2px; }
+.zoom-position .zoom-item { flex: 1; min-width: 0; font-variant-numeric: tabular-nums; }
+#zoom-menu .zoom-remove { display: flex; align-items: center; justify-content: center; flex: none; width: 26px; height: 24px; padding: 0; background: none; border: none; color: #888; }
+#zoom-menu .zoom-remove .icon { width: 16px; height: 16px; fill: currentColor; }
+#zoom-menu .zoom-remove:hover { background: #3a3a3a; color: #fff; }
 #downloads-btn { position: relative; display: flex; align-items: center; justify-content: center; width: 32px; padding: 0; }
 #downloads-btn .icon { width: 16px; height: 16px; fill: currentColor; }
 #downloads-btn .ring { position: absolute; inset: 1px 4px; width: 24px; height: 24px; transform: rotate(-90deg); fill: none; stroke-width: 3; visibility: hidden; }

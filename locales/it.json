@@ -32,6 +32,13 @@
   "bar.historyTitle": "Pagine visitate, per sito",
   "bar.addSite": "Aggiungi un segnalibro",
   "bar.settings": "Impostazioni",
+  "bar.zoom": "Ingrandisci o ripristina",
+  "bar.zoomTitle": "Ingrandisci o ripristina la finestra. Tieni premuto o clic destro: posizioni salvate",
+  "window.zoom": "Ingrandisci",
+  "window.restore": "Ripristina",
+  "window.position": "{width} × {height} · {x}, {y}",
+  "window.savePosition": "Salva la posizione attuale",
+  "window.removePosition": "Rimuovi posizione",
 
   "nav.siteHome": "Ritorna alla pagina iniziale",
   "nav.back": "Indietro",

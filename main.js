@@ -16,6 +16,7 @@ const downloadsLib = require('./downloads');
 const { shownFileName, isRunnableFile } = downloadsLib;
 const { PAGE_SCHEME, PAGE_URL, pageFile } = require('./overlay-page');
 const { matchLanguage } = require('./languages');
+const windowZoom = require('./window-zoom');
 const crypto = require('crypto');
 
 platform.configureApp(app);
@@ -142,6 +143,8 @@ function loadPrefs() {
     // (see index.js): it is not loaded again if the list is removed.
     presetsApplied: Array.isArray(loaded.presetsApplied) ? loaded.presetsApplied.filter((x) => typeof x === 'string') : [],
     window: loaded.window ?? null,
+    // Window positions saved from the zoom button's menu (window-zoom.js).
+    windowPositions: windowZoom.loadPositions(loaded.windowPositions, MIN_SIZE),
     shortcut: typeof loaded.shortcut === 'string' && loaded.shortcut ? loaded.shortcut : DEFAULT_SHORTCUT,
     settings: loadSettings(loaded.settings),
     // Newer version whose notice the user closed: not shown again for it.
@@ -361,6 +364,59 @@ function trackBounds(win) {
   win.on('move', schedule);
   win.on('resize', schedule);
   win.on('close', store);
+}
+
+// ---------- window zoom ----------
+//
+// The zoom button of the page's bar (see 'zoom button' in index.js): a click
+// maximizes the window or restores it, as the system does (also with a double
+// click on the bar, its drag region); held, it opens the page's menu with the
+// zoom, the positions saved (prefs.windowPositions) and saving the current
+// one. See window-zoom.js.
+
+function sendZoomed() {
+  win.webContents.send('win:zoomed', win.isMaximized());
+}
+
+function zoomWindow() {
+  // isMaximized() may change only later (Linux): the log says what was asked.
+  const restore = win.isMaximized();
+  if (restore) win.unmaximize();
+  else win.maximize();
+  log(`window: ${restore ? 'restore' : 'maximize'}`);
+}
+
+function applyWindowPosition(index) {
+  const bounds = prefs.windowPositions[index];
+  if (win.isMaximized()) win.unmaximize();
+  // Off every screen (a monitor no longer there): centered on the primary one.
+  win.setBounds(isFullyVisible(bounds) ? bounds : defaultBounds());
+  log('window: saved position applied');
+}
+
+function saveWindowPosition() {
+  if (win.isMaximized()) return;   // see zoomMenuState in window-zoom.js
+  const bounds = win.getBounds();
+  prefs.windowPositions = windowZoom.addPosition(prefs.windowPositions, bounds);
+  savePrefs();
+  log(`window: position saved (${prefs.windowPositions.length} saved)`);
+}
+
+function removeWindowPosition(index) {
+  prefs.windowPositions = windowZoom.removePosition(prefs.windowPositions, index);
+  savePrefs();
+  log(`window: position removed (${prefs.windowPositions.length} saved)`);
+}
+
+// What the button's menu shows (see zoomMenuState in window-zoom.js).
+function zoomMenuState() {
+  const current = win.getBounds();
+  return windowZoom.zoomMenuState({
+    zoomed: win.isMaximized(),
+    positions: prefs.windowPositions,
+    current,
+    visible: isFullyVisible,
+  });
 }
 
 // ---------- site titles ----------
@@ -1528,6 +1584,12 @@ handle('state:load', () => ({
   update: updateState(),       // newer version to tell about, or null
 }));
 handle('tab:menu', (_e, tab) => showTabMenu(tab));
+const validIndex = (i) => Number.isInteger(i) && i >= 0 && i < prefs.windowPositions.length;
+handle('win:zoomMenu', () => zoomMenuState());
+handle('win:zoom', () => zoomWindow());
+handle('win:applyPosition', (_e, i) => { if (validIndex(i)) applyWindowPosition(i); });
+handle('win:savePosition', () => { saveWindowPosition(); return zoomMenuState(); });
+handle('win:removePosition', (_e, i) => { if (validIndex(i)) removeWindowPosition(i); return zoomMenuState(); });
 // The download folder only back to the default: another one is chosen in
 // the system's dialog ('downloads:chooseDir').
 handle('settings:set', (_e, key, value) => {
@@ -2176,6 +2238,12 @@ function start() {
   win.loadURL(PAGE_URL).catch(() => { /* logged by did-fail-load */ });
   win.on('blur', () => onOverlayBlur(win));
   trackBounds(win);
+  win.on('maximize', sendZoomed);
+  // Moved or resized: the page closes the zoom button's menu.
+  const sendMoved = () => win.webContents.send('win:moved');
+  win.on('move', sendMoved);
+  win.on('resize', sendMoved);
+  win.on('unmaximize', sendZoomed);
   platform.init(win);
 
   if (tryRegister(prefs.shortcut)) shortcut = prefs.shortcut;

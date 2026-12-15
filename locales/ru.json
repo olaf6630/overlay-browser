@@ -32,6 +32,13 @@
   "bar.historyTitle": "Посещённые страницы, по сайтам",
   "bar.addSite": "Добавить закладку",
   "bar.settings": "Настройки",
+  "bar.zoom": "Развернуть или восстановить",
+  "bar.zoomTitle": "Развернуть или восстановить окно. Удерживать или правый щелчок: сохранённые положения",
+  "window.zoom": "Развернуть",
+  "window.restore": "Восстановить",
+  "window.position": "{width} × {height} · {x}, {y}",
+  "window.savePosition": "Сохранить текущее положение",
+  "window.removePosition": "Удалить положение",
 
   "nav.siteHome": "Вернуться на начальную страницу",
   "nav.back": "Назад",

@@ -18,6 +18,11 @@ contextBridge.exposeInMainWorld('overlay', {
   setSetting: (key, value) => ipcRenderer.invoke('settings:set', key, value),
   setLanguage: (language) => ipcRenderer.invoke('language:set', language),
   tabMenu: (tab) => ipcRenderer.invoke('tab:menu', tab),
+  zoomWindow: () => ipcRenderer.invoke('win:zoom'),
+  zoomMenuState: () => ipcRenderer.invoke('win:zoomMenu'),
+  applyWindowPosition: (index) => ipcRenderer.invoke('win:applyPosition', index),
+  saveWindowPosition: () => ipcRenderer.invoke('win:savePosition'),
+  removeWindowPosition: (index) => ipcRenderer.invoke('win:removePosition', index),
   memory: () => ipcRenderer.invoke('memory:get'),
   clearCookies: (domain) => ipcRenderer.invoke('cookies:clear', domain),
   openAboutLink: (link) => ipcRenderer.invoke('about:open', link),
@@ -59,4 +64,6 @@ contextBridge.exposeInMainWorld('overlay', {
   onOpenSiteNew: (callback) => ipcRenderer.on('site:openNew', (_e, url, contentsId) => callback(url, contentsId)),
   onPageZoom: (callback) => ipcRenderer.on('site:zoom', (_e, direction, contentsId) => callback(direction, contentsId)),
   onVisible:(callback) => ipcRenderer.on('win:visible', (_e, visible) => callback(visible)),
+  onZoomed: (callback) => ipcRenderer.on('win:zoomed', (_e, zoomed) => callback(zoomed)),
+  onMoved: (callback) => ipcRenderer.on('win:moved', () => callback()),
 });

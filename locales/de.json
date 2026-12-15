@@ -32,6 +32,13 @@
   "bar.historyTitle": "Besuchte Seiten, nach Website",
   "bar.addSite": "Lesezeichen hinzufügen",
   "bar.settings": "Einstellungen",
+  "bar.zoom": "Maximieren oder wiederherstellen",
+  "bar.zoomTitle": "Fenster maximieren oder wiederherstellen. Gedrückt halten oder Rechtsklick: gespeicherte Positionen",
+  "window.zoom": "Maximieren",
+  "window.restore": "Wiederherstellen",
+  "window.position": "{width} × {height} · {x}, {y}",
+  "window.savePosition": "Aktuelle Position speichern",
+  "window.removePosition": "Position entfernen",
 
   "nav.siteHome": "Zurück zur Startseite",
   "nav.back": "Zurück",
