@@ -6,7 +6,7 @@ Diagnostic log `userData/overlay.log`: only what happens in the app, never the k
 
 - no addresses or page titles; of the browsing history, at most its number of entries, never its addresses, titles or lists;
 - sites by position in their list, lists by application;
-- address settings as set/empty;
+- address settings, and the download folder (`downloadDir`, whose path can have the user's name), as set/empty;
 - for the cookie deletion, the tab and the count, never the domain;
 - for the context menu of a tab, the command and the tab, never the address (also for Copy address and Open in default browser); for Open in default browser on a link in the context menu of the pages, only that a link was opened.
 
@@ -24,7 +24,7 @@ A page that the system browser could not open is logged as `system browser: ERRO
 
 With the detailed log (`settings.verboseLog`; Settings, Diagnostics section, with buttons to show the file, `log:show`, and to empty it, `log:clear`, after a confirmation), also what happens (`log`):
 
-- startup, shortcut source (hook/globalShortcut), shows and hides with the foreground state and their reason (`hide (log)` after "Show log file"), blur, foreground app;
+- startup, shortcut source (hook/globalShortcut), shows and hides with the foreground state and their reason (`hide (log)` after "Show log file", `hide (download shown in folder)` and `hide (download opened)` after the actions on a download), blur, foreground app;
 - links opened in the system browser from the context menu of the pages (`context menu: link opened in the system browser`), without the address;
 - the user's actions (`ui:` lines, from the page through `logAction`, `log:action`): tabs, commands of the tabs' context menu (`tab menu: <command>, site <n>/<total> of <list>`, or `Browse`), sites and lists added/removed/reordered, sites copied to another list (`site copied: site <n>/<total> of <list> to <list>`, or `copy of site <n>/<total> of <list> cancelled` when its dialog or confirmation is cancelled), Pin, links dropped on the overlay's pages (`link dropped: opened in Browse`, `Home, already site <n>/<total> of <list>`, `Home, cancelled`, `not an http(s) address, ignored`; the addition itself as `site added`), predefined lists, settings, shortcut, bookmark import (add dialog opened/confirmed/cancelled, sources found, source or file read with its number of bookmarks) and export;
 - the browsers' data folders found without bookmarks to read (`bookmarks: <browser> [(<install>)] data folder found, <reason>`: `no profiles.ini`, `no profile in profiles.ini`, `no profile with places.sqlite`, `no profile with Bookmarks`, `only encrypted bookmarks`), so that a browser missing from the import explains itself; and what could not be read in a folder whose other profiles are listed (`bookmarks: <browser> [(<install>)]: profile group cannot be read`); the browser, its kind of installation and the reason only, never the folder nor the profile names;
@@ -33,6 +33,7 @@ With the detailed log (`settings.verboseLog`; Settings, Diagnostics section, wit
 - a browser's bookmarks that cannot be read (`bookmarks: cannot read <browser>: <reason>`, an error): the error code or `invalid JSON`, never the path nor the error's message, which can have the path or quote the file;
 - the permissions (`permission: <name> denied`, with the permission's name only) and the links to other applications (`external link: opened`/`cancelled`/`denied`), never the site nor the link;
 - the site popups (`popup opened by a site page`, `popup closed`, `popup denied: too many open`), without the address;
-- the downloads (`download: saved`, `cancelled`, `cancelled in the save dialog`, `denied (overlay hidden or confirmation already open)`, `failed (<state>)`), never the site nor the file's name; errors: `download: ERROR in the confirmation`, `download: ERROR saving the file (<code>)`;
+- the downloads (`download: saved without asking`, `saved`, `cancelled in the save dialog`, `denied (overlay hidden)`, `denied (save dialog already open)`, `failed (<state>)`), never the site nor the file's name; errors: `download: ERROR in the save dialog`, `download: ERROR with the download folder (<code>)`, `download: ERROR saving the file (<code>)`;
+- the download history: only `downloads: history cleared`, never its number of entries, names, sites or lists; errors (always logged): `downloads: cannot read the file, starting empty: <reason>`, `downloads: ERROR cannot save: <reason>`, `downloads: ERROR cannot delete the file: <reason>` (history turned off), `downloads: ERROR opening a file` (Open file); the reason as for the browsing history;
 - the browsing history: `history: <n> entries` at startup, `history: <n> entries dropped (limits)` when the age or size limit drops some, `history: cleared (<n> entries)`; errors (always logged): `history: cannot read the file, starting empty: <reason>`, `history: ERROR cannot save: <reason>`, `history: format <n> newer than <n>, copy kept in history.v<n>.json`; the reason is `invalid JSON` or the error code, never the error's message, which can quote the file or have its path;
 - the memory (`memory:` lines, `logMemory`, `log:memory`: total as on the Settings page, processes, open site pages) when a page is first loaded and after pages are closed for inactivity.

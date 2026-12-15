@@ -29,12 +29,21 @@ What it saves stays on your computer.
   in any browser, in the same folder. The cookies are encrypted with your
   operating system's keys, as Chrome does. You can delete the cookies of a
   site from the app (*Delete cookies*).
-- **Downloaded files**: only after you confirm them, where you choose. While
+- **Downloaded files**: where you choose, or in the download folder of the
+  settings for the files you chose not to be asked about. While
   a file downloads it is kept in the same folder, and deleted if the
   download does not complete.
+- **Your download history**: the name, folder, size and date of the files
+  you download, the site they come from (its name only, not the address of
+  the file) and the list you downloaded them from, in a `downloads.json`
+  file in the same folder, to find them again. Downloads older than 90 days
+  are deleted. You can remove a download from the history, clear the whole
+  history, or turn it off in the settings (*Keep the download history*):
+  then nothing is saved. Removing a download from the history never deletes
+  the file. It never leaves your computer.
 - **A diagnostic log** (`overlay.log`) of what happens in the app, used to
   investigate problems. It never contains the addresses or titles of the
-  pages you visit nor the keys you press. It stays on your computer: it
+  pages you visit, the files you download, nor the keys you press. It stays on your computer: it
   reaches the developer only if you choose to attach it to a problem report.
 
 Uninstalling the Microsoft Store version removes all of it. For the other

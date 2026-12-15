@@ -3,6 +3,7 @@ const $ = (id) => document.getElementById(id);
 const homeBtn = $('home-btn'), tabsEl = $('tabs'), leftBtn = $('left'), rightBtn = $('right');
 const home = $('home'), listsEl = $('lists'), views = $('views');
 const settingsBtn = $('settings-btn'), settingsPage = $('settings'), browseBtn = $('browse-btn');
+const downloadsBtn = $('downloads-btn'), downloadsPanel = $('downloads-panel'), downloadsPage = $('downloads-page');
 
 // ---------- site lists ----------
 //
@@ -26,9 +27,10 @@ const webviews = new Map();   // site id -> webview (one "tab" per site, created
 const SETTINGS = ':settings'; // value of `active` for the Settings page
 const HOME = ':home';         // a list's `activeTab` when it was left on the Home (`active` null)
 const BROWSE = ':browse';     // value of `active` for the free browsing tab (one for all lists)
+const DOWNLOADS = ':downloads'; // value of `active` for the download history page (not a tab, never a list's `activeTab`)
 let active = null;            // id of the active site, null = Home, SETTINGS = Settings, BROWSE = free browsing
 // Whether a tab shows a page (webview): the sites and the free browsing tab.
-const isSite = (id) => id !== null && id !== SETTINGS;
+const isSite = (id) => id !== null && id !== SETTINGS && id !== DOWNLOADS;
 let editing = null;           // id of the site being edited on the Home page
 const expanded = new Set();   // ids of the other lists opened on the Home page
 const collapsed = new Set();  // keys (listKey) of the lists closed on the Home page while current
@@ -68,7 +70,8 @@ function siteRef(id) {
   if (!l) return 'site';
   return `site ${l.sites.findIndex((s) => s.id === id) + 1}/${l.sites.length} of ${listRef(l)}`;
 }
-const tabRef = (id) => (id === null ? 'Home' : id === SETTINGS ? 'Settings' : id === BROWSE ? 'Browse' : siteRef(id));
+const tabRef = (id) => (id === null ? 'Home' : id === SETTINGS ? 'Settings' : id === BROWSE ? 'Browse'
+  : id === DOWNLOADS ? 'Downloads' : siteRef(id));
 const save = () => window.overlay.saveLists(lists);
 
 // Lists created before the application's name was detected are named
@@ -248,15 +251,19 @@ function activate(id) {
   if (id !== SETTINGS) cancelCapture();
   if (id !== active) logAction(`tab ${tabRef(id)}`);
   closeNavMenu();
-  // The list's last tab: a site, the Home or the Settings page.
+  closeDownloadsPanel();
+  // The list's last tab: a site, the Home or the Settings page (not the
+  // download history page, opened on demand).
   const cur = currentList();
   const tab = id ?? HOME;
-  if (cur.id && cur.activeTab !== tab) { cur.activeTab = tab; save(); }
+  if (cur.id && cur.activeTab !== tab && id !== DOWNLOADS) { cur.activeTab = tab; save(); }
   active = id;
   watchMemory(id === SETTINGS);
   if (isSite(id)) getWebview(id);
   home.hidden = id !== null;
   settingsPage.hidden = id !== SETTINGS;
+  downloadsPage.hidden = id !== DOWNLOADS;
+  if (id === DOWNLOADS) { renderDownloadsPage(); window.overlay.checkDownloads(); }
   views.hidden = !isSite(id);
   for (const [wid, wv] of webviews) wv.style.display = wid === id ? 'flex' : 'none';
   browseEmpty.hidden = !(id === BROWSE && !webviews.has(BROWSE));
@@ -362,7 +369,9 @@ setInterval(sweepPages, 30000);
 
 window.overlay.onVisible((visible) => {
   overlayVisible = visible;
-  if (!visible) closeNavMenu();
+  if (!visible) { closeNavMenu(); closeDownloadsPanel(); }
+  // Files of the downloads deleted or moved while the overlay was hidden.
+  if (visible && (active === DOWNLOADS || !downloadsPanel.hidden)) window.overlay.checkDownloads();
   sweepPages();
   // The page of the active tab was closed while the overlay was hidden:
   // it is opened again.
@@ -909,6 +918,7 @@ function renderTabs() {
   if (dragging) return;   // done at the end of the drag (see makeSortable)
   homeBtn.classList.toggle('active', active === null);
   settingsBtn.classList.toggle('active', active === SETTINGS);
+  downloadsBtn.classList.toggle('active', active === DOWNLOADS);
   browseBtn.classList.toggle('active', active === BROWSE);
   const { sites } = currentList();
   // The focus given with the keyboard survives the render.
@@ -2259,7 +2269,10 @@ $('shortcut-reset').onclick = () => { cancelCapture(); applyShortcut(defaultShor
 // immediately. To add an option: an entry in OPTIONS and its default in
 // main.js (DEFAULT_SETTINGS).
 
-const OPTIONS = { hideOnBlur: $('opt-hide-on-blur'), checkUpdates: $('opt-check-updates'), verboseLog: $('opt-verbose-log') };
+const OPTIONS = {
+  hideOnBlur: $('opt-hide-on-blur'), checkUpdates: $('opt-check-updates'), verboseLog: $('opt-verbose-log'),
+  keepDownloads: $('opt-keep-downloads'),
+};
 $('show-log').onclick = () => window.overlay.showLog();
 $('clear-log').onclick = async () => {
   const ok = await openDialog({ message: t('settings.clearLogConfirm'), okLabel: t('settings.clearLog'), danger: true });
@@ -2309,6 +2322,315 @@ $('history-clear').onclick = async () => {
   historyHint.textContent = t(done ? 'settings.historyCleared' : 'settings.historyClearError');
   historyHint.classList.toggle('err', !done);
 };
+
+// ---------- downloads ----------
+//
+// Kept by main.js (see 'downloads' there), which sends them at every change
+// ({ entries, panel }: all those known and the ids of the panel's), without
+// their path: the page acts on them by id. Shown by the button in the tab
+// bar (only while there is a download to show, with the progress of those
+// in progress around its icon), its panel (those of the session) and the
+// download history page (all of them, by day, with search and filter by
+// list), opened from the panel, the Settings and Ctrl+J (Cmd+Shift+J on
+// macOS). The rows are kept while only the progress changes, so that a
+// click on their buttons is not lost.
+
+const DL = OverlayDownloads;
+const FOLDER_ICON = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/></svg>';
+let downloads = { entries: [], panel: [] };
+const downloadsRing = $('downloads-ring'), downloadsPanelList = $('downloads-panel-list');
+const downloadsSearch = $('downloads-search'), downloadsFilter = $('downloads-filter');
+const downloadsGroups = $('downloads-groups'), downloadsEmpty = $('downloads-empty');
+let downloadsFilterLists = [];   // the list of each option of the filter but the first (all)
+const downloadRows = new Map();  // `${where}:${id}` -> { sig, row, meta, fill }
+const dayHeads = new Map();      // `${date}` -> { sig, head }
+
+function setDownloads(state) {
+  downloads = state;
+  renderDownloads();
+}
+window.overlay.onDownloads(setDownloads);
+
+function renderDownloads() {
+  renderDownloadsButton();
+  if (!downloadsPanel.hidden) renderDownloadsPanel();
+  if (active === DOWNLOADS) renderDownloadsPage();
+}
+
+// The list a download comes from: the site's tab's, the list in use for
+// the Browse tab and the popups (see addDownload in main.js).
+window.overlay.onDownloadWhichList((id, contentsId) => {
+  let l = null;
+  for (const [sid, wv] of webviews) {
+    let wid = null;
+    try { wid = wv.getWebContentsId(); } catch { /* not attached yet */ }
+    if (wid === contentsId) { l = sid === BROWSE ? currentList() : listOfSite(sid); break; }
+  }
+  window.overlay.downloadList(id, (l ?? currentList()).match);
+});
+
+const listLabel = (match) => listName(lists.find((l) => sameMatch(l.match, match)) ?? { match });
+const formatSize = (bytes) => DL.formatSize(bytes, i18n.language);
+
+function downloadStatus(e) {
+  if (e.state === 'progressing') {
+    return e.size ? t('downloads.progress', { received: formatSize(e.received ?? 0), total: formatSize(e.size) })
+      : formatSize(e.received ?? 0);
+  }
+  if (e.state === 'completed') return e.missing ? t('downloads.missing') : formatSize(e.size);
+  return t(e.state === 'cancelled' ? 'downloads.cancelled' : 'downloads.failed');
+}
+
+function downloadMeta(e, page) {
+  if (!page) return [downloadStatus(e), e.site].filter(Boolean).join(' · ');
+  const time = new Date(e.time).toLocaleTimeString(i18n.language, { hour: '2-digit', minute: '2-digit' });
+  const list = e.list === undefined ? '' : listLabel(e.list);
+  return [downloadStatus(e), time, e.site, list].filter(Boolean).join(' · ');
+}
+
+const downloadPercent = (e) => (e.size ? Math.min(100, ((e.received ?? 0) / e.size) * 100) : 0);
+
+// The row of a download in the panel or in the history page (`page`): its
+// name, size or progress, state, and what can be done with it.
+function downloadRow(e, page) {
+  const key = `${page ? 'page' : 'panel'}:${e.id}`;
+  const sig = JSON.stringify([e.name, e.state, e.missing, e.runnable, e.site, e.list === undefined ? null : listLabel(e.list),
+    e.state === 'progressing' ? !!e.size : e.size, i18n.language]);
+  const cached = downloadRows.get(key);
+  if (cached?.sig === sig) {
+    cached.meta.textContent = downloadMeta(e, page);
+    if (cached.fill) cached.fill.style.width = `${downloadPercent(e)}%`;
+    return cached.row;
+  }
+  const row = el('div', `dl ${e.state}${e.missing ? ' missing' : ''}`);
+  row.dataset.id = e.id;
+  const info = el('div', 'dl-info');
+  const name = el('div', 'dl-name', e.name);
+  name.title = e.name;
+  const meta = el('div', 'dl-meta', downloadMeta(e, page));
+  info.append(name, meta);
+  let fill = null;
+  if (e.state === 'progressing') {
+    const bar = el('div', `dl-progress${e.size ? '' : ' indeterminate'}`);
+    fill = el('div');
+    fill.style.width = `${downloadPercent(e)}%`;
+    bar.append(fill);
+    info.append(bar);
+  }
+  const actions = el('div', 'dl-actions');
+  if (e.state === 'progressing') {
+    actions.append(button(t('downloads.cancel'), () => window.overlay.cancelDownload(e.id)));
+  }
+  if (e.state === 'completed' && !e.missing) {
+    // Material Icons "folder_open" (Apache 2.0); the text in the tooltip.
+    const folder = button('', () => window.overlay.showDownload(e.id));
+    folder.className = 'dl-icon';
+    folder.innerHTML = FOLDER_ICON;
+    folder.title = t('downloads.showInFolder');
+    folder.setAttribute('aria-label', t('downloads.showInFolder'));
+    actions.append(folder);
+    // Programs and scripts are not started from here (see downloadFileAction in main.js).
+    if (!e.runnable) actions.append(button(t('downloads.open'), () => window.overlay.openDownload(e.id)));
+  }
+  if (page && e.state !== 'progressing') {
+    const remove = button('', () => window.overlay.removeDownload(e.id));
+    remove.className = 'dl-icon dl-remove';
+    remove.innerHTML = CLOSE_ICON;
+    remove.title = t('downloads.remove');
+    remove.setAttribute('aria-label', t('downloads.remove'));
+    actions.append(remove);
+  }
+  row.append(info, actions);
+  downloadRows.set(key, { sig, row, meta, fill });
+  return row;
+}
+
+// Replaces the children only if they changed (the same rows in the same
+// order are left in place).
+function syncChildren(container, nodes) {
+  const same = container.children.length === nodes.length && nodes.every((n, i) => container.children[i] === n);
+  if (!same) container.replaceChildren(...nodes);
+}
+
+function forgetRows() {
+  const ids = new Set(downloads.entries.map((e) => e.id));
+  for (const key of downloadRows.keys()) if (!ids.has(key.slice(key.indexOf(':') + 1))) downloadRows.delete(key);
+}
+
+// ----- button -----
+
+function renderDownloadsButton() {
+  const { entries } = downloads;
+  downloadsBtn.hidden = entries.length === 0;
+  if (downloadsBtn.hidden) closeDownloadsPanel();
+  const progressing = entries.filter((e) => e.state === 'progressing');
+  const known = progressing.every((e) => e.size > 0);
+  const total = progressing.reduce((n, e) => n + e.size, 0);
+  const received = progressing.reduce((n, e) => n + (e.received ?? 0), 0);
+  downloadsBtn.classList.toggle('progressing', progressing.length > 0);
+  downloadsBtn.classList.toggle('indeterminate', progressing.length > 0 && !known);
+  const percent = known && total ? Math.min(100, (received / total) * 100) : 25;
+  downloadsRing.style.strokeDasharray = `${percent} 100`;
+  const label = progressing.length ? t('downloads.buttonProgress', { count: progressing.length }) : t('downloads.button');
+  downloadsBtn.title = label;
+  downloadsBtn.setAttribute('aria-label', label);
+  forgetRows();
+}
+
+// ----- panel -----
+
+function renderDownloadsPanel() {
+  const byId = new Map(downloads.entries.map((e) => [e.id, e]));
+  const shown = downloads.panel.map((id) => byId.get(id)).filter(Boolean);
+  const nodes = shown.map((e) => downloadRow(e, false));
+  if (!nodes.length) nodes.push(el('div', 'dl-empty', t('downloads.panelEmpty')));
+  syncChildren(downloadsPanelList, nodes);
+  $('downloads-clear-list').disabled = !shown.some((e) => e.state !== 'progressing');
+}
+
+function openDownloadsPanel() {
+  closeNavMenu();
+  const { bottom, right } = downloadsBtn.getBoundingClientRect();
+  downloadsPanel.style.top = `${bottom + 4}px`;
+  downloadsPanel.style.right = `${Math.max(6, window.innerWidth - right)}px`;
+  downloadsPanel.hidden = false;
+  downloadsBtn.setAttribute('aria-expanded', 'true');
+  renderDownloadsPanel();
+  window.overlay.checkDownloads();
+}
+
+function closeDownloadsPanel() {
+  if (downloadsPanel.hidden) return;
+  downloadsPanel.hidden = true;
+  downloadsBtn.setAttribute('aria-expanded', 'false');
+}
+
+downloadsBtn.onclick = () => { if (downloadsPanel.hidden) openDownloadsPanel(); else closeDownloadsPanel(); };
+document.addEventListener('mousedown', (e) => {
+  if (!downloadsPanel.hidden && !e.target.closest('#downloads-panel, #downloads-btn')) closeDownloadsPanel();
+});
+window.addEventListener('blur', closeDownloadsPanel);
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || downloadsPanel.hidden || closeDialog) return;
+  e.preventDefault();
+  closeDownloadsPanel();
+  downloadsBtn.focus();
+});
+$('downloads-clear-list').onclick = () => window.overlay.clearDownloadList();
+$('downloads-show-all').onclick = () => activate(DOWNLOADS);
+
+// ----- history page -----
+
+function dayLabel(group) {
+  if (group.day === 'today') return t('downloads.today');
+  if (group.day === 'yesterday') return t('downloads.yesterday');
+  return new Date(group.date).toLocaleDateString(i18n.language, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+}
+
+function dayHead(group) {
+  const sig = `${group.day}:${i18n.language}`;
+  const cached = dayHeads.get(group.date);
+  if (cached?.sig === sig) return cached.head;
+  const head = el('h2', 'dl-day', dayLabel(group));
+  dayHeads.set(group.date, { sig, head });
+  return head;
+}
+
+function renderDownloadsPage() {
+  const { entries } = downloads;
+  // Filter by list: all, or one of the lists the downloads started from
+  // (also lists since removed, by their application).
+  const selected = downloadsFilter.value === '' ? undefined : downloadsFilterLists[Number(downloadsFilter.value)];
+  const lists = DL.downloadLists(entries);
+  const at = selected === undefined ? -1 : lists.findIndex((l) => DL.sameList(l, selected));
+  downloadsFilterLists = lists;
+  syncFilterOptions(lists);
+  downloadsFilter.value = at < 0 ? '' : String(at);
+  const shown = DL.filterDownloads(entries, { query: downloadsSearch.value, list: at < 0 ? undefined : lists[at] });
+  const nodes = [];
+  for (const group of DL.groupByDay(shown, Date.now())) {
+    nodes.push(dayHead(group), ...group.entries.map((e) => downloadRow(e, true)));
+  }
+  syncChildren(downloadsGroups, nodes);
+  downloadsEmpty.hidden = shown.length > 0;
+  downloadsEmpty.textContent = entries.length ? t('downloads.noMatch') : t('downloads.none');
+  $('downloads-clear-history').disabled = !entries.some((e) => e.state !== 'progressing');
+}
+
+// The filter's options, rebuilt only when their texts change (an open
+// select would close).
+function syncFilterOptions(lists) {
+  const labels = [t('downloads.allLists'), ...lists.map(listLabel)];
+  const current = [...downloadsFilter.options].map((o) => o.textContent);
+  if (current.length === labels.length && current.every((l, i) => l === labels[i])) return;
+  downloadsFilter.replaceChildren(...labels.map((label, i) => new Option(label, i === 0 ? '' : String(i - 1))));
+}
+
+downloadsSearch.oninput = renderDownloadsPage;
+downloadsFilter.onchange = renderDownloadsPage;
+
+async function clearDownloadHistory(hint) {
+  const ok = await openDialog({ message: t('downloads.clearHistoryConfirm'), okLabel: t('downloads.clearHistory'), danger: true });
+  if (!ok) return;
+  const done = await window.overlay.clearDownloadHistory();
+  if (hint) {
+    hint.textContent = t(done ? 'settings.downloadsCleared' : 'settings.downloadsClearError');
+    hint.classList.toggle('err', !done);
+  }
+}
+$('downloads-clear-history').onclick = () => clearDownloadHistory(null);
+$('downloads-history-clear').onclick = () => clearDownloadHistory($('downloads-hint'));
+$('downloads-history-show').onclick = () => activate(DOWNLOADS);
+
+// The folder the save dialog of a download opens in (settings.downloadDir,
+// '' = the system's Downloads folder, `downloadDirDefault`): chosen in the
+// system's dialog by main.js, back to the default with Reset.
+let downloadDirSetting = '', downloadDirDefault = '';
+const downloadDirEl = $('download-dir');
+
+function renderDownloadDir() {
+  downloadDirEl.textContent = downloadDirSetting || t('settings.downloadDirDefault', { path: downloadDirDefault });
+  downloadDirEl.title = downloadDirSetting || downloadDirDefault;
+  $('download-dir-reset').disabled = !downloadDirSetting;
+}
+// Which downloads go through the save dialog (settings.downloadConfirm,
+// see asksWhereToSave in downloads.js).
+const downloadConfirmSelect = $('opt-download-confirm');
+function initDownloadConfirm(value) {
+  downloadConfirmSelect.value = value;
+  downloadConfirmSelect.onchange = () => window.overlay.setSetting('downloadConfirm', downloadConfirmSelect.value);
+}
+
+function initDownloadDir(value, defaultDir) {
+  downloadDirSetting = value;
+  downloadDirDefault = defaultDir;
+  renderDownloadDir();
+}
+$('download-dir-change').onclick = async () => {
+  const dir = await window.overlay.chooseDownloadDir();
+  if (!dir) return;
+  downloadDirSetting = dir;
+  renderDownloadDir();
+};
+$('download-dir-reset').onclick = () => {
+  downloadDirSetting = '';
+  window.overlay.setSetting('downloadDir', '');
+  renderDownloadDir();
+};
+
+// Ctrl+J (Cmd+Shift+J on macOS) as in the browsers; from a site's page it
+// comes from main.js (the page does not get its keys).
+function openDownloadsPage() {
+  if (!closeDialog && !capturing) activate(DOWNLOADS);
+}
+document.addEventListener('keydown', (e) => {
+  if (e.altKey || e.key.toLowerCase() !== 'j') return;
+  const keys = window.overlay.isMac ? e.metaKey && e.shiftKey && !e.ctrlKey : e.ctrlKey && !e.metaKey && !e.shiftKey;
+  if (!keys) return;
+  e.preventDefault();
+  openDownloadsPage();
+});
+window.overlay.onDownloadsPage(openDownloadsPage);
 
 // ---------- new versions ----------
 //
@@ -2718,6 +3040,8 @@ languageSelect.onchange = async () => {
   renderUpdate();
   showUnloadAfter();
   renderHistoryDays();
+  renderDownloads();
+  renderDownloadDir();
   if (!capturing) showShortcut(currentShortcut);
 };
 
@@ -2745,6 +3069,9 @@ languageSelect.onchange = async () => {
   initSearch(state.settings);
   initFixedTabs(state.settings.fixedTabs);
   initHistory(state.historyDays, state.settings.historyDays);
+  setDownloads(state.downloads);
+  initDownloadDir(state.settings.downloadDir, state.downloadsDefaultDir);
+  initDownloadConfirm(state.settings.downloadConfirm);
   $('app-version').textContent = t('home.version', { version: state.version });
   $('about-version').textContent = t('home.version', { version: state.version });
   about = state.about;

@@ -2,6 +2,8 @@
 // Used by main.js; the page has the names of the accents and search
 // engines with their colors and addresses (index.js, index.css).
 
+const path = require('path');
+
 // Key -> default.
 const DEFAULT_SETTINGS = {
   hideOnBlur: false,    // hide the overlay when it loses focus
@@ -15,6 +17,9 @@ const DEFAULT_SETTINGS = {
   searchCustom: '',     // address of the 'custom' search engine, with %s in place of the text; '' = none
   fixedTabs: 'labels',  // fixed tabs (Home, Browse, Settings): 'labels' (icon and name) or 'icons' (icon only)
   historyDays: 90,      // days the browsing history is kept (history.js), one of HISTORY_DAYS
+  downloadConfirm: 'runnable', // which downloads go through the save dialog: 'all', 'runnable' (programs and scripts), 'none'
+  downloadDir: '',      // folder the save dialog of a download opens in: an absolute path, '' = the system's Downloads folder
+  keepDownloads: true,  // keep the download history in downloads.json (downloads.js); off: only for the session
   checkUpdates: true,   // look for a newer version on GitHub (see 'new versions' in main.js); not in the Store version
   verboseLog: false,   // overlay.log: also what happens (shows, focus...), not only errors and crashes
 };
@@ -43,6 +48,8 @@ function isValidSetting(key, value, isLanguage = () => true) {
   if (key === 'searchEngine') return SEARCH_ENGINES.includes(value);
   if (key === 'searchCustom') return value === '' || (value.includes('%s') && isHttpUrl(value.replaceAll('%s', 'x')));
   if (key === 'historyDays') return HISTORY_DAYS.includes(value);
+  if (key === 'downloadConfirm') return ['all', 'runnable', 'none'].includes(value);
+  if (key === 'downloadDir') return value === '' || (value.length <= 4096 && !value.includes('\0') && path.isAbsolute(value));
   if (key === 'unloadAfter') {
     return Number.isInteger(value) && value >= UNLOAD_RANGE.min && value <= UNLOAD_RANGE.max;
   }

@@ -13,6 +13,7 @@ const PAGE_FILES = new Map([
   ['index.js', 'text/javascript; charset=utf-8'],
   ['urls.js', 'text/javascript; charset=utf-8'],
   ['accelerator.js', 'text/javascript; charset=utf-8'],
+  ['downloads.js', 'text/javascript; charset=utf-8'],
   ['assets/logo.png', 'image/png'],
 ]);
 

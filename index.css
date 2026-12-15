@@ -344,5 +344,57 @@ input[type=range] { width: 220px; padding: 0; border: none; background: none; }
 #accents button:hover { background: var(--swatch); border-color: #666; }
 #accents button[aria-checked=true] { border-color: #eee; }
 
+/* Downloads button, left of the Settings: the icon in a ring that fills
+   with the progress of the downloads in progress (turning while their size
+   is not known) */
+#downloads-btn { position: relative; display: flex; align-items: center; justify-content: center; width: 32px; padding: 0; }
+#downloads-btn .icon { width: 16px; height: 16px; fill: currentColor; }
+#downloads-btn .ring { position: absolute; inset: 1px 4px; width: 24px; height: 24px; transform: rotate(-90deg); fill: none; stroke-width: 3; visibility: hidden; }
+#downloads-btn.progressing { color: var(--accent-text); }
+#downloads-btn.progressing .ring { visibility: visible; }
+#downloads-btn .ring .track { stroke: #333; }
+#downloads-ring { stroke: var(--accent); stroke-linecap: round; transition: stroke-dasharray 0.2s; }
+#downloads-btn.indeterminate .ring { animation: dl-spin 1s linear infinite; }
+#downloads-btn.active { background: #2a2a2a; color: #fff; }
+@keyframes dl-spin { from { transform: rotate(-90deg); } to { transform: rotate(270deg); } }
+/* Its panel, below it: the downloads of the session */
+#downloads-panel { position: fixed; z-index: 60; width: min(380px, calc(100vw - 12px)); padding: 6px; background: #1c1c1c; border: 1px solid #444; border-radius: 6px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5); -webkit-app-region: no-drag; }
+#downloads-panel-list { max-height: min(420px, calc(100vh - 120px)); overflow-y: auto; }
+#downloads-panel .buttons { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; padding-top: 6px; border-top: 1px solid #333; }
+#downloads-panel .buttons button { font-size: 13px; }
+.dl-empty { padding: 10px; color: #999; font-size: 13px; }
+/* A download (panel and history page): name, size or progress and state,
+   its buttons */
+.dl { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 4px; }
+.dl:hover { background: #222; }
+.dl-info { flex: 1; min-width: 0; }
+.dl-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dl-meta { margin-top: 2px; font-size: 12px; color: #999; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dl.cancelled .dl-name, .dl.failed .dl-name, .dl.missing .dl-name { color: #999; text-decoration: line-through; }
+.dl.failed .dl-meta, .dl.missing .dl-meta { color: #d88; }
+.dl-progress { height: 3px; margin-top: 5px; background: #333; border-radius: 2px; overflow: hidden; }
+.dl-progress > div { height: 100%; background: var(--accent); transition: width 0.2s; }
+.dl-progress.indeterminate > div { width: 30% !important; animation: dl-slide 1.2s ease-in-out infinite; }
+@keyframes dl-slide { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
+.dl-actions { flex: none; display: flex; align-items: center; gap: 6px; }
+.dl-actions button { font-size: 12px; padding: 2px 8px; }
+/* Buttons with an icon only, their text in the tooltip: Show in folder
+   (Material Icons "folder_open"), Remove from history ("close") */
+.dl-actions .dl-icon { display: flex; align-items: center; justify-content: center; width: 26px; height: 24px; padding: 0; }
+.dl-actions .dl-icon .icon { width: 16px; height: 16px; fill: currentColor; }
+.dl-actions .dl-remove { background: none; border: none; color: #888; }
+.dl-actions .dl-remove:hover { background: #3a3a3a; color: #fff; }
+/* Download history page, like the Settings */
+#downloads-page > * { max-width: 720px; margin-inline: auto; }
+#downloads-tools { display: flex; gap: 8px; margin-bottom: 8px; }
+#downloads-search { flex: 1; min-width: 0; }
+#downloads-filter { flex: 0 1 220px; min-width: 0; }
+#downloads-groups .dl-day { margin: 24px 0 6px; font-size: 13px; }
+#downloads-groups .dl-day:first-child { margin-top: 16px; }
+#downloads-empty { color: #999; }
+#downloads-setting, #keep-downloads-setting, #download-confirm-setting { margin-top: 14px; }
+/* The download folder: its path, cut with an ellipsis (whole in the tooltip) */
+#download-dir { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: #bbb; }
+
 #views { flex: 1; display: flex; }
 #views webview { flex: 1; }

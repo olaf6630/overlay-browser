@@ -91,6 +91,10 @@ The **Bookmarks** page shows the list in use first, then the other ones (click a
 - Sign-in windows, such as "Sign in with Google", open in a window over Overlay Browser.
 - The **…** menu, next to the address, has the page zoom (**−**, **+**, click the percentage to return to 100%; also **Ctrl++**, **Ctrl+-** and **Ctrl+0**, with **⌘** on macOS) and **Delete cookies** for the site, to sign out or start over on it.
 
+### Downloads
+
+When a site downloads a file, Overlay Browser asks where to save it, or saves it in the download folder: by default it asks only for programs and scripts, and in the Settings you can choose to be asked for every file or never. Then the **Downloads** button appears in the tab bar, with the progress of the downloads in progress around its icon: click it for the downloads of the session, to cancel them, show them in their folder or open them (programs and scripts are only shown in their folder). **Show all downloads**, or **Ctrl+J** (**Cmd+Shift+J** on macOS), opens the download history, by day, with a search and a filter by list.
+
 ### Import and export
 
 The *Import and export* section at the end of the **Bookmarks** page imports and exports bookmarks:
@@ -108,6 +112,7 @@ Open the **Settings** tab (or *Settings* from the icon menu).
 - **Language**: the app uses the system language if it is available (English, French, German, Italian, Portuguese, Russian, Spanish), otherwise English; you can choose another one here.
 - **Memory**: after how long the memory of unused pages is freed, and the memory used by Overlay Browser and by each page, with buttons to free it.
 - **History**: how long the pages you visit in the tabs are kept on your computer (7, 30, 90 or 365 days; 90 by default), and *Clear history*.
+- **Downloads**: which files ask where to save (every file, only programs and scripts, or none); the folder where downloads are saved (the system's Downloads folder by default); keep the download history (on by default), show it, clear it.
 - **Diagnostics**: the detailed log, useful to report a problem. The log never contains the addresses or anything about your browsing.
 
 Changes apply immediately.
@@ -126,7 +131,7 @@ Lists, bookmarks, settings and window position are saved in:
 ~/Library/Application Support/overlay-browser/prefs.json   (macOS)
 ```
 
-The same folder holds the browsing history, `history.json`, the log, `overlay.log`, and the browsing data (cookies, cache). To start from scratch, close the app and delete the folder.
+The same folder holds the browsing history, `history.json`, the download history, `downloads.json`, the log, `overlay.log`, and the browsing data (cookies, cache). To start from scratch, close the app and delete the folder.
 
 The version installed from the **Microsoft Store** keeps its data in its own package folder instead, where Windows redirects `%APPDATA%`:
 

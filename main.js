@@ -11,7 +11,8 @@ const { contextMenuItems, tabMenuItems } = require('./context-menu');
 const { isLocalUrl, popupTitle } = require('./urls');
 const { userDataDir, seedDevData } = require('./data-dir');
 const { permissionDecision, permissionGranted, linkScheme, requestingHost } = require('./permissions');
-const { shownFileName, isRunnableFile } = require('./downloads');
+const downloadsLib = require('./downloads');
+const { shownFileName, isRunnableFile } = downloadsLib;
 const { PAGE_SCHEME, PAGE_URL, pageFile } = require('./overlay-page');
 const { matchLanguage } = require('./languages');
 const crypto = require('crypto');
@@ -103,6 +104,8 @@ if (DEV_TOOLS) {
     }
   }
   app.setPath('userData', dir);
+  // The tests never save into the user's Downloads folder.
+  if (TEST_DIR) app.setPath('downloads', path.join(TEST_DIR, 'downloads'));
 }
 
 // Same user agent as Chrome: without the app and Electron versions that
@@ -720,7 +723,8 @@ function writeLog(msg) {
 }
 // Settings that are addresses (start page, custom search engine) are
 // written only as set or empty.
-const ADDRESS_SETTINGS = new Set(['browseStart', 'searchCustom']);
+// Also the download folder: its path can have the user's name.
+const ADDRESS_SETTINGS = new Set(['browseStart', 'searchCustom', 'downloadDir']);
 const settingForLog = (key, value) => (ADDRESS_SETTINGS.has(key) ? (value ? 'set' : 'empty') : JSON.stringify(value));
 function settingsForLog() {
   const sites = prefs.lists.reduce((n, l) => n + (Array.isArray(l.sites) ? l.sites.length : 0), 0);
@@ -923,10 +927,24 @@ function handleWindowOpen(contents) {
   });
 }
 
+// The download history page: Ctrl+J, Cmd+Shift+J on macOS, as in the
+// browsers (the overlay page has the same keys, see index.js).
+function isDownloadsShortcut(input) {
+  if (input.alt || input.key?.toLowerCase() !== 'j') return false;
+  return process.platform === 'darwin'
+    ? input.meta && input.shift && !input.control
+    : input.control && !input.meta && !input.shift;
+}
+
 app.on('web-contents-created', (_e, contents) => {
   if (contents.getType() !== 'webview') return;
   // Guest pages receive their keyboard events separately from the overlay.
   contents.on('before-input-event', (event, input) => {
+    if (input.type === 'keyDown' && isDownloadsShortcut(input)) {
+      event.preventDefault();
+      contents.hostWebContents?.send('downloads:page');
+      return;
+    }
     const modifier = (input.control && !input.meta) ||
       (process.platform === 'darwin' && input.meta && !input.control);
     if (input.type !== 'keyDown' || input.alt || !modifier) return;
@@ -1152,20 +1170,51 @@ async function confirmExternalLink(contents, details) {
 
 // ---------- downloads ----------
 //
-// A file a site page downloads is saved only after the user confirms it,
-// in a confirmation of the app showing the site and the file's name (with a
-// warning for programs and scripts, downloads.js), then chooses where. Both
-// are the app's dialogs (withDialog: the overlay does not hide on blur
-// while they are open). Electron wants the file's path at once: the
-// download starts paused into downloadParts(), goes on once the user has
-// chosen, and the file moves there when complete. One confirmation at a
-// time, none while the overlay is hidden: the others are denied.
+// What a site page downloads is saved where the user says, depending on
+// settings.downloadConfirm (asksWhereToSave, downloads.js): every file, or
+// only the programs and scripts (isRunnableFile), go through the system's
+// save dialog, its title naming the site; the others are saved in the
+// download folder (downloadDir) without asking, with a name of their own if
+// one is taken ("map (1).zip"). The dialog is opened with withDialog: the
+// overlay does not hide on blur while it is open. Electron wants the file's
+// path at once: the download starts paused into downloadParts(), goes on
+// once the path is known, and the file moves there when complete. None
+// while the overlay is hidden (the user cannot have asked for it), and one
+// save dialog at a time: the others are denied.
 const downloadParts = () => path.join(app.getPath('userData'), 'download-parts');
 let downloadConfirmOpen = false;
+const pendingTargets = new Set();   // paths of the downloads saved without asking, until complete
 
-async function askDownload(item, contents) {
-  if (downloadConfirmOpen || !win.isVisible()) {
-    log('download: denied (overlay hidden or confirmation already open)');
+// A free path for `name` in the download folder: neither an existing file
+// nor one of a download still in progress.
+function freeDownloadPath(name) {
+  const dir = downloadDir();
+  for (let n = 0; ; n++) {
+    const target = path.join(dir, downloadsLib.numberedName(name, n));
+    if (!pendingTargets.has(target) && !fs.existsSync(target)) return target;
+  }
+}
+
+// Where the download goes, null if it does not happen.
+async function downloadTarget(item, contents) {
+  if (!win.isVisible()) {
+    log('download: denied (overlay hidden)');
+    return null;
+  }
+  if (!downloadsLib.asksWhereToSave(prefs.settings.downloadConfirm, item.getFilename())) {
+    try {
+      fs.mkdirSync(downloadDir(), { recursive: true });
+      const target = freeDownloadPath(downloadsLib.savedFileName(item.getFilename()));
+      pendingTargets.add(target);
+      log('download: saved without asking');
+      return target;
+    } catch (err) {
+      logError(`download: ERROR with the download folder (${err?.code || 'unknown'})`);
+      return null;
+    }
+  }
+  if (downloadConfirmOpen) {
+    log('download: denied (save dialog already open)');
     return null;
   }
   downloadConfirmOpen = true;
@@ -1173,36 +1222,35 @@ async function askDownload(item, contents) {
     const host = contents?.hostWebContents || contents;
     const parent = (host && !host.isDestroyed() && BrowserWindow.fromWebContents(host)) || win;
     const site = requestingHost(contents && !contents.isDestroyed() ? contents.getURL() : item.getURL());
-    const file = shownFileName(item.getFilename());
-    return await withDialog(async () => {
-      const { response } = await dialog.showMessageBox(parent, {
-        type: isRunnableFile(item.getFilename()) ? 'warning' : 'question',
-        buttons: [t('download.save'), t('download.cancel')],
-        defaultId: 1,
-        cancelId: 1,
-        noLink: true,
-        message: site ? t('download.message', { site, file }) : t('download.messageNoSite', { file }),
-        detail: t(isRunnableFile(item.getFilename()) ? 'download.detailRunnable' : 'download.detail'),
-      });
-      if (response !== 0) {
-        log('download: cancelled');
-        return null;
-      }
-      const { canceled, filePath } = await dialog.showSaveDialog(parent, {
-        defaultPath: path.join(app.getPath('downloads'), file),
-      });
-      if (canceled || !filePath) {
-        log('download: cancelled in the save dialog');
-        return null;
-      }
-      return filePath;
-    });
+    const title = site ? t('download.saveTitle', { site }) : t('download.saveTitleNoSite');
+    const { canceled, filePath } = await withDialog(() => dialog.showSaveDialog(parent, {
+      title,
+      message: title,   // macOS shows this one, not the title
+      defaultPath: path.join(downloadDir(), shownFileName(item.getFilename())),
+    }));
+    if (canceled || !filePath) {
+      log('download: cancelled in the save dialog');
+      return null;
+    }
+    return filePath;
   } catch (err) {
-    logError(`download: ERROR in the confirmation: ${err?.stack || err}`);
+    logError(`download: ERROR in the save dialog: ${err?.stack || err}`);
     return null;
   } finally {
     downloadConfirmOpen = false;
   }
+}
+
+// The download folder, where the save dialog opens and the files saved
+// without asking go: the one chosen in the Settings
+// (settings.downloadDir) if it still exists, otherwise the system's
+// Downloads folder.
+function downloadDir() {
+  const dir = prefs.settings.downloadDir;
+  if (dir) {
+    try { if (fs.statSync(dir).isDirectory()) return dir; } catch { /* no longer there */ }
+  }
+  return app.getPath('downloads');
 }
 
 async function moveFile(from, to) {
@@ -1215,6 +1263,109 @@ async function moveFile(from, to) {
   }
 }
 
+// The downloads the user confirmed, shown by the page: the button in the tab
+// bar with their progress, its panel (those of the session) and the
+// download history page (all those kept). Kept in userData/downloads.json
+// (downloads.js), a file of its own like the browsing history, unless
+// settings.keepDownloads is off: then only in memory, for the session.
+// Saved at every change but the progress (and at quit), through a
+// temporary file. The page gets them without their path ('downloads:changed'),
+// and acts on them by id. The log never has their names, sites or lists.
+const downloadsPath = () => path.join(app.getPath('userData'), 'downloads.json');
+let downloadEntries = [];        // all those known, the most recent first
+const panelIds = new Set();      // those of the panel: started in this session, until "Clear list"
+const downloadItems = new Map(); // id -> DownloadItem, while in progress
+let downloadsSendTimer = null;
+const DOWNLOADS_SEND_DELAY = 250;   // progress sent at most this often
+
+const downloadLimits = () => ({ now: Date.now() });
+
+function loadDownloadsFile() {
+  if (!prefs.settings.keepDownloads) return;
+  let data = null;
+  try {
+    data = JSON.parse(fs.readFileSync(downloadsPath(), 'utf8'));
+  } catch (err) {
+    if (err?.code !== 'ENOENT') logError(`downloads: cannot read the file, starting empty: ${historyError(err)}`);
+  }
+  downloadEntries = downloadsLib.loadDownloads(data, downloadLimits());
+}
+
+function saveDownloads() {
+  downloadEntries = downloadsLib.pruneDownloads(downloadEntries, downloadLimits());
+  if (!prefs.settings.keepDownloads) return true;
+  try {
+    fs.mkdirSync(path.dirname(downloadsPath()), { recursive: true });
+    const tmp = downloadsPath() + '.tmp';
+    fs.writeFileSync(tmp, JSON.stringify(downloadsLib.downloadsFile(downloadEntries)));
+    fs.renameSync(tmp, downloadsPath());
+    return true;
+  } catch (err) {
+    logError(`downloads: ERROR cannot save: ${historyError(err)}`);
+    return false;
+  }
+}
+
+// What the page gets: everything but the path.
+const downloadView = ({ path: file, ...e }) => ({ ...e, runnable: isRunnableFile(file) });
+const downloadsState = () => ({
+  entries: downloadEntries.map(downloadView),
+  panel: downloadsLib.panelEntries(downloadEntries, panelIds).map((e) => e.id),
+});
+
+function sendDownloads() {
+  clearTimeout(downloadsSendTimer);
+  downloadsSendTimer = null;
+  if (win && !win.isDestroyed()) win.webContents.send('downloads:changed', downloadsState());
+}
+function scheduleDownloadsSend() {
+  if (!downloadsSendTimer) downloadsSendTimer = setTimeout(sendDownloads, DOWNLOADS_SEND_DELAY);
+}
+function downloadsChanged() {
+  saveDownloads();
+  sendDownloads();
+}
+
+const findDownload = (id) => downloadEntries.find((e) => e.id === id);
+
+// A download whose path is known (chosen in the save dialog or not): shown at once, in progress. The page is
+// asked which list it comes from ('downloads:whichList', answered with
+// 'downloads:list'): the list of the site's tab, the list in use for the
+// Browse tab and the popups.
+function addDownload(item, target, site, contents) {
+  const entry = {
+    id: crypto.randomUUID(),
+    name: shownFileName(path.basename(target)),
+    path: target,
+    size: item.getTotalBytes(),
+    received: item.getReceivedBytes(),
+    time: Date.now(),
+    state: 'progressing',
+    site,
+  };
+  downloadEntries.unshift(entry);
+  panelIds.add(entry.id);
+  downloadItems.set(entry.id, item);
+  item.on('updated', () => {
+    entry.received = item.getReceivedBytes();
+    entry.size = item.getTotalBytes();
+    scheduleDownloadsSend();
+  });
+  win.webContents.send('downloads:whichList', entry.id, contents && !contents.isDestroyed() ? contents.id : null);
+  sendDownloads();
+  return entry;
+}
+
+// The download has ended: `state` 'completed' (the file is in its place),
+// 'cancelled' or 'failed'.
+function endDownload(entry, state, size) {
+  downloadItems.delete(entry.id);
+  entry.state = state;
+  delete entry.received;
+  if (state === 'completed') entry.size = size;
+  downloadsChanged();
+}
+
 function setupDownloads() {
   fs.rmSync(downloadParts(), { recursive: true, force: true }); // left by a previous run
   session.defaultSession.on('will-download', (_event, item, contents) => {
@@ -1222,29 +1373,72 @@ function setupDownloads() {
     fs.mkdirSync(downloadParts(), { recursive: true });
     item.setSavePath(part);
     item.pause();
+    const site = requestingHost(contents && !contents.isDestroyed() ? contents.getURL() : item.getURL());
     let decided = false;
-    let target = null;
+    let entry = null;
     let state = null;
     const settle = () => {
       if (!decided || state === null) return;
-      if (target && state === 'completed') {
-        moveFile(part, target).then(
-          () => log('download: saved'),
-          (err) => logError(`download: ERROR saving the file (${err?.code || 'unknown'})`));
+      const reserved = entry && pendingTargets.delete(entry.path);
+      if (entry && state === 'completed') {
+        const size = item.getReceivedBytes();
+        // Saved without asking: a file that took its name meanwhile is not replaced.
+        if (reserved && fs.existsSync(entry.path)) {
+          entry.path = freeDownloadPath(path.basename(entry.path));
+          entry.name = shownFileName(path.basename(entry.path));
+        }
+        moveFile(part, entry.path).then(
+          () => { log('download: saved'); endDownload(entry, 'completed', size); },
+          (err) => {
+            logError(`download: ERROR saving the file (${err?.code || 'unknown'})`);
+            fs.rm(part, { force: true }, () => {});
+            endDownload(entry, 'failed');
+          });
         return;
       }
       fs.rm(part, { force: true }, () => {});
-      if (target) log(`download: failed (${state})`);
+      if (entry) {
+        log(`download: failed (${state})`);
+        endDownload(entry, state === 'cancelled' ? 'cancelled' : 'failed');
+      }
     };
     item.once('done', (_e, s) => { state = s; settle(); });
-    askDownload(item, contents).then((chosen) => {
+    downloadTarget(item, contents).then((chosen) => {
       decided = true;
-      target = chosen;
+      if (chosen && state === null) entry = addDownload(item, chosen, site, contents);
+      else if (chosen) pendingTargets.delete(chosen);
       if (!chosen) item.cancel();
       else if (item.isPaused()) item.resume();
       settle();
     });
   });
+}
+
+// The file manager on a download, or the file opened by its application,
+// then the overlay hides: it is always on top and would cover them. Returns
+// false if the file is no longer there (then it is marked missing). Not in
+// test mode: the file is recorded in overlayTest.shownInFolder or
+// overlayTest.openedFiles.
+async function downloadFileAction(id, open) {
+  const entry = findDownload(id);
+  if (!entry || entry.state !== 'completed') return false;
+  if (open && isRunnableFile(entry.path)) return false;   // only "Show in folder" for those
+  const exists = await fs.promises.access(entry.path).then(() => true, () => false);
+  if (!exists) {
+    entry.missing = true;
+    sendDownloads();
+    return false;
+  }
+  if (TEST_DIR) {
+    global.overlayTest[open ? 'openedFiles' : 'shownInFolder'].push(entry.path);
+  } else if (open) {
+    const error = await shell.openPath(entry.path);
+    if (error) { logError('downloads: ERROR opening a file'); return false; }
+  } else {
+    shell.showItemInFolder(entry.path);
+  }
+  if (win.isVisible()) hideWindow(open ? 'download opened' : 'download shown in folder', { giveFocusBack: false });
+  return true;
 }
 
 function setupPermissions() {
@@ -1321,13 +1515,20 @@ handle('state:load', () => ({
   },
   unloadRange: UNLOAD_RANGE,
   historyDays: HISTORY_DAYS,   // choices of settings.historyDays
+  downloads: downloadsState(),
+  downloadsDefaultDir: app.getPath('downloads'),   // shown while settings.downloadDir is ''
   version: app.getVersion(),   // shown at the top of the Home and in the About dialog
   about: aboutInfo(),          // versions and system, shown in the About dialog
   updates: UPDATES_ENABLED,    // false: no check for new versions, the option is hidden
   update: updateState(),       // newer version to tell about, or null
 }));
 handle('tab:menu', (_e, tab) => showTabMenu(tab));
-handle('settings:set', (_e, key, value) => setSetting(key, value));
+// The download folder only back to the default: another one is chosen in
+// the system's dialog ('downloads:chooseDir').
+handle('settings:set', (_e, key, value) => {
+  if (key === 'downloadDir' && value !== '') return;
+  setSetting(key, value);
+});
 // From the page (settings:set) or the tray menu (hideOnBlur).
 function setSetting(key, value) {
   if (!isValidSetting(key, value, isLanguageSetting)) return;
@@ -1345,6 +1546,19 @@ function setSetting(key, value) {
   if (key === 'checkUpdates') { if (value) checkForUpdate(); else setAvailableUpdate(null); }
   if (key === 'hideOnBlur') updateTray();
   if (key === 'historyDays') saveHistory();   // the older visits are dropped at once
+  if (key === 'keepDownloads') keepDownloadsChanged(value);
+}
+// Download history turned off: the file is deleted, and only the downloads
+// of the panel are kept, for the session; on: what there is gets saved.
+function keepDownloadsChanged(keep) {
+  if (keep) { saveDownloads(); return; }
+  downloadEntries = downloadEntries.filter((e) => e.state === 'progressing' || panelIds.has(e.id));
+  try {
+    fs.rmSync(downloadsPath(), { force: true });
+  } catch (err) {
+    logError(`downloads: ERROR cannot delete the file: ${historyError(err)}`);
+  }
+  sendDownloads();
 }
 // Memory used by the app, process by process (measured by the platform
 // module, see memoryUsage in platform/index.js). For each process: its type
@@ -1595,6 +1809,65 @@ handle('history:clear', () => {
   log(`history: cleared (${count} entries)`);
   return saved;
 });
+// ---------- downloads: the page's requests (see 'downloads') ----------
+handle('downloads:get', () => downloadsState());
+// "Change" of the download folder in the Settings: the system's folder
+// dialog; returns the folder chosen, null if cancelled. The page cannot set
+// another folder itself (see 'settings:set').
+handle('downloads:chooseDir', async () => {
+  const result = await withDialog(() => dialog.showOpenDialog(win, {
+    defaultPath: downloadDir(),
+    properties: ['openDirectory', 'createDirectory'],
+  }));
+  if (result.canceled || !result.filePaths?.[0]) return null;
+  setSetting('downloadDir', result.filePaths[0]);
+  return prefs.settings.downloadDir === result.filePaths[0] ? result.filePaths[0] : null;
+});
+// The list a download comes from, asked with 'downloads:whichList'.
+on('downloads:list', (_e, id, list) => {
+  const entry = findDownload(id);
+  const match = downloadsLib.listMatch(list);
+  if (!entry || entry.list !== undefined || match === undefined) return;
+  entry.list = match;
+  downloadsChanged();
+});
+// Which finished downloads no longer have their file (panel or history
+// page opened): marked `missing`, in memory only.
+handle('downloads:check', async () => {
+  await Promise.all(downloadEntries.filter((e) => e.state === 'completed').map(async (e) => {
+    e.missing = !(await fs.promises.access(e.path).then(() => true, () => false));
+  }));
+  sendDownloads();
+});
+handle('downloads:cancel', (_e, id) => { downloadItems.get(id)?.cancel(); });
+handle('downloads:show', (_e, id) => downloadFileAction(id, false));
+handle('downloads:open', (_e, id) => downloadFileAction(id, true));
+// Remove from the history: never the file.
+handle('downloads:remove', (_e, id) => {
+  const entry = findDownload(id);
+  if (!entry || entry.state === 'progressing') return;
+  downloadEntries = downloadEntries.filter((e) => e !== entry);
+  panelIds.delete(id);
+  downloadsChanged();
+});
+// "Clear list" in the panel: empties the panel, the history stays (without
+// history, what the panel had is forgotten). Those in progress stay.
+handle('downloads:clearList', () => {
+  for (const id of [...panelIds]) if (findDownload(id)?.state !== 'progressing') panelIds.delete(id);
+  if (!prefs.settings.keepDownloads) {
+    downloadEntries = downloadEntries.filter((e) => e.state === 'progressing' || panelIds.has(e.id));
+  }
+  downloadsChanged();
+});
+// "Clear history": all the finished downloads, in the panel too; the files stay.
+handle('downloads:clearHistory', () => {
+  downloadEntries = downloadEntries.filter((e) => e.state === 'progressing');
+  for (const id of [...panelIds]) if (!findDownload(id)) panelIds.delete(id);
+  const saved = saveDownloads();
+  sendDownloads();
+  log('downloads: history cleared');
+  return saved;
+});
 handle('site:title', (_e, url) => fetchTitle(url));
 handle('site:icon', (_e, url) => fetchIcon(url));
 
@@ -1832,6 +2105,7 @@ function start() {
   setupOverlayPage();
   log('verbose log on');   // with the verbose log, the session line is written at startup
   loadHistoryFile();
+  loadDownloadsFile();
 
   win = new BrowserWindow({
     ...initialBounds(),
@@ -1886,6 +2160,7 @@ app.on('before-quit', () => log('quit'));
 
 app.on('will-quit', () => {
   if (historySaveTimer) saveHistory();
+  if (downloadItems.size) saveDownloads();   // those in progress are kept as failed
   globalShortcut.unregisterAll();
   try { uiohook?.uIOhook.stop(); } catch { /* already stopped */ }
 });
@@ -1900,12 +2175,15 @@ if (TEST_DIR) {
     show: () => showWindow('test'),
     hide: () => hideWindow('test'),
     openedInBrowser: [],   // addresses, see openInSystemBrowser
-    shownInFolder: [],     // files, see 'log:show'
+    shownInFolder: [],     // files, see 'log:show' and downloadFileAction
+    openedFiles: [],       // files, see downloadFileAction
     platform,              // to replace what depends on the real focus
     prefs: () => prefs,
     history: () => historyEntries,
     // Writes history.json now instead of after the delay.
     saveHistory: () => saveHistory(),
+    // The downloads as kept by main.js (with their path).
+    downloads: () => downloadEntries,
     // The keyboard hook's state (the hook itself is not started in tests).
     hook: () => ({ available: !!uiohook, suspended: hookSuspended, combo: hookCombo }),
     // A message to the page, as main.js sends it.

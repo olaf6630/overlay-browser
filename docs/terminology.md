@@ -35,6 +35,7 @@ The terms the UI uses for the app's entities, in every supported language. The t
 | Address bar | The bar below the tabs, with the address field and the buttons of the page (back, forward, reload, add to bookmarks, more). | address bar | barra dell'indirizzo | barre d'adresse | Adressleiste | barra de direcciones | barra de endereço | адресная строка | 地址栏 |
 | Browsing | Using the web in general: what the diagnostic log never records. Only in this meaning. | browsing | navigazione | navigation | Surfverhalten | navegación | navegação | просмотр страниц | 浏览 |
 | History | The pages visited in the tabs, kept on the computer for the chosen number of days (Settings, History section). | history | cronologia | historique | Verlauf | historial | histórico | история | 历史记录 |
+| Download | A file downloaded from a site, after the confirmation: the Downloads button and its panel, the download history page and its Settings section. The download history is not the History (the pages visited). | download | download | téléchargement | Download | descarga | download | загрузка | 下载 |
 | Start page | The page a tab starts from, and goes back to with its button: the bookmark's address for a bookmark's tab, the page chosen in the Settings (if any) for the Browse tab. Named after its tab only where the tab is not in sight (the Settings). | start page | pagina iniziale | page d'accueil | Startseite | página de inicio | página inicial | начальная страница | 起始页 |
 
 ## Actions
