@@ -5,6 +5,7 @@ const platform = require('./platform');
 const bookmarks = require('./bookmarks');
 const { OPACITY_RANGE, UNLOAD_RANGE, HISTORY_DAYS, isValidSetting, loadSettings } = require('./settings');
 const history = require('./history');
+const { searchHistory } = require('./suggest');
 const { newestRelease } = require('./versions');
 const { parseAccelerator, acceleratorLabel } = require('./accelerator');
 const { contextMenuItems, tabMenuItems } = require('./context-menu');
@@ -1801,6 +1802,12 @@ on('history:visit', (_e, visit) => {
 on('history:title', (_e, url, title) => {
   if (history.updateTitle(historyEntries, url, title)) scheduleHistorySave();
 });
+// Suggestions of the address fields (see 'address suggestions' in
+// index.js): the entries matching the text typed, the best first
+// (suggest.js), as { url, title }. Searched here so that the page does not
+// get the whole history at every key.
+handle('history:suggest', (_e, text) => (typeof text === 'string' && text.length <= 2048
+  ? searchHistory(historyEntries, text) : []));
 // "Clear history" in the Settings: emptied in memory and on disk.
 handle('history:clear', () => {
   const count = historyEntries.length;

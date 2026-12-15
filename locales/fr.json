@@ -53,6 +53,10 @@
   "nav.cookiesRemove": "Supprimer",
   "nav.otherSiteConfirm": "{host} est un autre site : l'ouvrir dans l'onglet Naviguer ? Cet onglet reste sur sa page.",
   "nav.otherSiteOpen": "Ouvrir dans Naviguer",
+  "suggest.list": "Marque-pages — {list}",
+  "suggest.otherLists": "Autres listes",
+  "suggest.history": "Historique",
+  "suggest.switchTab": "Aller à l'onglet",
 
   "browse.empty": "Recherchez ou saisissez une adresse dans la barre ci-dessus.",
   "browse.example": "Essayez par exemple :",

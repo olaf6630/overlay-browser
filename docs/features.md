@@ -2,7 +2,7 @@
 
 What each feature does and where it is implemented. The overall structure is in [architecture.md](architecture.md), the OS-dependent parts in [platforms.md](platforms.md), the diagnostic log in [diagnostics.md](diagnostics.md).
 
-Contents: [Window, shortcut and tray](#window-shortcut-and-tray) · [Lists](#lists) · [Bookmarks page](#bookmarks-page) · [Bookmark tabs](#bookmark-tabs) · [Browse tab](#browse-tab) · [Page menu](#page-menu-) · [Site popups and new tabs](#site-popups-and-new-tabs) · [Context menu](#context-menu) · [Permissions and links to other applications](#permissions-and-links-to-other-applications) · [Downloads](#downloads) · [Freeing memory](#freeing-memory) · [Browsing history](#browsing-history) · [Settings page](#settings-page) · [Bookmarks](#bookmarks-import-and-export) · [Ready-made lists](#ready-made-lists) · [Update checks](#update-checks) · [Google login](#google-login-user-agent-and-client-hints)
+Contents: [Window, shortcut and tray](#window-shortcut-and-tray) · [Lists](#lists) · [Bookmarks page](#bookmarks-page) · [Bookmark tabs](#bookmark-tabs) · [Browse tab](#browse-tab) · [Address suggestions](#address-suggestions) · [Page menu](#page-menu-) · [Site popups and new tabs](#site-popups-and-new-tabs) · [Context menu](#context-menu) · [Permissions and links to other applications](#permissions-and-links-to-other-applications) · [Downloads](#downloads) · [Freeing memory](#freeing-memory) · [Browsing history](#browsing-history) · [Settings page](#settings-page) · [Bookmarks](#bookmarks-import-and-export) · [Ready-made lists](#ready-made-lists) · [Update checks](#update-checks) · [Google login](#google-login-user-agent-and-client-hints)
 
 ## Window, shortcut and tray
 
@@ -52,7 +52,7 @@ The fixed tab `HOME` (`#home-btn`, star icon), named Bookmarks in the UI.
 - The site's name follows the title of its page while the page is on the site's address, ignoring query and fragment (`samePage`), e.g. a renamed Google document.
 - Titles of new sites without a name: read by `main.js` from the page's HTML (`site:title`, `fetchTitle`). `fetchTitle` and `fetchIcon` take http(s) addresses only (`net.fetch` would also read local files) and stop reading at their limit (`readBody`: the first 200 KB of a page; an icon over 256 KB is dropped), without downloading the rest. `fetchTitle` uses a session of its own, in memory (`ownFetch`, partition `app-requests`): the site, not open yet, does not get the cookies of the site pages; `fetchIcon` uses the site pages' session, with their cookies, since the page is already open (the favicons of sites behind a bot check or a login still load).
 - Favicon: shown with the same rule (`page-favicon-updated`, `setSiteIcon`), downloaded by `main.js` (`site:icon`, `fetchIcon`: the overlay page is cross-site for the site, so `Cross-Origin-Resource-Policy` or hotlink protection would block an `<img>` there) and kept in the prefs as a data: URL (`site.icon`, its address in `site.iconSrc`), reset when the address changes, taken over by "Add to bookmarks".
-- The address field is editable: an address on the host of the tab's page (`sameHost`: ignoring http/https and `www.`) opens in the tab; one on another host (or a search) opens in the Browse tab after a confirmation, the site's tab keeping its page (`openInSiteTab`).
+- The address field is editable: an address on the host of the tab's page (`sameHost`: ignoring http/https and `www.`) opens in the tab; one on another host (or a search) opens in the Browse tab after a confirmation, the site's tab keeping its page (`openInSiteTab`). It suggests bookmarks and history pages (see [Address suggestions](#address-suggestions)); another bookmark of the current list is offered as its tab.
 - "Add to bookmarks" is also available, but disabled on the tab's own address (see [Browse tab](#browse-tab)).
 
 ### Copying a site to another list
@@ -65,7 +65,7 @@ The fixed tab `HOME` (`#home-btn`, star icon), named Bookmarks in the UI.
 ## Browse tab
 
 - `BROWSE`, right after Bookmarks, one for all lists, always present.
-- Address field, also for searches (`addressOrSearch`: an address when it has a scheme or starts with a host, otherwise a search with `settings.searchEngine`, one of `SEARCH_ENGINES` (names validated in `main.js`, addresses in the page) or `'custom'` with `settings.searchCustom`, an address with `%s`).
+- Address field, also for searches (`addressOrSearch`: an address when it has a scheme or starts with a host, otherwise a search with `settings.searchEngine`, one of `SEARCH_ENGINES` (names validated in `main.js`, addresses in the page) or `'custom'` with `settings.searchCustom`, an address with `%s`). It suggests bookmarks and history pages (see [Address suggestions](#address-suggestions)): a bookmark of the current list is offered as its tab.
 - Start page `settings.browseStart` (field with an "×" that empties it); empty = none: the empty page then shows as an example ("Try for example: …") the name of the current list's application, not for the general list, as a link that searches it with the chosen engine (`renderBrowseSuggest`); the "back to the start page" button then closes the page and shows the empty one again.
 - "Add to bookmarks" (`#nav-pin`, an outlined star, icon only) turns the page, with its history, into a new tab of the current list (after the site's tab, at the end from the Browse tab), `pinPage`. When its page is the address of one of the current list's tabs (`pageMatch`: ignoring http/https, `www.`, the final `/` and the fragment; also after in-page navigations), that tab is highlighted and the button is disabled.
 - The pages it opens in a new tab stay in it.
@@ -79,6 +79,16 @@ The fixed tab `HOME` (`#home-btn`, star icon), named Bookmarks in the UI.
 - Bookmarks page: an address that is already a bookmark of the current list (`pageMatch`) opens its tab; otherwise the user is asked whether to add it to the current list (`openDialog.newTab`, as "Open in new tab"), and the Bookmarks page stays (`dropOnHome`).
 - While a link is dragged over one of these pages, it is highlighted (`.drop-over`).
 - Not handled, as before: drops on the Settings, on the tab bar and the address bar (their draggable areas, `-webkit-app-region: drag`, are not expected to receive drops: checked by hand, see "Manual checks" in [test/README.md](../test/README.md)), on a field of a page (the text is inserted) and dragged files. The default drop, a navigation of the window, is blocked by `main.js` (see [Window, shortcut and tray](#window-shortcut-and-tray)). The site pages are `<webview>`s and get their own drops.
+
+## Address suggestions
+
+- Fields: the address bar (`#nav-url`, bookmark tabs and Browse), the address of the add dialog (`#add-input`) and the Browse start page in the Settings (`#opt-browse-start`), each made a combobox by `attachSuggest` in `index.js`.
+- Sources: the bookmarks of all the lists, the current list first and then the others in their order (`siteCandidates`), and the history (`history:suggest`: `main.js` searches its entries with `searchHistory`, so the page never gets the whole history). No network suggestions, no browser bookmarks.
+- Matching (`suggest.js`): every word typed (case ignored; a single word without its scheme and `www.`) in the name or the address. The best first: a host starting with the text, then words matching the start of a word, then elsewhere; the history by how often and how lately a page was visited (`frecency`). At most 6 bookmarks and 6 history pages; a page already suggested is not repeated (`pageKey`, as `pageMatch`).
+- Dropdown (`#suggest`, one for all the fields, `position: fixed` under the field, above the pages and the dialogs): grouped as "Bookmarks — <list>", "Other lists" (each with its list's name) and "History"; favicon (a history page takes that of a bookmark on the same host), name or title and address, the matching parts highlighted.
+- Keyboard and mouse (ARIA combobox: `role="combobox"`, `aria-expanded`, `aria-activedescendant`): Down and Up move (Down on a field with text opens it), Enter or a click chooses; Enter with nothing highlighted is the field's own Enter on its text. Esc closes it and takes the inline completion away; the next Esc does what it does in the field (the address bar shows the page again, the dialog closes). Closed when the field loses the focus, at a tab change, when the window loses the focus, is resized or a page scrolls, and when the overlay hides.
+- Inline completion (`inlineCompletion`): when the text typed is the start of a suggested host (ignoring the scheme and `www.`), the rest of the host follows it, selected, so that the next key replaces it. Not while deleting (`inputType` `delete*`) nor composing.
+- What a suggestion does: in the address bar, a bookmark of the current list other than the tab's own shows "Switch to tab" and activates its tab; any other opens as if typed (`openTyped`). In the add dialog the bookmarks of the target list and their pages in the history are not suggested (`hide`), and one chosen is added at once. In the Settings, one chosen is saved as the start page at once.
 
 ## Page menu ("…")
 
@@ -160,7 +170,7 @@ The code calls it unloading (`unloadPage`, `settings.unloadAfter`); the UI says 
 - Kept by `main.js` in `history.json` (see [architecture.md](architecture.md#history-file)), saved 2 s after the last change and at quit.
 - Limits: the visits older than `settings.historyDays` (7, 30, 90 or 365 days, default 90; `HISTORY_DAYS`) are dropped at load and at every save; at most `MAX_ENTRIES` (3000) entries, the least recent dropped.
 - Settings, History section: "Keep the history for" (`settings.historyDays`): lowering it drops the older entries at once (the file is saved). "Clear history", after a confirmation (`history:clear`): empties it in memory and on disk.
-- Not yet: the address autocompletion and the history page (#16) use it.
+- The address fields suggest its pages (see [Address suggestions](#address-suggestions)). Not yet: the history page (#16).
 
 ## Settings page
 

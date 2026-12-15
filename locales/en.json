@@ -53,6 +53,10 @@
   "nav.cookiesRemove": "Delete",
   "nav.otherSiteConfirm": "{host} is another site: open it in the Browse tab? This tab stays on its page.",
   "nav.otherSiteOpen": "Open in Browse",
+  "suggest.list": "Bookmarks — {list}",
+  "suggest.otherLists": "Other lists",
+  "suggest.history": "History",
+  "suggest.switchTab": "Switch to tab",
 
   "browse.empty": "Search or type an address in the bar above.",
   "browse.example": "Try for example:",

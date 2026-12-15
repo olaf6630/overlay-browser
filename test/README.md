@@ -15,7 +15,7 @@ trace (`npx playwright show-trace trace.zip`) of the failure.
 ## Unit tests (`test/unit/`)
 
 `node:test`, no dependencies: the modules that do not need Electron
-(`urls.js`, `settings.js`, `history.js`, `downloads.js`, `versions.js`, `accelerator.js`, `context-menu.js`,
+(`urls.js`, `suggest.js`, `settings.js`, `history.js`, `downloads.js`, `versions.js`, `accelerator.js`, `context-menu.js`,
 `bookmarks.js`, `platform/hosted.js`,
 `platform/desktop-entries.js`) and the data shipped with the app
 (locales: same keys and placeholders as `en.json`, keys used by the code
@@ -94,6 +94,7 @@ When changing one of the areas below, or when updating Electron to a new major v
 | Open in default browser (`openInSystemBrowser`) | Choose it from a tab's menu, also over a full-screen game, with "hide when it loses focus" on and then off | The page opens and the browser comes to the front; the overlay hides with the option on, stays on top with it off |
 | Site pages (reverse check) | Drag a link onto a page that accepts drops, such as Google Docs | The link is inserted in the document |
 | Cookie encryption (fuses) | With a package, not `npm start`: start it on the data folder of the previous version (back it up first), then reload sites where you are logged in | The logins are still valid. macOS: the request to access the Keychain is expected (see "Electron fuses" in [docs/build.md](../docs/build.md)); the logins are valid after allowing it |
+| Address suggestions (`#suggest`) | Type part of a bookmark's name in the address bar of a bookmark tab whose page is loaded, then in Browse | The dropdown shows above the page, not behind it; a click on a suggestion opens it |
 | Popups | "Continue with Google" from a site | The popup's title shows `accounts.google.com`; the login completes |
 | Downloads | With "Ask where to save" on every file, download a file from a site, then open it; with the default, download a `.zip` and then a program | The save dialog, titled with the site (macOS: in its message); the file is complete. The `.zip` lands in the download folder without a dialog, the program asks. Windows: opening a downloaded `.exe` shows the SmartScreen warning (Mark of the Web kept after the file is moved) |
 | Download manager | Download a large file, watch the button's ring, then from the panel "Show in folder" and "Open file" on a document, over a full-screen game | The ring fills; the overlay hides and the file manager, or the document's application, comes to the front, not under the game |

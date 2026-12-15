@@ -53,6 +53,10 @@
   "nav.cookiesRemove": "Удалить",
   "nav.otherSiteConfirm": "{host} — другой сайт: открыть его во вкладке «Обзор»? Эта вкладка останется на своей странице.",
   "nav.otherSiteOpen": "Открыть в «Обзоре»",
+  "suggest.list": "Закладки — {list}",
+  "suggest.otherLists": "Другие списки",
+  "suggest.history": "История",
+  "suggest.switchTab": "Перейти на вкладку",
 
   "browse.empty": "Введите запрос или адрес в строке выше.",
   "browse.example": "Попробуйте, например:",

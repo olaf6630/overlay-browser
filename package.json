@@ -51,6 +51,7 @@
       "overlay-page.js",
       "languages.js",
       "history.js",
+      "suggest.js",
       "platform/**/*",
       "index.html",
       "index.js",

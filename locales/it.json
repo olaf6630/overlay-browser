@@ -53,6 +53,10 @@
   "nav.cookiesRemove": "Elimina",
   "nav.otherSiteConfirm": "{host} è un altro sito: aprirlo nella scheda Naviga? Questa scheda resta sulla sua pagina.",
   "nav.otherSiteOpen": "Apri in Naviga",
+  "suggest.list": "Segnalibri — {list}",
+  "suggest.otherLists": "Altre liste",
+  "suggest.history": "Cronologia",
+  "suggest.switchTab": "Passa alla scheda",
 
   "browse.empty": "Cerca o digita un indirizzo nella barra qui sopra.",
   "browse.example": "Prova ad esempio:",
