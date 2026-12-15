@@ -20,14 +20,15 @@ function testPrefs({ settings, ...rest } = {}) {
 
 // Starts the app. `dir`: data folder to reuse (to restart the app on the
 // same preferences), otherwise a new one with `prefs` (`prefsText`: the
-// file's content as it is; `history`: the content of history.json, if
-// any, a string as it is). `presets`: the predefined lists on (disabled in the app for now,
+// file's content as it is; `history`, `downloads`: the content of
+// history.json and downloads.json, if any, a string as it is). `presets`: the predefined lists on (disabled in the app for now,
 // see PRESETS_ENABLED in main.js).
-async function launch({ prefs, prefsText, history, dir, foregroundApp = null, show = true, presets = false } = {}) {
+async function launch({ prefs, prefsText, history, downloads, dir, foregroundApp = null, show = true, presets = false } = {}) {
   if (!dir) {
     dir = fs.mkdtempSync(path.join(os.tmpdir(), 'overlay-e2e-'));
     fs.writeFileSync(path.join(dir, 'prefs.json'), prefsText ?? JSON.stringify(testPrefs(prefs)));
     if (history) fs.writeFileSync(path.join(dir, 'history.json'), typeof history === 'string' ? history : JSON.stringify(history));
+    if (downloads) fs.writeFileSync(path.join(dir, 'downloads.json'), typeof downloads === 'string' ? downloads : JSON.stringify(downloads));
   }
   const env = { ...process.env, OVERLAY_TEST_DIR: dir, OVERLAY_TEST_PRESETS: presets ? '1' : '' };
   delete env.ELECTRON_RUN_AS_NODE;
@@ -65,6 +66,10 @@ async function launch({ prefs, prefsText, history, dir, foregroundApp = null, sh
     savedHistory() {
       try { return JSON.parse(fs.readFileSync(path.join(dir, 'history.json'), 'utf8')); } catch { return null; }
     },
+    // downloads.json as on disk (null if missing).
+    savedDownloads() {
+      try { return JSON.parse(fs.readFileSync(path.join(dir, 'downloads.json'), 'utf8')); } catch { return null; }
+    },
     // Runs `fn(document)` in the page of a site's webview (the one whose
     // address starts with `urlPrefix`, waited for up to 10 s once loaded),
     // from the main process. Returns what `fn` returns (it must be
@@ -98,7 +103,8 @@ async function launch({ prefs, prefsText, history, dir, foregroundApp = null, sh
 // and scripts given by the query: ?blank=/<other> adds a target=_blank
 // link (#blank), ?open=/<other> a button that calls window.open (#open),
 // ?delay=<ms> answers that late, ?download=<file> sends a file to save
-// ("content of <file>"). /icon.png is a favicon.
+// ("content of <file>"; with &slow=1 only its first half, the rest never
+// comes: a download that stays in progress). /icon.png is a favicon.
 const ICON = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==', 'base64');
 
@@ -121,11 +127,14 @@ async function startServer() {
     const name = decodeURIComponent(url.pathname.slice(1)) || 'index';
     const download = url.searchParams.get('download');
     if (download) {
+      const content = `content of ${download}`;
       res.writeHead(200, {
         'Content-Type': 'application/octet-stream',
         'Content-Disposition': `attachment; filename="${download}"`,
+        'Content-Length': Buffer.byteLength(content),
       });
-      res.end(`content of ${download}`);
+      if (url.searchParams.get('slow')) res.write(content.slice(0, content.length >> 1));
+      else res.end(content);
       return;
     }
     const blank = url.searchParams.get('blank');

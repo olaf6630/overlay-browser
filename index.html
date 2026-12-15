@@ -20,6 +20,9 @@
       <button class="arrow" id="right" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
       <button id="add-tab" data-i18n-title="bar.addSite"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button>
     </div>
+    <!-- Downloads: Material Icons "download" (Apache 2.0), in a ring that
+         shows the progress of those in progress -->
+    <button id="downloads-btn" aria-controls="downloads-panel" aria-expanded="false" hidden><svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="track" cx="18" cy="18" r="16"/><circle id="downloads-ring" cx="18" cy="18" r="16" pathLength="100"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg></button>
     <button id="settings-btn" class="fixed" data-i18n-title="bar.settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg><span class="label" data-i18n="bar.settings"></span></button>
   </div>
 
@@ -38,6 +41,14 @@
         <button id="nav-zoom-in" data-i18n-title="nav.zoomIn" data-i18n-label="nav.zoomIn">+</button>
       </div>
       <button id="nav-cookies"></button>
+    </div>
+  </div>
+
+  <div id="downloads-panel" role="dialog" data-i18n-label="downloads.title" hidden>
+    <div id="downloads-panel-list"></div>
+    <div class="buttons">
+      <button id="downloads-clear-list" data-i18n="downloads.clearList"></button>
+      <button id="downloads-show-all" data-i18n="downloads.showAll"></button>
     </div>
   </div>
 
@@ -177,6 +188,34 @@
     </div>
     <div class="hint" id="history-hint"></div>
 
+    <h2 data-i18n="settings.downloads"></h2>
+    <div class="setting" id="download-dir-setting">
+      <span data-i18n="settings.downloadDir"></span>
+      <span id="download-dir"></span>
+      <button id="download-dir-change" data-i18n="settings.change"></button>
+      <button id="download-dir-reset" data-i18n="settings.reset"></button>
+    </div>
+    <div class="hint" data-i18n="settings.downloadDirDesc"></div>
+    <div class="setting" id="download-confirm-setting">
+      <label for="opt-download-confirm" data-i18n="settings.downloadConfirm"></label>
+      <select id="opt-download-confirm">
+        <option value="all" data-i18n="settings.downloadConfirmAll"></option>
+        <option value="runnable" data-i18n="settings.downloadConfirmRunnable"></option>
+        <option value="none" data-i18n="settings.downloadConfirmNone"></option>
+      </select>
+    </div>
+    <div class="hint" data-i18n="settings.downloadConfirmDesc"></div>
+    <label class="setting check" id="keep-downloads-setting">
+      <input type="checkbox" id="opt-keep-downloads">
+      <span><span data-i18n="settings.keepDownloads"></span>
+        <span class="desc" data-i18n="settings.keepDownloadsDesc"></span></span>
+    </label>
+    <div class="setting" id="downloads-setting">
+      <button id="downloads-history-show" data-i18n="settings.downloadsShow"></button>
+      <button id="downloads-history-clear" data-i18n="downloads.clearHistory"></button>
+    </div>
+    <div class="hint" id="downloads-hint"></div>
+
     <h2 data-i18n="settings.diagnostics"></h2>
     <label class="setting check">
       <input type="checkbox" id="opt-verbose-log">
@@ -189,6 +228,17 @@
     </div>
     <div class="hint" id="log-hint"></div>
 
+  </div>
+
+  <div id="downloads-page" class="page" hidden>
+    <h1 data-i18n="downloads.title"></h1>
+    <div id="downloads-tools">
+      <input id="downloads-search" type="search" data-i18n-placeholder="downloads.search" data-i18n-label="downloads.search">
+      <select id="downloads-filter" data-i18n-label="downloads.filter"></select>
+      <button id="downloads-clear-history" data-i18n="downloads.clearHistory"></button>
+    </div>
+    <div id="downloads-groups"></div>
+    <p id="downloads-empty" hidden></p>
   </div>
 
   <div id="views" hidden><div id="browse-empty" hidden><p data-i18n="browse.empty"></p><p id="browse-example" hidden><span data-i18n="browse.example"></span> <a href="#" id="browse-suggest"></a></p><p data-i18n="browse.dropHint"></p><p data-i18n="browse.startHint"></p></div></div>
@@ -289,6 +339,7 @@
 
 <script src="urls.js"></script>
 <script src="accelerator.js"></script>
+<script src="downloads.js"></script>
 <script src="index.js"></script>
 </body>
 </html>

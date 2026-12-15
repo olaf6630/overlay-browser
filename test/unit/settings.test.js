@@ -57,3 +57,26 @@ test('the history is kept 90 days unless chosen otherwise', () => {
   assert.equal(loadSettings({ historyDays: 30 }).historyDays, 30);
   assert.equal(loadSettings({ historyDays: 1000 }).historyDays, 90);
 });
+
+test('the download history is kept unless turned off', () => {
+  assert.equal(DEFAULT_SETTINGS.keepDownloads, true);
+  assert.equal(loadSettings({ keepDownloads: false }).keepDownloads, false);
+  assert.equal(loadSettings({ keepDownloads: 'no' }).keepDownloads, true);
+});
+
+test('the download folder: the system one by default, otherwise an absolute path', () => {
+  const abs = process.platform === 'win32' ? 'D:\\Games\\Downloads' : '/home/me/Games';
+  assert.equal(DEFAULT_SETTINGS.downloadDir, '');
+  assert.equal(isValidSetting('downloadDir', ''), true);
+  assert.equal(isValidSetting('downloadDir', abs), true);
+  assert.equal(isValidSetting('downloadDir', 'relative/dir'), false);
+  assert.equal(isValidSetting('downloadDir', `${abs}\0x`), false);
+  assert.equal(loadSettings({ downloadDir: abs }).downloadDir, abs);
+  assert.equal(loadSettings({ downloadDir: 'relative' }).downloadDir, '');
+});
+
+test('the save dialog is asked for programs and scripts unless chosen otherwise', () => {
+  assert.equal(DEFAULT_SETTINGS.downloadConfirm, 'runnable');
+  for (const v of ['all', 'runnable', 'none']) assert.equal(loadSettings({ downloadConfirm: v }).downloadConfirm, v);
+  assert.equal(loadSettings({ downloadConfirm: 'sometimes' }).downloadConfirm, 'runnable');
+});
