@@ -194,6 +194,28 @@ function getWebview(id, url = lastUrls.get(id) ?? (id === BROWSE ? browseStart :
       if (s.icon && !samePage(url, s.url)) return;
       setSiteIcon(s, src);
     });
+    // Browsing history (main.js, history.js): each page visited, with the
+    // list of the tab (the current list for the Browse tab). A navigation
+    // within the page is a visit unless it stays on the same page (only
+    // the fragment changes).
+    let visited = null;   // key of the last page recorded
+    const recordVisit = (url, inPage) => {
+      const id = idOf();
+      const l = id === BROWSE ? currentList() : listOfSite(id);
+      if (!l || !/^https?:/i.test(url ?? '')) return;
+      const key = OverlayUrls.pageKey(url);
+      let title = '';
+      if (inPage) try { title = wv.getTitle(); } catch { /* not ready yet */ }
+      window.overlay.historyVisit({ url, list: l.match, title, count: !(inPage && key === visited) });
+      visited = key;
+    };
+    wv.addEventListener('did-navigate', (e) => recordVisit(e.url, false));
+    wv.addEventListener('did-navigate-in-page', (e) => { if (e.isMainFrame) recordVisit(e.url, true); });
+    wv.addEventListener('page-title-updated', (e) => {
+      let url = '';
+      try { url = wv.getURL(); } catch { return; }
+      if (e.title) window.overlay.historyTitle(url, e.title);
+    });
     // History changes on every navigation: update Back/Forward (and the address).
     for (const ev of ['dom-ready', 'did-navigate', 'did-navigate-in-page', 'did-stop-loading']) {
       wv.addEventListener(ev, () => { if (active === idOf()) updateNav(ev !== 'did-stop-loading'); });
@@ -2256,6 +2278,38 @@ function initOptions(settings) {
 // Changed elsewhere (hideOnBlur from the tray menu).
 window.overlay.onSettingChanged((key, value) => { if (OPTIONS[key]) OPTIONS[key].checked = !!value; });
 
+// ---------- browsing history ----------
+//
+// Recorded by main.js (see getWebview): here only how long it is kept and
+// "Clear history".
+
+const historyDaysSelect = $('opt-history-days'), historyHint = $('history-hint');
+let historyChoices = [];
+let historyDays = 90;
+
+function renderHistoryDays() {
+  historyDaysSelect.replaceChildren(...historyChoices.map((d) => new Option(t('settings.days', { count: d }), String(d))));
+  historyDaysSelect.value = String(historyDays);
+}
+
+function initHistory(choices, days) {
+  historyChoices = choices;
+  historyDays = days;
+  renderHistoryDays();
+  historyDaysSelect.onchange = () => {
+    historyDays = Number(historyDaysSelect.value);
+    window.overlay.setSetting('historyDays', historyDays);
+  };
+}
+
+$('history-clear').onclick = async () => {
+  const ok = await openDialog({ message: t('settings.historyClearConfirm'), okLabel: t('settings.historyClear'), danger: true });
+  if (!ok) return;
+  const done = await window.overlay.clearHistory();
+  historyHint.textContent = t(done ? 'settings.historyCleared' : 'settings.historyClearError');
+  historyHint.classList.toggle('err', !done);
+};
+
 // ---------- new versions ----------
 //
 // main.js checks the GitHub releases (see 'new versions' there) and sends
@@ -2663,6 +2717,7 @@ languageSelect.onchange = async () => {
   renderMemory();
   renderUpdate();
   showUnloadAfter();
+  renderHistoryDays();
   if (!capturing) showShortcut(currentShortcut);
 };
 
@@ -2689,6 +2744,7 @@ languageSelect.onchange = async () => {
   initBrowseStart(state.settings.browseStart);
   initSearch(state.settings);
   initFixedTabs(state.settings.fixedTabs);
+  initHistory(state.historyDays, state.settings.historyDays);
   $('app-version').textContent = t('home.version', { version: state.version });
   $('about-version').textContent = t('home.version', { version: state.version });
   about = state.about;

@@ -9,12 +9,12 @@ test('defaults are valid', () => {
 test('isValidSetting: types, ranges and lists', () => {
   const ok = [['opacity', 0.3], ['opacity', 1], ['unloadAfter', 5], ['unloadAfter', 60], ['accent', 'blue'],
     ['fixedTabs', 'icons'], ['searchEngine', 'custom'], ['browseStart', 'https://a.example/'],
-    ['searchCustom', 'https://s.example/?q=%s'], ['searchCustom', ''], ['hideOnBlur', false], ['keepPages', true]];
+    ['searchCustom', 'https://s.example/?q=%s'], ['searchCustom', ''], ['hideOnBlur', false], ['keepPages', true], ['historyDays', 7], ['historyDays', 365]];
   const bad = [['opacity', 0.29], ['opacity', 1.01], ['opacity', NaN], ['opacity', '0.5'],
     ['unloadAfter', 4], ['unloadAfter', 61], ['unloadAfter', 10.5], ['accent', 'black'],
     ['fixedTabs', 'none'], ['searchEngine', 'yahoo'], ['browseStart', 'ftp://a.example/'],
     ['browseStart', 'example.com'], ['searchCustom', 'https://s.example/?q='], ['searchCustom', 'javascript:%s'],
-    ['hideOnBlur', 'yes'], ['keepPages', 1], ['unknown', 1], ['__proto__', {}], ['toString', 'x']];
+    ['hideOnBlur', 'yes'], ['keepPages', 1], ['historyDays', 14], ['historyDays', '90'], ['unknown', 1], ['__proto__', {}], ['toString', 'x']];
   for (const [k, v] of ok) assert.equal(isValidSetting(k, v), true, `${k}=${v}`);
   for (const [k, v] of bad) assert.equal(isValidSetting(k, v), false, `${k}=${v}`);
 });
@@ -50,4 +50,10 @@ test('loadSettings: invalid values and unknown keys replaced by the defaults', (
 
 test('loadSettings: the old unloadCurrentAfter becomes unloadAfter', () => {
   assert.equal(loadSettings({ unloadCurrentAfter: 10, unloadAfter: 50 }).unloadAfter, 10);
+});
+
+test('the history is kept 90 days unless chosen otherwise', () => {
+  assert.equal(DEFAULT_SETTINGS.historyDays, 90);
+  assert.equal(loadSettings({ historyDays: 30 }).historyDays, 30);
+  assert.equal(loadSettings({ historyDays: 1000 }).historyDays, 90);
 });

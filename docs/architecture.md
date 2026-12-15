@@ -40,7 +40,7 @@
 +------------+                                                      +--------------+
 ```
 
-- `index.html` loads `urls.js`, `accelerator.js` and `index.js`. `main.js` uses `urls.js`, `settings.js`, `versions.js`, `accelerator.js`, `context-menu.js`, `permissions.js`, `downloads.js` and `overlay-page.js`.
+- `index.html` loads `urls.js`, `accelerator.js` and `index.js`. `main.js` uses `urls.js`, `settings.js`, `history.js`, `versions.js`, `accelerator.js`, `context-menu.js`, `permissions.js`, `downloads.js` and `overlay-page.js`.
 - `platform/index.js` selects the adapter. The adapters build on `generic.js`, call native APIs through `koffi`, and use `hosted.js` to identify applications such as Minecraft Java Edition. The Linux adapter also uses `desktop-entries.js`.
 - `main.js` gets browser profile paths from the adapter and passes them to `bookmarks.js`, which reads bookmarks and handles HTML import and export.
 - Electron loads `index.html` and its bridge in the overlay’s `BrowserWindow`. `chrome-hints.js` is a separate session preload that exposes Client Hints to web pages.
@@ -61,6 +61,7 @@ IPC channels, grouped by subject:
 | State and navigation | `state:load`, `nav:home`, `nav:settings`, `win:visible`, `app:foreground` |
 | Lists and sites | `lists:save`, `lists:pin`, `site:open`, `site:openNew`, `site:title`, `site:icon`, `site:zoom`, `tab:menu`, `cookies:clear` |
 | Settings | `settings:set`, `settings:changed`, `language:set`, `shortcut:set`, `shortcut:suspend` |
+| Browsing history | `history:visit`, `history:title`, `history:clear` |
 | Predefined lists | `presets:find`, `presets:applied` |
 | Bookmarks | `bookmarks:sources`, `bookmarks:read`, `bookmarks:file`, `bookmarks:export` |
 | Updates | `update:available`, `update:open`, `update:dismiss` |
@@ -115,12 +116,18 @@ References · [List data](../index.js#L8) · [Webview creation](../index.js#L140
 - A file of a newer format is read as far as possible and first copied to `prefs.v<N>.json` (`keepNewerPrefs`).
 - Migrations: the old single list (`sites`) goes to the general list, without the sites of the predefined lists; until 1.0 there were two unload delays, the current list's `unloadCurrentAfter` is migrated to `settings.unloadAfter`.
 
+### History File
+
+- `userData/history.json`, next to `prefs.json`: the browsing history (see [features.md](features.md#browsing-history)), in a file of its own since it grows and changes at every navigation. The page sends the visits and titles (`history:visit`, `history:title`), `main.js` keeps the entries in memory (`historyEntries`) and writes the file 2 s after the last change and at quit (`saveHistory`), through a temporary file and a rename, like the prefs.
+- Contents: `version` (`HISTORY_VERSION`) and `entries`, each `{ url, title, lastVisit, visits, lists }` (`history.js`). Read by `loadHistory`, which keeps the valid entries within the limits; a missing or unreadable file starts an empty history. A file of a newer format is first copied to `history.v<N>.json`.
+
 ## Pure Logic Modules
 
 Kept out of `main.js` and the overlay page so that they can be unit tested:
 
 - `urls.js`: the page's addresses, loaded by `index.html` with a `<script>` as `OverlayUrls`: `normalizeUrl`, `addressOrSearch`, `droppedUrl` (the address of a link dropped on the overlay's pages), `pageKey` used by `pageMatch`, `samePage`, `sameHost`, `cookieDomain`, `tabPageUrl` (the address opened in the system browser for a tab); also used by `main.js` for `isLocalUrl` (the addresses the site pages never navigate to) and `popupTitle` (the title of the site popups, their page's origin).
-- `settings.js`: `DEFAULT_SETTINGS`, ranges, `ACCENTS`, `SEARCH_ENGINES`, `isValidSetting`, `loadSettings`.
+- `history.js`: the browsing history's entries: `historyKey` (the entry of an address, by `pageKey`), `listMatch` (the key of a list), `recordVisit`, `updateTitle`, `pruneHistory` (the age and size limits), `loadHistory` and `historyFile` (the content of `history.json`).
+- `settings.js`: `DEFAULT_SETTINGS`, ranges, `HISTORY_DAYS`, `ACCENTS`, `SEARCH_ENGINES`, `isValidSetting`, `loadSettings`.
 - `languages.js`: `matchLanguage`, the app's language that matches the system languages (exact tag, then the Chinese variant by script or region, then the base language).
 - `versions.js`: `parseVersion`, `compareVersions`, `newestRelease` (which GitHub release is offered).
 - `accelerator.js`: `parseAccelerator` (the shortcut as the keyboard hook sees it); `acceleratorLabel` (as it is shown: Settings page, tray tooltip, messages, with the Super key named as on each OS, Win/Cmd/Super, the saved value unchanged); also loaded by `index.html` as `OverlayAccelerator`.

@@ -2,7 +2,7 @@
 
 What each feature does and where it is implemented. The overall structure is in [architecture.md](architecture.md), the OS-dependent parts in [platforms.md](platforms.md), the diagnostic log in [diagnostics.md](diagnostics.md).
 
-Contents: [Window, shortcut and tray](#window-shortcut-and-tray) · [Lists](#lists) · [Bookmarks page](#bookmarks-page) · [Bookmark tabs](#bookmark-tabs) · [Browse tab](#browse-tab) · [Page menu](#page-menu-) · [Site popups and new tabs](#site-popups-and-new-tabs) · [Context menu](#context-menu) · [Permissions and links to other applications](#permissions-and-links-to-other-applications) · [Downloads](#downloads) · [Freeing memory](#freeing-memory) · [Settings page](#settings-page) · [Bookmarks](#bookmarks-import-and-export) · [Ready-made lists](#ready-made-lists) · [Update checks](#update-checks) · [Google login](#google-login-user-agent-and-client-hints)
+Contents: [Window, shortcut and tray](#window-shortcut-and-tray) · [Lists](#lists) · [Bookmarks page](#bookmarks-page) · [Bookmark tabs](#bookmark-tabs) · [Browse tab](#browse-tab) · [Page menu](#page-menu-) · [Site popups and new tabs](#site-popups-and-new-tabs) · [Context menu](#context-menu) · [Permissions and links to other applications](#permissions-and-links-to-other-applications) · [Downloads](#downloads) · [Freeing memory](#freeing-memory) · [Browsing history](#browsing-history) · [Settings page](#settings-page) · [Bookmarks](#bookmarks-import-and-export) · [Ready-made lists](#ready-made-lists) · [Update checks](#update-checks) · [Google login](#google-login-user-agent-and-client-hints)
 
 ## Window, shortcut and tray
 
@@ -136,6 +136,17 @@ The code calls it unloading (`unloadPage`, `settings.unloadAfter`); the UI says 
 - A page whose memory was freed loads again from the last address visited (`lastUrls`, kept in memory only).
 - Memory per process measured by `platform.memoryUsage` (see [platforms.md](platforms.md)).
 
+## Browsing history
+
+- What is recorded: the pages visited in the site tabs and in the Browse tab, http(s) only (`did-navigate`, and `did-navigate-in-page` of the main frame, in `getWebview`, sent with `history:visit`); not the site popups, which are windows of `main.js` and not `<webview>`s. The page loaded again after its memory was freed, and a reload, are visits too.
+- One entry per address (`history.js`), the same page as `pageMatch` sees it (`pageKey`: http/https, "www.", final "/" and fragment ignored), with the last address visited without its fragment, the page's title, the time of the last visit and the visit count. A navigation within the page that only changes the fragment updates the time, without counting a visit.
+- The title follows `page-title-updated` (`history:title`): the entry of the address the page is on takes it.
+- The lists: each entry keeps every list it was visited from, by the key of the list as in `prefs.lists` (its `match`: `{ exe }`, `{ title }`, `null` for the general list): the site's list for a site tab, the current list for the Browse tab (also a list not created yet, the application's). The entry of a deleted list keeps its key; the history page (#16) is meant to show it only when the history is not filtered by list.
+- Kept by `main.js` in `history.json` (see [architecture.md](architecture.md#history-file)), saved 2 s after the last change and at quit.
+- Limits: the visits older than `settings.historyDays` (7, 30, 90 or 365 days, default 90; `HISTORY_DAYS`) are dropped at load and at every save; at most `MAX_ENTRIES` (3000) entries, the least recent dropped.
+- Settings, History section: "Keep the history for" (`settings.historyDays`): lowering it drops the older entries at once (the file is saved). "Clear history", after a confirmation (`history:clear`): empties it in memory and on disk.
+- Not yet: the address autocompletion and the history page (#16) use it.
+
 ## Settings page
 
 Besides the settings described in the other sections (shortcut, hide on blur, unload delay and "never" option, search engine, Browse start page, update checks, detailed log), all validated by `settings.js`:
@@ -145,6 +156,7 @@ Besides the settings described in the other sections (shortcut, hide on blur, un
 - Fixed tabs with icon and name or icon only (`settings.fixedTabs`: `'labels'`/`'icons'`, class `fixed-icons` on body).
 - Language (see [Localization](architecture.md#localization)).
 - Memory section (see [Freeing memory](#freeing-memory)).
+- History section (see [Browsing history](#browsing-history)).
 - Diagnostics section: the detailed log option and buttons to show the log file and to empty it (see [diagnostics.md](diagnostics.md)). "Show log file" (`log:show`) opens the file manager on `overlay.log` (`shell.showItemInFolder`; not in test mode, the file is recorded in `overlayTest.shownInFolder`), then hides the overlay, which is always on top and would cover the file manager. The focus is not given back to the window the overlay was opened over (`hideWindow` without `beforeHide`): the game would take it and could cover the file manager. Same on Windows, Linux and macOS.
 
 ## Bookmarks import and export
