@@ -2518,6 +2518,85 @@ aboutCopy.onclick = async () => {
   clearTimeout(copiedTimer);
   copiedTimer = setTimeout(() => { aboutCopy.textContent = t('about.copy'); }, 2000);
 };
+$('about-more').onclick = () => {
+  logAction('welcome panel opened from About');
+  openWelcome({ kind: 'install' }, false);
+};
+
+// ---------- welcome panel ----------
+//
+// Shown at startup after an install or an update (state.welcome, decided by
+// main.js with welcome.js), and from About ("How it works"): the
+// introduction (what the app is, the shortcut, where the tray icon is, a
+// list per game) or the highlights of the versions since the one last used.
+// The panel of the startup closes only with its button, which tells
+// main.js ('welcome:close', prefs.lastVersion): hidden with it open, the
+// overlay shows it again. The one of About closes as the other dialogs.
+
+const welcomePanel = $('welcome');
+let welcomeContent = null;    // what the panel shows, null when closed
+let welcomeStartup = false;   // the panel of the startup, not closed yet
+const TRAY_TEXT = { win32: 'welcome.trayWindows', darwin: 'welcome.trayMac' };
+
+function renderWelcome() {
+  const w = welcomeContent;
+  if (!w) return;
+  const install = w.kind === 'install';
+  $('welcome-title').textContent = t(install ? 'welcome.installTitle' : 'welcome.updateTitle');
+  $('welcome-intro').hidden = !install;
+  $('welcome-notes').hidden = install;
+  // The shortcut in a <kbd> within its sentence.
+  const line = $('welcome-shortcut');
+  if (currentShortcut) {
+    const [before, after = ''] = t('welcome.shortcut').split('{shortcut}');
+    const kbd = document.createElement('kbd');
+    kbd.textContent = OverlayAccelerator.acceleratorLabel(currentShortcut, os);
+    line.replaceChildren(before, kbd, after);
+  } else {
+    line.textContent = t('welcome.shortcutNone');
+  }
+  $('welcome-tray').textContent = t(TRAY_TEXT[os] ?? 'welcome.trayLinux');
+  // The highlights of each version: one item per line of its text.
+  $('welcome-notes').replaceChildren(...(w.notes ?? []).flatMap(({ version, key }) => {
+    const title = document.createElement('h2');
+    title.textContent = t('welcome.version', { version: version.replace(/\.0$/, '') });
+    const items = document.createElement('ul');
+    items.append(...t(key).split('\n').map((text) => {
+      const li = document.createElement('li');
+      li.textContent = text;
+      return li;
+    }));
+    return [title, items];
+  }));
+  $('welcome-close').textContent = t(!welcomeStartup ? 'about.close' : install ? 'welcome.start' : 'welcome.continue');
+}
+
+function openWelcome(content, startup) {
+  closeDialog?.(null);   // one dialog at a time
+  welcomeContent = content;
+  welcomeStartup = startup;
+  renderWelcome();
+  welcomePanel.hidden = false;
+  closeDialog = closeWelcomeDialog;
+  setTimeout(() => $('welcome-close').focus());
+}
+// Esc, a click outside, another dialog opening: the panel of the startup stays.
+function closeWelcomeDialog() {
+  if (!welcomeStartup) hideWelcome();
+}
+function hideWelcome() {
+  if (closeDialog === closeWelcomeDialog) closeDialog = null;
+  welcomePanel.hidden = true;
+  welcomeContent = null;
+}
+$('welcome-close').onclick = () => {
+  if (welcomeStartup) {
+    welcomeStartup = false;
+    window.overlay.closeWelcome();
+  }
+  hideWelcome();
+};
+welcomePanel.addEventListener('mousedown', (e) => { if (e.target === welcomePanel) closeDialog?.(null); });
 
 // When the window gets focus, the keyboard goes to the open site
 // (otherwise it would stay on the page holding the tabs), unless
@@ -3750,5 +3829,10 @@ languageSelect.onchange = async () => {
   // unless it was left on the Home or the Settings page.
   showCurrentList();
   lookupPreset();
+  // After an install or an update: the overlay shows with the panel.
+  if (state.welcome) {
+    openWelcome(state.welcome, true);
+    window.overlay.welcomeReady();
+  }
   for (const l of lists) for (const site of l.sites) if (!site.title) resolveTitle(site);
 })();

@@ -53,6 +53,7 @@
       "history.js",
       "suggest.js",
       "window-zoom.js",
+      "welcome.js",
       "platform/**/*",
       "index.html",
       "index.js",

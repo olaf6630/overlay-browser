@@ -29,6 +29,8 @@ contextBridge.exposeInMainWorld('overlay', {
   copyAbout: () => ipcRenderer.invoke('about:copy'),
   openUpdate: () => ipcRenderer.invoke('update:open'),
   dismissUpdate: () => ipcRenderer.invoke('update:dismiss'),
+  welcomeReady: () => ipcRenderer.invoke('welcome:ready'),
+  closeWelcome: () => ipcRenderer.invoke('welcome:close'),
   onSettingChanged: (callback) => ipcRenderer.on('settings:changed', (_e, key, value) => callback(key, value)),
   onUpdate: (callback) => ipcRenderer.on('update:available', (_e, update) => callback(update)),
   historyVisit: (visit) => ipcRenderer.send('history:visit', visit),

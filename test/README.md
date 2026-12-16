@@ -15,7 +15,7 @@ trace (`npx playwright show-trace trace.zip`) of the failure.
 ## Unit tests (`test/unit/`)
 
 `node:test`, no dependencies: the modules that do not need Electron
-(`urls.js`, `suggest.js`, `settings.js`, `history.js`, `downloads.js`, `versions.js`, `accelerator.js`, `context-menu.js`, `window-zoom.js`,
+(`urls.js`, `suggest.js`, `settings.js`, `history.js`, `downloads.js`, `versions.js`, `welcome.js`, `accelerator.js`, `context-menu.js`, `window-zoom.js`,
 `bookmarks.js`, `platform/hosted.js`,
 `platform/desktop-entries.js`) and the data shipped with the app
 (locales: same keys and placeholders as `en.json`, keys used by the code
@@ -32,7 +32,9 @@ like a web page. `helpers.js`:
   the user's preferences, sessions and log are never touched, and the app
   can run while the real one is open. `launch({ dir })` restarts on the
   same folder (persistence); `history` and `downloads` write a
-  `history.json` and a `downloads.json` too.
+  `history.json` and a `downloads.json` too; `welcome` turns the welcome
+  panel on (off otherwise), `install` writes no `prefs.json` (a new
+  install: the language is then the system's).
   In test mode `main.js` starts no keyboard hook
   and no update check, and exposes `global.overlayTest` to the test.
 - `o.show(app)` / `o.hide()`: shows and hides the overlay as the shortcut

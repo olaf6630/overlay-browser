@@ -260,6 +260,26 @@
 
   <div id="views" hidden><div id="browse-empty" hidden><p data-i18n="browse.empty"></p><p id="browse-example" hidden><span data-i18n="browse.example"></span> <a href="#" id="browse-suggest"></a></p><p data-i18n="browse.dropHint"></p><p data-i18n="browse.startHint"></p></div></div>
 
+  <!-- Welcome panel: before the dialogs, which open above it -->
+  <div id="welcome" class="modal" hidden>
+    <div class="box" role="dialog" aria-labelledby="welcome-title">
+      <div id="welcome-head">
+        <img src="assets/logo.png" alt="">
+        <h1 id="welcome-title"></h1>
+      </div>
+      <div id="welcome-intro">
+        <p data-i18n="welcome.intro"></p>
+        <p id="welcome-shortcut"></p>
+        <p id="welcome-tray"></p>
+        <p data-i18n="welcome.lists"></p>
+      </div>
+      <div id="welcome-notes"></div>
+      <div class="buttons">
+        <button type="button" id="welcome-close" class="primary"></button>
+      </div>
+    </div>
+  </div>
+
   <div id="dialog" class="modal" hidden>
     <form class="box" id="dialog-form">
       <div id="dialog-msg"></div>
@@ -282,6 +302,7 @@
         </div>
       </div>
       <p id="about-desc" data-i18n="about.description"></p>
+      <button type="button" id="about-more" data-i18n="about.more"></button>
       <div id="about-system"></div>
       <div id="about-links">
         <a href="#" data-link="repo" data-i18n="about.repo"></a>

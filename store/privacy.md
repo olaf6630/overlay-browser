@@ -14,8 +14,9 @@ What it saves stays on your computer.
 ## What the app keeps on your computer
 
 - **Your lists and settings**: the sites you add, the lists they belong to,
-  the window's position, the window positions you save and your settings,
-  in a `prefs.json` file in the
+  the window's position, the window positions you save, your settings and
+  the version of the app they were last used with (to tell you what is new
+  after an update), in a `prefs.json` file in the
   app's data folder. A list is linked to the application it belongs to by the
   name of that application's executable or, when it cannot be known, by the
   title of its window.
