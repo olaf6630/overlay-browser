@@ -181,9 +181,14 @@ test('menus and panels: one at a time, closed by a click elsewhere, on the bars,
   await o.inSite(a.url, (d) => d.title);
   const navMenu = page.locator('#nav-menu');
 
-  // The "..." menu closes the zoom menu, and the other way round.
-  await openByRightClick(page);
+  // The zoom menu closes the "..." menu, and the other way round (with the
+  // keyboard: the zoom menu covers the "..." button).
   await page.locator('#nav-more').click();
+  await expect(navMenu).toBeVisible();
+  await openByRightClick(page);
+  await expect(navMenu).toBeHidden();
+  await page.locator('#nav-more').focus();
+  await page.keyboard.press('Enter');
   await expect(navMenu).toBeVisible();
   await expect(menu(page)).toBeHidden();
   await openByRightClick(page);

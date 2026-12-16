@@ -2669,6 +2669,12 @@ zoomBtn.oncontextmenu = (e) => {
   // Shift+F10 and the Menu key come with no button pressed.
   openZoomMenu(e.button !== 2);
 };
+// On macOS Shift+F10 opens no context menu: by hand, as on the Browse tab.
+zoomBtn.onkeydown = (e) => {
+  if (!window.overlay.isMac || e.key !== 'F10' || !e.shiftKey || e.ctrlKey || e.altKey || e.metaKey) return;
+  e.preventDefault();
+  openZoomMenu(true);
+};
 zoomMenu.addEventListener('keydown', (e) => {
   if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
   e.preventDefault();
