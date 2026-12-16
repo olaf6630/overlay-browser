@@ -38,15 +38,22 @@ function removePosition(list, index) {
 // What the button's menu shows: whether the window is zoomed (the first
 // item zooms or restores), the positions (`current` the one the window has,
 // `visible` false for those off every screen) and whether the current one
-// can be saved (not maximized, not already there); `preview`: the screen the
-// window is on and the window in it (screenPreview). `visible(bounds)`:
-// whether bounds lie on a screen; `display`: the window's screen ({ id, label, bounds });
+// can be saved (not maximized, not already there); each position's
+// `preview`: its screen and the window in it (screenPreview).
+// `visible(bounds)`: whether bounds lie on a screen; `displayOf(bounds)`:
+// the screen of bounds ({ id, label, bounds }), the closest one if on none;
 // `displays`, `primaryId`: all the screens and the primary one's id (screenNames).
-function zoomMenuState({ zoomed, positions, current, visible, display, displays, primaryId }) {
+function zoomMenuState({ zoomed, positions, current, visible, displayOf, displays, primaryId }) {
+  const names = screenNames(displays, primaryId);
+  const preview = (b) => {
+    const display = displayOf(b);
+    return screenPreview(display, b, names.get(display.id));
+  };
   return {
     zoomed,
-    preview: screenPreview(display, current, screenNames(displays, primaryId).get(display.id)),
-    positions: positions.map((b) => ({ ...pickBounds(b), current: sameBounds(b, current), visible: visible(b) })),
+    positions: positions.map((b) => ({
+      ...pickBounds(b), current: sameBounds(b, current), visible: visible(b), preview: preview(b),
+    })),
     // Not while maximized: applied, the position would not be maximized.
     canSave: !zoomed && !positions.some((b) => sameBounds(b, current)),
   };

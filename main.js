@@ -416,7 +416,7 @@ function zoomMenuState() {
     positions: prefs.windowPositions,
     current,
     visible: isFullyVisible,
-    display: screen.getDisplayMatching(current),
+    displayOf: (b) => screen.getDisplayMatching(b),
     displays: screen.getAllDisplays(),
     primaryId: screen.getPrimaryDisplay().id,
   });

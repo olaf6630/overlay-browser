@@ -2572,12 +2572,20 @@ function renderZoomMenu(state, focusIndex = null) {
   const sep = el('div', 'zoom-sep');
   sep.setAttribute('role', 'separator');
   rows.push(sep);
+  // The positions on two columns.
+  const grid = el('div', 'zoom-positions');
   state.positions.forEach((p, index) => {
     const row = el('div', 'zoom-position');
-    const apply = item(t('window.position', p), () => {
+    // The drawing of the position; its screen and size in words for the
+    // screen readers and in the tooltip.
+    const apply = item('', () => {
       closeZoomMenu();
       window.overlay.applyWindowPosition(index);
     }, 'menuitemradio');
+    const description = `${screenName(p.preview.name)} · ${t('window.position', p)}`;
+    apply.setAttribute('aria-label', description);
+    apply.title = p.preview.model ? `${description} · ${p.preview.model}` : description;
+    apply.append(screenDrawing(p.preview, POSITION_HEIGHT));
     apply.setAttribute('aria-checked', String(p.current));
     apply.disabled = !p.visible;
     const remove = iconButton(CLOSE_ICON, t('window.removePosition'), async () => {
@@ -2585,14 +2593,15 @@ function renderZoomMenu(state, focusIndex = null) {
     }, 'zoom-remove');
     remove.setAttribute('role', 'menuitem');
     row.append(apply, remove);
-    rows.push(row);
+    grid.append(row);
   });
+  if (state.positions.length) rows.push(grid);
   const save = item(t('window.savePosition'), async () => {
     closeZoomMenu();
     await window.overlay.saveWindowPosition();
   });
   save.disabled = !state.canSave;
-  rows.push(save, screenPreview(state.preview));
+  rows.push(save);
   zoomMenu.replaceChildren(...rows);
   // After a removal: the focus on the next position's button, if any.
   if (focusIndex !== null) {
@@ -2601,29 +2610,26 @@ function renderZoomMenu(state, focusIndex = null) {
   }
 }
 
-// Under the items: the window's screen, with the window where it is
-// (screenPreview in window-zoom.js). Only a picture: hidden from the screen
-// readers, the items say it all.
-const PREVIEW_HEIGHT = 140;
-function screenPreview({ name, model, aspect, window: w }) {
-  const area = el('div', 'zoom-preview');
-  area.setAttribute('aria-hidden', 'true');
-  const screenBox = el('div', 'zoom-preview-screen');
+// In each saved position, the screen it is on, at most `height` px high,
+// with the window where it puts it (screenPreview in window-zoom.js) and the
+// screen's name in its middle, under the window (seen through it).
+const POSITION_HEIGHT = 72;
+
+function screenName({ key, n }) {
+  const where = t(`screen.${key}`);
+  return n > 1 ? t('screen.numbered', { name: where, n }) : where;
+}
+
+function screenDrawing({ name, aspect, window: w }, height) {
+  const screenBox = el('span', 'zoom-preview-screen');
   screenBox.style.aspectRatio = String(aspect);
-  // At most PREVIEW_HEIGHT px high: a screen turned upright is narrower.
-  screenBox.style.width = `min(100%, ${Math.round(PREVIEW_HEIGHT * aspect)}px)`;
-  const windowBox = el('div', 'zoom-preview-window');
+  // A screen turned upright is narrower.
+  screenBox.style.width = `${Math.round(height * aspect)}px`;
+  const windowBox = el('span', 'zoom-preview-window');
   const percent = (f) => `${f * 100}%`;
   Object.assign(windowBox.style, { left: percent(w.left), top: percent(w.top), width: percent(w.width), height: percent(w.height) });
-  // The screen's name, in its middle, under the window (seen through it);
-  // its model in the tooltip, of the whole screen (the window covers the name).
-  const where = t(`screen.${name.key}`);
-  const text = name.n > 1 ? t('screen.numbered', { name: where, n: name.n }) : where;
-  const label = el('span', 'zoom-preview-name', text);
-  screenBox.title = model || text;
-  screenBox.append(label, windowBox);
-  area.append(screenBox);
-  return area;
+  screenBox.append(el('span', 'zoom-preview-name', screenName(name)), windowBox);
+  return screenBox;
 }
 
 const zoomMenuItems = () => [...zoomMenu.querySelectorAll('button:not(:disabled)')];
