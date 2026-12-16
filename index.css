@@ -381,6 +381,11 @@ input[type=range] { width: 220px; padding: 0; border: none; background: none; }
 #zoom-menu .zoom-item:disabled:hover { background: none; }
 #zoom-menu .zoom-item[aria-checked="true"]::before { content: "✓"; position: absolute; left: 9px; color: var(--accent-text); }
 .zoom-sep { margin: 4px 0; border-top: 1px solid #333; }
+/* The window's screen and the window in it, under the items */
+.zoom-preview { margin-top: 4px; padding: 8px 10px 6px; border-top: 1px solid #333; }
+.zoom-preview-screen { position: relative; overflow: hidden; margin: 0 auto; background: #111; border: 1px solid #555; border-radius: 3px; }
+.zoom-preview-name { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); max-width: calc(100% - 8px); box-sizing: border-box; padding: 1px 6px; color: #aaa; font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zoom-preview-window { position: absolute; box-sizing: border-box; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 2px; }
 .zoom-position { display: flex; align-items: center; gap: 2px; }
 .zoom-position .zoom-item { flex: 1; min-width: 0; font-variant-numeric: tabular-nums; }
 #zoom-menu .zoom-remove { display: flex; align-items: center; justify-content: center; flex: none; width: 26px; height: 24px; padding: 0; background: none; border: none; color: #888; }

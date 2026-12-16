@@ -416,6 +416,9 @@ function zoomMenuState() {
     positions: prefs.windowPositions,
     current,
     visible: isFullyVisible,
+    display: screen.getDisplayMatching(current),
+    displays: screen.getAllDisplays(),
+    primaryId: screen.getPrimaryDisplay().id,
   });
 }
 
