@@ -40,7 +40,7 @@
 +------------+                                                      +--------------+
 ```
 
-- `index.html` loads `urls.js`, `suggest.js`, `accelerator.js`, `downloads.js`, `history.js` and `index.js`. `main.js` uses `urls.js`, `suggest.js`, `settings.js`, `history.js`, `versions.js`, `accelerator.js`, `context-menu.js`, `permissions.js`, `downloads.js` and `overlay-page.js`.
+- `index.html` loads `urls.js`, `suggest.js`, `accelerator.js`, `downloads.js`, `history.js` and `index.js`. `main.js` uses `urls.js`, `suggest.js`, `settings.js`, `history.js`, `versions.js`, `accelerator.js`, `context-menu.js`, `permissions.js`, `downloads.js`, `overlay-page.js` and `window-zoom.js`.
 - `platform/index.js` selects the adapter. The adapters build on `generic.js`, call native APIs through `koffi`, and use `hosted.js` to identify applications such as Minecraft Java Edition. The Linux adapter also uses `desktop-entries.js`.
 - `main.js` gets browser profile paths from the adapter and passes them to `bookmarks.js`, which reads bookmarks and handles HTML import and export.
 - Electron loads `index.html` and its bridge in the overlay’s `BrowserWindow`. `chrome-hints.js` is a separate session preload that exposes Client Hints to web pages.
@@ -59,6 +59,7 @@ IPC channels, grouped by subject:
 | Subject | Channels |
 | --- | --- |
 | State and navigation | `state:load`, `nav:home`, `nav:settings`, `win:visible`, `app:foreground` |
+| Window zoom and positions | `win:zoom`, `win:zoomed`, `win:moved`, `win:zoomMenu`, `win:applyPosition`, `win:savePosition`, `win:removePosition` |
 | Lists and sites | `lists:save`, `lists:pin`, `site:open`, `site:openNew`, `site:title`, `site:icon`, `site:zoom`, `tab:menu`, `cookies:clear` |
 | Settings | `settings:set`, `settings:changed`, `language:set`, `shortcut:set`, `shortcut:suspend` |
 | Browsing history | `history:visit`, `history:title`, `history:description`, `history:icon`, `history:suggest`, `history:get`, `history:remove`, `history:removeHost`, `history:clear` |
@@ -71,7 +72,7 @@ IPC channels, grouped by subject:
 
 Every channel the page sends is registered with `handle` / `on` (in place of `ipcMain.handle` / `ipcMain.on`), which answer only the overlay's page (`fromOverlay`: the main frame of the window's webContents, on `app://overlay/index.html`); a message from anything else is refused and logged as an error.
 
-`main.js` sends the page the foreground app at every show (`app:foreground`), the visibility of the overlay (`win:visible`), the newer version (`update:available`) and the settings changed from the tray (`settings:changed`); the app version and the locale texts come with the initial state.
+`main.js` sends the page the foreground app at every show (`app:foreground`), the visibility of the overlay (`win:visible`), the window maximized or restored (`win:zoomed`) and moved or resized (`win:moved`), the newer version (`update:available`) and the settings changed from the tray (`settings:changed`); the app version and the locale texts come with the initial state.
 
 ## Classes and Data Model
 
@@ -112,7 +113,7 @@ References · [List data](../index.js#L8) · [Webview creation](../index.js#L140
 
 - Location: `userData/prefs.json`, that is `%APPDATA%\overlay-browser` on Windows, `~/.config/overlay-browser` on Linux, `~/Library/Application Support/overlay-browser` on macOS; the Store version's `userData` is redirected under `%LOCALAPPDATA%\Packages\…`.
 - Run from the sources (`npm start`, `app.isPackaged` false) the folder is `overlay-browser-dev` (`data-dir.js`): the packages encrypt the cookies, which the Electron of `node_modules` cannot read (see the fuses in [build.md](build.md)). When it does not exist yet, it is created with a copy of the packaged app's `prefs.json` only (lists, settings; no cookies nor browsing data); afterwards the two are independent. The UI tests use their own folder (`OVERLAY_TEST_DIR`).
-- Contents: `version`, `settings` (validated by `settings.js`), `lists`, `pinnedList`, `presetsApplied`, `bookmarkSource`, `updateDismissed`.
+- Contents: `version`, `settings` (validated by `settings.js`), `lists`, `pinnedList`, `presetsApplied`, `bookmarkSource`, `updateDismissed`, `window` (the window's bounds), `windowPositions` (the saved positions of the window, see [features.md](features.md#window-zoom-and-saved-positions); added without changing `PREFS_VERSION`: older versions ignore it, and drop it at their next save).
 - Format version: `version`, `PREFS_VERSION`, to be raised with a conversion in `loadPrefs` when the file changes in a way older versions cannot read; no `version` = 1.
 - A file of a newer format is read as far as possible and first copied to `prefs.v<N>.json` (`keepNewerPrefs`).
 - Migrations: the old single list (`sites`) goes to the general list, without the sites of the predefined lists; until 1.0 there were two unload delays, the current list's `unloadCurrentAfter` is migrated to `settings.unloadAfter`.
@@ -141,6 +142,7 @@ Kept out of `main.js` and the overlay page so that they can be unit tested:
 - `downloads.js`: `shownFileName` (a downloaded file's name as shown, in the save dialog and the downloads), `isRunnableFile` (programs, scripts, installers and shortcuts, never opened from the downloads), `asksWhereToSave` (whether a download goes through the save dialog, by `settings.downloadConfirm`), `savedFileName` and `numberedName` (the name of a file saved without asking, and of the next free one); the download history: `loadDownloads`, `pruneDownloads`, `downloadsFile` (the content of `downloads.json`), `panelEntries`; also loaded by `index.html` as `OverlayDownloads`, for `filterDownloads`, `downloadLists`, `groupByDay` and `formatSize`.
 - `overlay-page.js`: the overlay page's address (`PAGE_URL`), the files served (`PAGE_FILES`) and `pageFile` (the file an address asks for).
 - `data-dir.js`: `userDataDir` (the data folder of the packages, of the app run from the sources, of a test), `seedDevData` (the first development folder, from the packaged app's preferences).
+- `window-zoom.js`: the window's saved positions (`loadPositions`, `addPosition`, `removePosition`, `sameBounds`, `isValidBounds`), the names of the screens by where they are compared with the primary one (`screenNames`), the drawing of a position on its screen (`screenPreview`) and the content of the zoom button's menu (`zoomMenuState`).
 - `context-menu.js`: `contextMenuItems` and `tabMenuItems`, which items the context menus of the pages and of the tabs have, turned into the menus by `main.js`.
 - `permissions.js`: `permissionDecision` (allow, deny or ask the user, for the permissions asked by the site pages), `permissionGranted` (the synchronous checks), `linkScheme` and `requestingHost` (shown in the confirmation of a link to another application).
 

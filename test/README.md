@@ -15,7 +15,7 @@ trace (`npx playwright show-trace trace.zip`) of the failure.
 ## Unit tests (`test/unit/`)
 
 `node:test`, no dependencies: the modules that do not need Electron
-(`urls.js`, `suggest.js`, `settings.js`, `history.js`, `downloads.js`, `versions.js`, `accelerator.js`, `context-menu.js`,
+(`urls.js`, `suggest.js`, `settings.js`, `history.js`, `downloads.js`, `versions.js`, `accelerator.js`, `context-menu.js`, `window-zoom.js`,
 `bookmarks.js`, `platform/hosted.js`,
 `platform/desktop-entries.js`) and the data shipped with the app
 (locales: same keys and placeholders as `en.json`, keys used by the code
@@ -65,7 +65,8 @@ like a web page. `helpers.js`:
 - Do not press Enter in the address bar on the address the tab is already on: the page moves the keyboard to the webview at the keydown, the keyup reaches the page while it reloads, and Playwright can wait forever for its acknowledgement (a real keyboard does not). To visit the page again use the Reload button (`#nav-reload`).
 - Downloads: in test mode the system's Downloads folder is `downloads` in the test's folder (`main.js`), never the user's.
 - `focus.spec.js` needs a window manager that moves the focus between
-  windows: skipped on the Linux runner (xvfb has none).
+  windows: skipped on the Linux runner (xvfb has none); so is the
+  maximizing test of `zoom-button.spec.js`.
 
 In test mode Chromium has a fake camera and microphone, so that a site's request reaches the permission handler also on machines without them. The developer tools are off, as in the packages (`DEV_TOOLS` in `main.js`), so that the UI tests check it.
 
