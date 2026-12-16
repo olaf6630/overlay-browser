@@ -2650,7 +2650,8 @@ zoomBtn.onpointerdown = (e) => {
 document.addEventListener('pointerup', (e) => {
   if (!zoomDragging || e.button !== 0) return;
   zoomDragging = false;
-  const item = e.target.closest?.('#zoom-menu button');
+  // Not the removal of a position: only by its own click.
+  const item = e.target.closest?.('#zoom-menu button:not(.zoom-remove)');
   if (item && !item.disabled && !zoomMenu.hidden) item.click();
 });
 zoomBtn.onpointerup = cancelZoomHold;
