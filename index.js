@@ -2654,6 +2654,36 @@ window.addEventListener('focus', () => {
   if (isSite(active) && !closeDialog) webviews.get(active)?.focus();
 });
 
+// While a dialog is open the keyboard stays in it (the dialogs are modal).
+// Chromium can hand the focus to a site's page behind it on its own: on
+// macOS, on a slow machine, a few ms after the dialog took the focus,
+// without any focus() of ours (#45); `inert` does not prevent it. The
+// focus then goes back to the dialog's element that had it last.
+// Remembered with the opening of the dialog it belongs to (each opening
+// sets a new closeDialog): a dialog shown again does not get back the
+// element of the previous time (the Cancel clicked then).
+let dialogFocus = null;   // { element, owner: closeDialog }
+document.addEventListener('focusin', (e) => {
+  if (closeDialog && e.target.closest?.('.modal')) dialogFocus = { element: e.target, owner: closeDialog };
+});
+window.addEventListener('blur', () => {
+  // A blur of the page with a webview focused: the focus went into the
+  // site's page, the window still has it (otherwise the dialog's element
+  // stays the active one).
+  if (!closeDialog || document.activeElement?.tagName !== 'WEBVIEW') return;
+  setTimeout(() => {
+    const dialog = [...document.querySelectorAll('.modal')].find((m) => !m.hidden);
+    if (!closeDialog || !dialog || document.activeElement?.tagName !== 'WEBVIEW') return;
+    const usable = (el) => el && dialog.contains(el) && !el.disabled && el.checkVisibility();
+    const last = dialogFocus?.owner === closeDialog ? dialogFocus.element : null;
+    const target = usable(last) ? last
+      : [...dialog.querySelectorAll('[tabindex="0"], input, select, textarea, button')].find(usable);
+    if (!target) return;
+    logAction('focus taken back by the dialog');
+    target.focus();
+  });
+});
+
 homeBtn.onclick = () => activate(null);
 browseBtn.onclick = () => activate(BROWSE);
 // As on the sites' tabs (renderTabs and the keys of tabsEl).
