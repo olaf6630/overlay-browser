@@ -273,9 +273,11 @@ span.suggest-icon { background: #3a3a3a; }
 #welcome-head { display: flex; align-items: center; gap: 12px; }
 #welcome-head img { flex: none; height: 36px; }
 #welcome-title { margin: 0; font-size: 20px; font-weight: 500; line-height: 1.2; }
-#welcome-intro p, #welcome-notes li { line-height: 1.4; }
-#welcome-intro p { margin: 14px 0; }
-#welcome-intro kbd { padding: 1px 6px; }
+/* One step at a time; at the left of the buttons, which step of how many */
+.welcome-step p, #welcome-notes li { line-height: 1.4; }
+.welcome-step p { margin: 14px 0; }
+.welcome-step kbd { padding: 1px 6px; }
+#welcome-progress { margin-right: auto; align-self: center; font-size: 13px; color: #999; }
 #welcome-notes h2 { margin: 18px 0 8px; font-size: 15px; font-weight: 500; color: #bbb; }
 #welcome-notes ul { margin: 0; padding-left: 20px; }
 #welcome-notes li + li { margin-top: 4px; }

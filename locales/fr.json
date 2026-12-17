@@ -115,6 +115,9 @@
   "welcome.version": "Nouveautés de la version {version}",
   "welcome.notes.1.1": "Historique de navigation, avec l'onglet Historique et des suggestions dans la barre d'adresse\nTéléchargements, avec leur panneau et leur historique\nPositions de la fenêtre enregistrées depuis le bouton à l'extrémité droite de la barre d'onglets\nMarque-pages ajoutés à une autre liste, et liens déposés sur la page Marque-pages ou l'onglet Naviguer",
   "welcome.continue": "Continuer",
+  "welcome.next": "Suivant",
+  "welcome.back": "Précédent",
+  "welcome.progress": "{step} sur {total}",
 
   "home.empty": "Aucun marque-page. Ajoutez-en un ci-dessous.",
   "home.listsDesc": "Chaque application a sa propre liste de marque-pages : quand vous affichez Overlay Browser au-dessus d'une application, un jeu par exemple, c'est sa liste qui est utilisée.",

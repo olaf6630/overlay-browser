@@ -115,6 +115,9 @@
   "welcome.version": "New in version {version}",
   "welcome.notes.1.1": "Browsing history, with the History tab and suggestions in the address bar\nDownloads, with their panel and their history\nWindow positions saved from the button at the right end of the tab bar\nBookmarks added to another list, and links dropped onto the Bookmarks page or the Browse tab",
   "welcome.continue": "Continue",
+  "welcome.next": "Next",
+  "welcome.back": "Back",
+  "welcome.progress": "{step} of {total}",
 
   "home.empty": "No bookmarks. Add one below.",
   "home.listsDesc": "Each application has its own list of bookmarks: when you show Overlay Browser over an application, a game for example, its list is used.",

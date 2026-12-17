@@ -7,7 +7,7 @@ const { OPACITY_RANGE, UNLOAD_RANGE, HISTORY_DAYS, isValidSetting, loadSettings 
 const history = require('./history');
 const { searchHistory } = require('./suggest');
 const { newestRelease } = require('./versions');
-const { welcomeContent, isNewerVersion } = require('./welcome');
+const { welcomeContent, introSteps, isNewerVersion } = require('./welcome');
 const { parseAccelerator, acceleratorLabel } = require('./accelerator');
 const { contextMenuItems, tabMenuItems } = require('./context-menu');
 const { isLocalUrl, popupTitle } = require('./urls');
@@ -153,6 +153,9 @@ function loadPrefs() {
     // Version these preferences were last used with, once the welcome panel
     // was closed (see 'welcome panel'); null in those of 1.0 and older.
     lastVersion: typeof loaded.lastVersion === 'string' ? loaded.lastVersion : null,
+    // The introduction of a new install not closed yet: shown again at the
+    // next start, also if the preferences were saved meanwhile.
+    introPending: loaded.introPending === true,
     // Bookmarks file of the browser source read last (the sources' ids are
     // positions in the list, which changes with the browsers installed).
     bookmarkSource: typeof loaded.bookmarkSource === 'string' ? loaded.bookmarkSource : null,
@@ -1596,6 +1599,7 @@ handle('state:load', () => ({
   updates: UPDATES_ENABLED,    // false: no check for new versions, the option is hidden
   update: updateState(),       // newer version to tell about, or null
   welcome,                     // content of the welcome panel to show, or null
+  welcomeIntro: introSteps(),  // steps of the introduction opened from About
 }));
 handle('tab:menu', (_e, tab) => showTabMenu(tab));
 const validIndex = (i) => Number.isInteger(i) && i >= 0 && i < prefs.windowPositions.length;
@@ -1657,8 +1661,11 @@ let welcome = null;   // content of the panel shown at startup, until it is clos
 
 function initWelcome(install) {
   if (!WELCOME_ENABLED) return;
-  welcome = welcomeContent({ install, lastVersion: prefs.lastVersion, current: app.getVersion() });
-  if (!welcome && isNewerVersion(app.getVersion(), prefs.lastVersion)) {
+  welcome = welcomeContent({ install: install || prefs.introPending, lastVersion: prefs.lastVersion, current: app.getVersion() });
+  if (welcome?.kind === 'install' && !prefs.introPending) {
+    prefs.introPending = true;
+    savePrefs();
+  } else if (!welcome && isNewerVersion(app.getVersion(), prefs.lastVersion)) {
     prefs.lastVersion = app.getVersion();
     savePrefs();
   }
@@ -1675,6 +1682,7 @@ handle('welcome:close', () => {
   if (!welcome) return;
   welcome = null;
   log('welcome: closed');
+  prefs.introPending = false;
   if (isNewerVersion(app.getVersion(), prefs.lastVersion)) prefs.lastVersion = app.getVersion();
   savePrefs();
 });

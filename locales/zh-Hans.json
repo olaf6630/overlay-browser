@@ -115,6 +115,9 @@
   "welcome.version": "{version} 版新功能",
   "welcome.notes.1.1": "浏览历史记录，包括“历史记录”标签页和地址栏中的建议\n下载，包括下载面板和下载历史记录\n通过标签栏最右侧的按钮保存窗口位置\n将书签添加到其他列表，以及将链接拖放到“书签”页面或“浏览”标签页",
   "welcome.continue": "继续",
+  "welcome.next": "下一步",
+  "welcome.back": "上一步",
+  "welcome.progress": "{step}/{total}",
 
   "home.empty": "没有书签。在下方添加一个。",
   "home.listsDesc": "每个应用程序都有自己的书签列表：当你在某个应用程序（例如游戏）上方显示 Overlay Browser 时，就会使用该应用程序的列表。",

@@ -115,6 +115,9 @@
   "welcome.version": "Novidades da versão {version}",
   "welcome.notes.1.1": "Histórico de navegação, com a aba Histórico e sugestões na barra de endereço\nDownloads, com seu painel e seu histórico\nPosições da janela salvas pelo botão na extremidade direita da barra de abas\nFavoritos adicionados a outra lista, e links soltos na página Favoritos ou na aba Navegar",
   "welcome.continue": "Continuar",
+  "welcome.next": "Avançar",
+  "welcome.back": "Voltar",
+  "welcome.progress": "{step} de {total}",
 
   "home.empty": "Nenhum favorito. Adicione um abaixo.",
   "home.listsDesc": "Cada aplicativo tem sua própria lista de favoritos: quando você mostra o Overlay Browser sobre um aplicativo, um jogo por exemplo, a lista dele é usada.",

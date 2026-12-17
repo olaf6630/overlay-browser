@@ -115,6 +115,9 @@
   "welcome.version": "Novedades de la versión {version}",
   "welcome.notes.1.1": "Historial de navegación, con la pestaña Historial y sugerencias en la barra de direcciones\nDescargas, con su panel y su historial\nPosiciones de la ventana guardadas desde el botón del extremo derecho de la barra de pestañas\nMarcadores añadidos a otra lista, y enlaces soltados en la página Marcadores o en la pestaña Navegar",
   "welcome.continue": "Continuar",
+  "welcome.next": "Siguiente",
+  "welcome.back": "Atrás",
+  "welcome.progress": "{step} de {total}",
 
   "home.empty": "No hay marcadores. Añade uno abajo.",
   "home.listsDesc": "Cada aplicación tiene su propia lista de marcadores: cuando muestras Overlay Browser sobre una aplicación, por ejemplo un juego, se usa su lista.",

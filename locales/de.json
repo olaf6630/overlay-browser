@@ -115,6 +115,9 @@
   "welcome.version": "Neu in Version {version}",
   "welcome.notes.1.1": "Verlauf, mit dem Tab Verlauf und Vorschlägen in der Adressleiste\nDownloads, mit ihrem Fenster und ihrem Verlauf\nFensterpositionen, gespeichert über die Schaltfläche am rechten Ende der Tableiste\nLesezeichen zu einer anderen Liste hinzufügen, und Links auf die Seite Lesezeichen oder den Tab Surfen ziehen",
   "welcome.continue": "Weiter",
+  "welcome.next": "Weiter",
+  "welcome.back": "Zurück",
+  "welcome.progress": "{step} von {total}",
 
   "home.empty": "Keine Lesezeichen. Füge unten eines hinzu.",
   "home.listsDesc": "Jede Anwendung hat ihre eigene Lesezeichenliste: Wenn du Overlay Browser über einer Anwendung anzeigst, zum Beispiel einem Spiel, wird ihre Liste verwendet.",

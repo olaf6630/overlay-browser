@@ -115,6 +115,9 @@
   "welcome.version": "Novità della versione {version}",
   "welcome.notes.1.1": "Cronologia di navigazione, con la scheda Cronologia e i suggerimenti nella barra dell'indirizzo\nDownload, con il loro pannello e la loro cronologia\nPosizioni della finestra salvate dal pulsante all'estremità destra della barra delle schede\nSegnalibri aggiunti a un'altra lista, e link trascinati sulla pagina Segnalibri o sulla scheda Naviga",
   "welcome.continue": "Continua",
+  "welcome.next": "Avanti",
+  "welcome.back": "Indietro",
+  "welcome.progress": "{step} di {total}",
 
   "home.empty": "Nessun segnalibro. Aggiungine uno qui sotto.",
   "home.listsDesc": "Ogni applicazione ha la sua lista di segnalibri: quando mostri Overlay Browser sopra un'applicazione, ad esempio un gioco, si usa la sua lista.",

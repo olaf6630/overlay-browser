@@ -2520,32 +2520,52 @@ aboutCopy.onclick = async () => {
 };
 $('about-more').onclick = () => {
   logAction('welcome panel opened from About');
-  openWelcome({ kind: 'install' }, false);
+  openWelcome({ kind: 'install', steps: welcomeIntro }, false);
 };
 
 // ---------- welcome panel ----------
 //
 // Shown at startup after an install or an update (state.welcome, decided by
-// main.js with welcome.js), and from About ("How it works"): the
-// introduction (what the app is, the shortcut, where the tray icon is, a
-// list per game) or the highlights of the versions since the one last used.
-// The panel of the startup closes only with its button, which tells
+// main.js with welcome.js), and from About ("How it works", the steps of
+// state.welcomeIntro). Its content is a sequence of steps, one shown at a
+// time, each a section of the panel (data-step): the introduction (what
+// the app is and how to show it, then how it works), the highlights of the
+// versions since the one last used, other content tied to a version. Back
+// and Next move between them; on the last one the button closes the panel.
+// The panel of the startup closes only with that button, which tells
 // main.js ('welcome:close', prefs.lastVersion): hidden with it open, the
-// overlay shows it again. The one of About closes as the other dialogs.
+// overlay shows it again on the same step. The one of About closes as the
+// other dialogs.
 
 const welcomePanel = $('welcome');
+const welcomeBack = $('welcome-back'), welcomeNext = $('welcome-next');
 let welcomeContent = null;    // what the panel shows, null when closed
+let welcomeIntro = [];        // steps of the introduction (state.welcomeIntro)
+let welcomeSteps = [];        // the steps the page has a section for
+let welcomeStep = 0;          // index of the step shown
 let welcomeStartup = false;   // the panel of the startup, not closed yet
 const TRAY_TEXT = { win32: 'welcome.trayWindows', darwin: 'welcome.trayMac' };
+const stepSection = (id) => welcomePanel.querySelector(`.welcome-step[data-step="${id}"]`);
 
 function renderWelcome() {
   const w = welcomeContent;
   if (!w) return;
-  const install = w.kind === 'install';
-  $('welcome-title').textContent = t(install ? 'welcome.installTitle' : 'welcome.updateTitle');
-  $('welcome-intro').hidden = !install;
-  $('welcome-notes').hidden = install;
-  // The shortcut in a <kbd> within its sentence.
+  $('welcome-title').textContent = t(w.kind === 'install' ? 'welcome.installTitle' : 'welcome.updateTitle');
+  const step = welcomeSteps[welcomeStep];
+  for (const section of welcomePanel.querySelectorAll('.welcome-step')) section.hidden = section.dataset.step !== step.id;
+  if (step.id === 'welcome') renderWelcomeIntro();
+  if (step.id === 'notes') renderWelcomeNotes(step.notes);
+  const last = welcomeStep === welcomeSteps.length - 1;
+  $('welcome-progress').hidden = welcomeSteps.length < 2;
+  $('welcome-progress').textContent = t('welcome.progress', { step: welcomeStep + 1, total: welcomeSteps.length });
+  welcomeBack.hidden = welcomeStep === 0;
+  welcomeNext.textContent = !last ? t(stepSection(welcomeSteps[welcomeStep + 1].id).dataset.nextLabel || 'welcome.next')
+    : !welcomeStartup ? t('about.close')
+    : t(w.kind === 'install' ? 'welcome.start' : 'welcome.continue');
+}
+
+// The shortcut in a <kbd> within its sentence, and where the tray icon is.
+function renderWelcomeIntro() {
   const line = $('welcome-shortcut');
   if (currentShortcut) {
     const [before, after = ''] = t('welcome.shortcut').split('{shortcut}');
@@ -2556,8 +2576,11 @@ function renderWelcome() {
     line.textContent = t('welcome.shortcutNone');
   }
   $('welcome-tray').textContent = t(TRAY_TEXT[os] ?? 'welcome.trayLinux');
-  // The highlights of each version: one item per line of its text.
-  $('welcome-notes').replaceChildren(...(w.notes ?? []).flatMap(({ version, key }) => {
+}
+
+// The highlights of each version: one item per line of its text.
+function renderWelcomeNotes(notes) {
+  $('welcome-notes').replaceChildren(...notes.flatMap(({ version, key }) => {
     const title = document.createElement('h2');
     title.textContent = t('welcome.version', { version: version.replace(/\.0$/, '') });
     const items = document.createElement('ul');
@@ -2568,17 +2591,22 @@ function renderWelcome() {
     }));
     return [title, items];
   }));
-  $('welcome-close').textContent = t(!welcomeStartup ? 'about.close' : install ? 'welcome.start' : 'welcome.continue');
 }
 
+// Returns false if there is no step to show (none the page knows).
 function openWelcome(content, startup) {
   closeDialog?.(null);   // one dialog at a time
+  const steps = content.steps.filter((s) => stepSection(s.id));
+  if (!steps.length) return false;
   welcomeContent = content;
+  welcomeSteps = steps;
+  welcomeStep = 0;
   welcomeStartup = startup;
   renderWelcome();
   welcomePanel.hidden = false;
   closeDialog = closeWelcomeDialog;
-  setTimeout(() => $('welcome-close').focus());
+  setTimeout(() => welcomeNext.focus());
+  return true;
 }
 // Esc, a click outside, another dialog opening: the panel of the startup stays.
 function closeWelcomeDialog() {
@@ -2589,13 +2617,23 @@ function hideWelcome() {
   welcomePanel.hidden = true;
   welcomeContent = null;
 }
-$('welcome-close').onclick = () => {
+function finishWelcome() {
   if (welcomeStartup) {
     welcomeStartup = false;
     window.overlay.closeWelcome();
   }
   hideWelcome();
+}
+function goToWelcomeStep(index) {
+  welcomeStep = index;
+  renderWelcome();
+  welcomeNext.focus();
+}
+welcomeNext.onclick = () => {
+  if (welcomeStep < welcomeSteps.length - 1) goToWelcomeStep(welcomeStep + 1);
+  else finishWelcome();
 };
+welcomeBack.onclick = () => { if (welcomeStep > 0) goToWelcomeStep(welcomeStep - 1); };
 welcomePanel.addEventListener('mousedown', (e) => { if (e.target === welcomePanel) closeDialog?.(null); });
 
 // When the window gets focus, the keyboard goes to the open site
@@ -3822,6 +3860,7 @@ languageSelect.onchange = async () => {
   $('app-version').textContent = t('home.version', { version: state.version });
   $('about-version').textContent = t('home.version', { version: state.version });
   about = state.about;
+  welcomeIntro = state.welcomeIntro;
   $('check-updates-setting').hidden = !state.updates;
   update = state.update;
   renderUpdate();
@@ -3831,8 +3870,8 @@ languageSelect.onchange = async () => {
   lookupPreset();
   // After an install or an update: the overlay shows with the panel.
   if (state.welcome) {
-    openWelcome(state.welcome, true);
-    window.overlay.welcomeReady();
+    if (openWelcome(state.welcome, true)) window.overlay.welcomeReady();
+    else window.overlay.closeWelcome();   // nothing this page can show
   }
   for (const l of lists) for (const site of l.sites) if (!site.title) resolveTitle(site);
 })();

@@ -267,15 +267,22 @@
         <img src="assets/logo.png" alt="">
         <h1 id="welcome-title"></h1>
       </div>
-      <div id="welcome-intro">
+      <!-- One section per step (data-step: its id in welcome.js), shown one at
+           a time; data-next-label: the locale key of the button that leads
+           to it, if not "Next" -->
+      <section class="welcome-step" data-step="welcome">
         <p data-i18n="welcome.intro"></p>
         <p id="welcome-shortcut"></p>
         <p id="welcome-tray"></p>
+      </section>
+      <section class="welcome-step" data-step="howItWorks">
         <p data-i18n="welcome.lists"></p>
-      </div>
-      <div id="welcome-notes"></div>
+      </section>
+      <section class="welcome-step" data-step="notes" id="welcome-notes"></section>
       <div class="buttons">
-        <button type="button" id="welcome-close" class="primary"></button>
+        <span id="welcome-progress"></span>
+        <button type="button" id="welcome-back" data-i18n="welcome.back"></button>
+        <button type="button" id="welcome-next" class="primary"></button>
       </div>
     </div>
   </div>

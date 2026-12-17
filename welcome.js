@@ -6,6 +6,10 @@
 // - Update: the content of the versions in between, if any (none for a
 //   version with fixes only).
 // - Same version, older one (downgrade): nothing.
+//
+// The content is a sequence of steps, shown one at a time, each { id }
+// plus its data: the page has a section per id (data-step in index.html),
+// and moves from one to the next with its buttons.
 const { parseVersion, compareVersions } = require('./versions');
 
 // What a version shows to who updates to it from an older one, oldest
@@ -19,21 +23,32 @@ const RELEASES = [
   { version: '1.1.0', notes: 'welcome.notes.1.1' },
 ];
 
+// The introduction, also opened from About: what the app is and how to
+// show it, then how it works.
+const INTRO_STEPS = ['welcome', 'howItWorks'];
+// After an install: the introduction, then what to set up first (a step of
+// choices, e.g. 'setup', goes here: not in the introduction of About).
+const INSTALL_STEPS = [...INTRO_STEPS];
+
+const introSteps = () => INTRO_STEPS.map((id) => ({ id }));
+
 // Only the x.y.z numbers: a version and its prereleases are the same here.
 function compareCore(a, b) {
   for (let i = 0; i < 3; i++) if (a.core[i] !== b.core[i]) return a.core[i] - b.core[i];
   return 0;
 }
 
-// The panel's content: { kind: 'install' }, { kind: 'update', notes:
-// [{ version, key }], extras: [name] }, or null when there is nothing to
-// show. `install`: no preferences yet; `lastVersion`: prefs.lastVersion
-// (null: preferences of a version that did not save it, 1.0 or older);
-// `current`: the running version.
+// The panel's content, { kind: 'install' | 'update', steps }, or null when
+// there is nothing to show. The steps of an update: the highlights
+// ({ id: 'notes', notes: [{ version, key }] }), then a step per extra
+// content ({ id: name }), once even if several versions have it.
+// `install`: no preferences yet; `lastVersion`: prefs.lastVersion (null:
+// preferences of a version that did not save it, 1.0 or older); `current`:
+// the running version.
 function welcomeContent({ install, lastVersion, current, releases = RELEASES }) {
   const cur = parseVersion(current);
   if (!cur) return null;
-  if (install) return { kind: 'install' };
+  if (install) return { kind: 'install', steps: INSTALL_STEPS.map((id) => ({ id })) };
   const last = lastVersion ? parseVersion(lastVersion) : null;
   if (last && compareCore(last, cur) >= 0) return null;
   const between = releases.filter((r) => {
@@ -42,7 +57,8 @@ function welcomeContent({ install, lastVersion, current, releases = RELEASES }) 
   });
   const notes = between.filter((r) => r.notes).map((r) => ({ version: r.version, key: r.notes }));
   const extras = [...new Set(between.flatMap((r) => r.extras ?? []))];
-  return notes.length || extras.length ? { kind: 'update', notes, extras } : null;
+  const steps = [...(notes.length ? [{ id: 'notes', notes }] : []), ...extras.map((id) => ({ id }))];
+  return steps.length ? { kind: 'update', steps } : null;
 }
 
 // Whether prefs.lastVersion must become the running version: it is missing,
@@ -54,4 +70,4 @@ function isNewerVersion(current, lastVersion) {
   return !last || compareVersions(cur, last) > 0;
 }
 
-module.exports = { RELEASES, welcomeContent, isNewerVersion };
+module.exports = { RELEASES, welcomeContent, introSteps, isNewerVersion };
