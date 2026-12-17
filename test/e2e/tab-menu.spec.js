@@ -204,6 +204,48 @@ test('menu of the Browse tab: its page\'s current address', async () => {
   expect(log()).not.toContain(server.base);
 });
 
+test('a dialog keeps the keyboard when a site\'s page takes the focus', async () => {
+  const a = site(server.url('/A'), 'A'), b = site(server.url('/B'), 'B');
+  const other = list({ exe: 'other' }, [], { name: 'Other' });
+  o = await launch({ prefs: { lists: [list(null, [a, b], { activeTab: b.id }), other] } });
+  const { page, app } = o;
+  await o.inSite(b.url, (d) => d.title);
+  await recordMenus(app);
+  // What Chromium can do on its own on a slow Mac (#45): the focus moves
+  // into the open site's page, behind the dialog.
+  const siteTakesFocus = () => page.evaluate(() => document.querySelector('webview').focus());
+  const log = () => require('fs').readFileSync(require('path').join(o.dir, 'overlay.log'), 'utf8');
+
+  await tabs(page).nth(0).click({ button: 'right' });
+  await menuItems(app, 1);
+  await choose(app, 'Add to another list…');
+  await expect(page.locator('#copy-lists')).toBeFocused();
+  await siteTakesFocus();
+  await expect.poll(log).toContain('focus taken back by the dialog');
+  await expect(page.locator('#copy-lists')).toBeFocused();
+  // The element that had it last, not the first one.
+  await page.locator('#copy-cancel').focus();
+  await siteTakesFocus();
+  await expect(page.locator('#copy-cancel')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#copy-dialog')).toBeHidden();
+
+  // The other dialogs too: the confirmation of the removal.
+  await tabs(page).nth(0).click({ button: 'right' });
+  await menuItems(app, 2);
+  await choose(app, 'Remove bookmark');
+  await expect(page.locator('#dialog')).toBeVisible();
+  await expect(page.locator('#dialog-ok')).toBeFocused();
+  await siteTakesFocus();
+  await expect(page.locator('#dialog-ok')).toBeFocused();
+  await page.locator('#dialog-cancel').click();
+  await expect(page.locator('#dialog')).toBeHidden();
+
+  // Without a dialog the site's page keeps it.
+  await siteTakesFocus();
+  await expect.poll(() => page.evaluate(() => document.activeElement.tagName)).toBe('WEBVIEW');
+});
+
 test('Add to another list: a copy of the bookmark in the list chosen, not where it is already', async () => {
   const icon = 'data:image/png;base64,iVBORw0KGgo=';
   const a = { ...site(server.url('/A'), 'A'), icon, iconSrc: server.url('/A/icon.png') };

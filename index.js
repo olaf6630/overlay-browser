@@ -2654,6 +2654,31 @@ window.addEventListener('focus', () => {
   if (isSite(active) && !closeDialog) webviews.get(active)?.focus();
 });
 
+// While a dialog is open the keyboard stays in it (the dialogs are modal).
+// Chromium can hand the focus to a site's page behind it on its own: on
+// macOS, on a slow machine, a few ms after the dialog took the focus,
+// without any focus() of ours (#45); `inert` does not prevent it. The
+// focus then goes back to the dialog's element that had it last.
+let dialogFocus = null;
+document.addEventListener('focusin', (e) => {
+  if (closeDialog && e.target.closest?.('.modal')) dialogFocus = e.target;
+});
+window.addEventListener('blur', () => {
+  // A blur of the page with a webview focused: the focus went into the
+  // site's page, the window still has it (otherwise the dialog's element
+  // stays the active one).
+  if (!closeDialog || document.activeElement?.tagName !== 'WEBVIEW') return;
+  setTimeout(() => {
+    const dialog = [...document.querySelectorAll('.modal')].find((m) => !m.hidden);
+    if (!closeDialog || !dialog || document.activeElement?.tagName !== 'WEBVIEW') return;
+    const target = dialogFocus && dialog.contains(dialogFocus) && !dialogFocus.disabled ? dialogFocus
+      : dialog.querySelector('[tabindex="0"], input:not([disabled]), button:not([disabled])');
+    if (!target) return;
+    logAction('focus taken back by the dialog');
+    target.focus();
+  });
+});
+
 homeBtn.onclick = () => activate(null);
 browseBtn.onclick = () => activate(BROWSE);
 // As on the sites' tabs (renderTabs and the keys of tabsEl).
