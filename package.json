@@ -15,7 +15,8 @@
     "dist:store": "electron-builder --win appx",
     "dist:linux": "electron-builder --linux",
     "dist:mac": "electron-builder --mac",
-    "check:fuses": "node test/check-fuses.js"
+    "check:fuses": "node test/check-fuses.js",
+    "welcome-pictures": "node scripts/welcome-pictures.js"
   },
   "keywords": [],
   "author": "Fabrizio Di Giuseppe",

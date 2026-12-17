@@ -52,6 +52,7 @@ Read the relevant document when the task needs it, not up front:
 | `build/` | Package icons and AppX tiles. |
 | `store/` | Microsoft Store submission material. |
 | `test/` | Unit tests (`test/unit/`) and UI tests (`test/e2e/`). |
+| `scripts/` | Development scripts: `welcome-pictures.js` makes the pictures of the welcome panel (`npm run welcome-pictures`). |
 | `docs/` | Documentation, see [Documentation](#documentation). |
 | `.github/workflows/` | `test.yml` (tests on pushes to `release/**` and on pull requests), release workflow (on `v*` tags), `store.yml` (manual AppX build). |
 

@@ -155,3 +155,19 @@ test('the introduction from About', async () => {
   await expect(panel(page)).toBeHidden();
   expect(o.savedPrefs().lastVersion ?? null).toBeNull();
 });
+
+test('the picture of the lists is in the language of the app', async () => {
+  o = await launch({ prefs: { settings: { language: 'it' } } });
+  const { page } = o;
+  await page.locator('#about-btn').click();
+  await page.locator('#about-more').click();
+  await next(page).click();
+  const picture = step(page, 'howItWorks').locator('.welcome-picture');
+  await expect(picture).toHaveAttribute('src', 'assets/welcome/lists-it.png');
+  await expect.poll(() => picture.evaluate((img) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
+  // Changed with the language.
+  await page.keyboard.press('Escape');
+  await page.locator('#settings-btn').click();
+  await page.locator('#opt-language').selectOption('de');
+  await expect(picture).toHaveAttribute('src', 'assets/welcome/lists-de.png');
+});

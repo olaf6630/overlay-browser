@@ -271,7 +271,7 @@ span.suggest-icon { background: #3a3a3a; }
 /* Welcome panel: at startup after an install or an update, and from About */
 /* The same size at every step, the window permitting: the head and the
    buttons stay where they are, a step longer than the room scrolls */
-#welcome .box { display: flex; flex-direction: column; width: min(640px, calc(100vw - 32px)); height: min(460px, calc(100vh - 32px)); padding: 22px 24px; }
+#welcome .box { display: flex; flex-direction: column; width: min(736px, calc(100vw - 32px)); height: min(490px, calc(100vh - 32px)); padding: 22px 24px; }
 .welcome-step { flex: 1; min-height: 0; overflow-y: auto; margin-top: 6px; }
 #welcome .buttons { flex: none; }
 #welcome-head { flex: none; display: flex; align-items: center; gap: 12px; }

@@ -3810,6 +3810,8 @@ function applyI18n(state) {
   for (const el of document.querySelectorAll('[data-i18n-title]')) el.title = t(el.dataset.i18nTitle);
   for (const el of document.querySelectorAll('[data-i18n-label]')) el.setAttribute('aria-label', t(el.dataset.i18nLabel));
   for (const el of document.querySelectorAll('[data-i18n-placeholder]')) el.placeholder = t(el.dataset.i18nPlaceholder);
+  // Pictures of the app, one file per language (LOCALIZED_FILES in overlay-page.js).
+  for (const el of document.querySelectorAll('[data-i18n-picture]')) el.src = el.dataset.i18nPicture.replace('{lang}', i18n.language);
   renderLanguageSelect();
   renderAccents();
 }
