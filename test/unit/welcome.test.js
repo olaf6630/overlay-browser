@@ -2,46 +2,71 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { RELEASES, welcomeContent, introSteps, isNewerVersion } = require('../../welcome');
+const { FEATURES, RELEASES, welcomeContent, introSteps, isNewerVersion } = require('../../welcome');
 
+const features = [
+  { id: 'lists', since: '1.0.0' },
+  { id: 'history', since: '1.1.0' },
+  { id: 'downloads', since: '1.1.0' },
+  { id: 'login', since: '1.2.0' },
+];
 const releases = [
   { version: '1.1.0', notes: 'n.1.1' },
   { version: '1.1.1' },   // fixes only
   { version: '1.2.0', notes: 'n.1.2', extras: ['startAtLogin'] },
   { version: '1.3.0', extras: ['startAtLogin', 'other'] },
 ];
-const content = (lastVersion, current, install = false) => welcomeContent({ install, lastVersion, current, releases });
+const content = (lastVersion, current, install = false) => welcomeContent({ install, lastVersion, current, features, releases });
 
 const notes = (...n) => ({ id: 'notes', notes: n });
-const install = { kind: 'install', steps: [{ id: 'welcome' }, { id: 'howItWorks' }] };
+const install = { kind: 'install', steps: [{ id: 'welcome' }, { id: 'lists' }, { id: 'history' }, { id: 'downloads' }, { id: 'login' }] };
 
-test('welcomeContent: new install, the introduction', () => {
+test('welcomeContent: new install, the introduction with every feature', () => {
   assert.deepEqual(content(null, '1.2.0', true), install);
   assert.deepEqual(content('1.0.0', '1.2.0', true), install);
 });
 
 test('introSteps: the introduction of About, the steps of an install', () => {
-  assert.deepEqual(introSteps(), [{ id: 'welcome' }, { id: 'howItWorks' }]);
+  assert.deepEqual(introSteps(features), install.steps);
+  assert.deepEqual(introSteps(), [{ id: 'welcome' }, ...FEATURES.map(({ id }) => ({ id }))]);
   // The install starts with them (a setup step may follow, not in About).
-  assert.deepEqual(install.steps.slice(0, introSteps().length), introSteps());
+  assert.deepEqual(welcomeContent({ install: true, current: '1.1.0' }).steps.slice(0, introSteps().length), introSteps());
 });
 
-test('welcomeContent: update, the versions in between', () => {
-  assert.deepEqual(content('1.0.0', '1.1.1'), { kind: 'update', steps: [notes({ version: '1.1.0', key: 'n.1.1' })] });
-  // The highlights, then a step per extra content.
-  assert.deepEqual(content('1.1.0', '1.2.0'), {
-    kind: 'update', steps: [notes({ version: '1.2.0', key: 'n.1.2' }), { id: 'startAtLogin' }],
+test('welcomeContent: update, the features and highlights of the versions in between', () => {
+  // The steps of the features, with their version, then the highlights.
+  assert.deepEqual(content('1.0.0', '1.1.1'), {
+    kind: 'update',
+    steps: [{ id: 'history', since: '1.1.0' }, { id: 'downloads', since: '1.1.0' }, notes({ version: '1.1.0', key: 'n.1.1' })],
   });
-  // Several versions: their highlights in one step, each extra once.
+  // Then a step per extra content.
+  assert.deepEqual(content('1.1.0', '1.2.0'), {
+    kind: 'update', steps: [{ id: 'login', since: '1.2.0' }, notes({ version: '1.2.0', key: 'n.1.2' }), { id: 'startAtLogin' }],
+  });
+  // Several versions: all their features, their highlights in one step,
+  // each extra once.
   assert.deepEqual(content('1.0.2', '1.3.0'), {
     kind: 'update',
-    steps: [notes({ version: '1.1.0', key: 'n.1.1' }, { version: '1.2.0', key: 'n.1.2' }), { id: 'startAtLogin' }, { id: 'other' }],
+    steps: [
+      { id: 'history', since: '1.1.0' }, { id: 'downloads', since: '1.1.0' }, { id: 'login', since: '1.2.0' },
+      notes({ version: '1.1.0', key: 'n.1.1' }, { version: '1.2.0', key: 'n.1.2' }), { id: 'startAtLogin' }, { id: 'other' },
+    ],
   });
-  // Extras only: no step of highlights.
+  // Extras only.
   assert.deepEqual(content('1.2.0', '1.3.0'), { kind: 'update', steps: [{ id: 'startAtLogin' }, { id: 'other' }] });
-  // Preferences of a version that did not save it (1.0): all up to the running one.
-  assert.deepEqual(content(null, '1.1.0'), { kind: 'update', steps: [notes({ version: '1.1.0', key: 'n.1.1' })] });
-  assert.deepEqual(content('not a version', '1.1.0').kind, 'update');
+  // A feature without highlights.
+  assert.deepEqual(welcomeContent({ lastVersion: '1.0.0', current: '1.1.0', features, releases: [] }), {
+    kind: 'update', steps: [{ id: 'history', since: '1.1.0' }, { id: 'downloads', since: '1.1.0' }],
+  });
+});
+
+test('welcomeContent: preferences without the version last used are of 1.0.x', () => {
+  const from10 = content('1.0.0', '1.1.0');
+  assert.deepEqual(content(null, '1.1.0'), from10);
+  assert.deepEqual(content('not a version', '1.1.0'), from10);
+  // The features of 1.0 are not new for them; nor anything for 1.0 itself.
+  assert.ok(!from10.steps.some((s) => s.id === 'lists'));
+  assert.equal(content(null, '1.0.2'), null);
 });
 
 test('welcomeContent: a version with fixes only shows nothing', () => {
@@ -56,8 +81,8 @@ test('welcomeContent: same or older version, nothing', () => {
 
 test('welcomeContent: prereleases count as their version', () => {
   // A beta of 1.2 shows what 1.2 has...
-  assert.deepEqual(content('1.1.1', '1.2.0-beta.1').steps[0], notes({ version: '1.2.0', key: 'n.1.2' }));
-  assert.deepEqual(content('1.1.1', '1.2.0-dev').steps[0], notes({ version: '1.2.0', key: 'n.1.2' }));
+  assert.deepEqual(content('1.1.1', '1.2.0-beta.1').steps[0], { id: 'login', since: '1.2.0' });
+  assert.deepEqual(content('1.1.1', '1.2.0-dev').steps[1], notes({ version: '1.2.0', key: 'n.1.2' }));
   // ...which the release, or a later beta, does not show again.
   assert.equal(content('1.2.0-beta.1', '1.2.0'), null);
   assert.equal(content('1.2.0-beta.1', '1.2.0-beta.2'), null);
@@ -85,5 +110,15 @@ test('RELEASES: valid release versions, oldest first, texts in the locales', () 
     if (previous) assert.ok(isNewerVersion(r.version, previous), `${r.version} after ${previous}`);
     previous = r.version;
     if (r.notes) assert.ok(r.notes in en, `${r.notes} missing in en.json`);
+  }
+});
+
+test('FEATURES: valid release versions from 1.0.0, a step each, ids unique', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', '..', 'index.html'), 'utf8');
+  assert.equal(new Set(FEATURES.map((f) => f.id)).size, FEATURES.length);
+  for (const f of FEATURES) {
+    assert.match(f.since, /^\d+\.\d+\.\d+$/, f.id);
+    assert.ok(!isNewerVersion('1.0.0', f.since), `${f.id}: before 1.0.0`);
+    assert.ok(html.includes(`data-step="${f.id}"`), `${f.id}: no section in index.html`);
   }
 });

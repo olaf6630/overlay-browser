@@ -271,18 +271,21 @@ span.suggest-icon { background: #3a3a3a; }
 /* Welcome panel: at startup after an install or an update, and from About */
 /* The same size at every step, the window permitting: the head and the
    buttons stay where they are, a step longer than the room scrolls */
-#welcome .box { display: flex; flex-direction: column; width: min(736px, calc(100vw - 32px)); height: min(490px, calc(100vh - 32px)); padding: 22px 24px; }
+/* As large as the window but for a small border: it hides what is below */
+#welcome .box { display: flex; flex-direction: column; width: calc(100vw - 24px); height: calc(100vh - 24px); padding: 22px 24px; }
 .welcome-step { flex: 1; min-height: 0; overflow-y: auto; margin-top: 6px; }
 #welcome .buttons { flex: none; }
 #welcome-head { flex: none; display: flex; align-items: center; gap: 12px; }
 #welcome-head img { flex: none; height: 36px; }
+#welcome-new { margin-left: auto; font-size: 12px; }
 #welcome-title { margin: 0; font-size: 20px; font-weight: 500; line-height: 1.2; }
 /* One step at a time; at the left of the buttons, which step of how many */
 .welcome-step p, #welcome-notes li { line-height: 1.4; }
 .welcome-step p { margin: 14px 0; }
 .welcome-step kbd { padding: 1px 6px; }
 /* A picture of the app: framed, its background is almost the panel's */
-.welcome-picture { display: block; max-width: 100%; margin: 10px auto 0; border: 1px solid #333; border-radius: 6px; }
+/* Always the same size (scripts/welcome-pictures.js), smaller only in a smaller window */
+.welcome-picture { display: block; width: 880px; max-width: 100%; height: auto; margin: 10px auto 0; border: 1px solid #333; border-radius: 6px; }
 #welcome-progress { margin-right: auto; align-self: center; font-size: 13px; color: #999; }
 #welcome-notes h2 { margin: 18px 0 8px; font-size: 15px; font-weight: 500; color: #bbb; }
 #welcome-notes ul { margin: 0; padding-left: 20px; }

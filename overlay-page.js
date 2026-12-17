@@ -26,7 +26,8 @@ const PAGE_FILES = new Map([
 // data-i18n-picture: `{lang}` stands for each language of locales/.
 const LANGUAGES = fs.readdirSync(path.join(__dirname, 'locales'))
   .filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -'.json'.length));
-const LOCALIZED_FILES = [['assets/welcome/lists-{lang}.png', 'image/png']];
+const LOCALIZED_FILES = ['lists', 'browse', 'history', 'downloads', 'positions']
+  .map((step) => [`assets/welcome/${step}-{lang}.png`, 'image/png']);
 for (const [file, type] of LOCALIZED_FILES) {
   for (const lang of LANGUAGES) PAGE_FILES.set(file.replace('{lang}', lang), type);
 }

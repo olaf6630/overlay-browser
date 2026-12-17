@@ -71,7 +71,7 @@
     <div id="home-info">
       <img id="app-logo" src="assets/logo.png" alt="">
       <div>
-        <div id="app-name">overlay browser</div>
+        <div id="app-name">Overlay Browser</div>
         <div id="app-meta"><span id="app-version"></span><span id="app-update" hidden> · <a href="#" id="app-update-link"></a></span></div>
       </div>
       <button id="about-btn" data-i18n-title="about.open" data-i18n-label="about.open"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg></button>
@@ -266,6 +266,7 @@
       <div id="welcome-head">
         <img src="assets/logo.png" alt="">
         <h1 id="welcome-title"></h1>
+        <span id="welcome-new" class="badge" hidden></span>
       </div>
       <!-- One section per step (data-step: its id in welcome.js), shown one at
            a time; data-next-label: the locale key of the button that leads
@@ -275,9 +276,27 @@
         <p id="welcome-shortcut"></p>
         <p id="welcome-tray"></p>
       </section>
-      <section class="welcome-step" data-step="howItWorks">
+      <!-- The steps on the features (FEATURES in welcome.js): a description
+           and a picture, made by scripts/welcome-pictures.js -->
+      <section class="welcome-step" data-step="lists">
         <p data-i18n="welcome.lists"></p>
         <img class="welcome-picture" data-i18n-picture="assets/welcome/lists-{lang}.png" alt="">
+      </section>
+      <section class="welcome-step" data-step="browse">
+        <p data-i18n="welcome.browse"></p>
+        <img class="welcome-picture" data-i18n-picture="assets/welcome/browse-{lang}.png" alt="">
+      </section>
+      <section class="welcome-step" data-step="history">
+        <p data-i18n="welcome.history"></p>
+        <img class="welcome-picture" data-i18n-picture="assets/welcome/history-{lang}.png" alt="">
+      </section>
+      <section class="welcome-step" data-step="downloads">
+        <p data-i18n="welcome.downloads"></p>
+        <img class="welcome-picture" data-i18n-picture="assets/welcome/downloads-{lang}.png" alt="">
+      </section>
+      <section class="welcome-step" data-step="positions">
+        <p data-i18n="welcome.positions"></p>
+        <img class="welcome-picture" data-i18n-picture="assets/welcome/positions-{lang}.png" alt="">
       </section>
       <section class="welcome-step" data-step="notes" id="welcome-notes"></section>
       <div class="buttons">
@@ -305,7 +324,7 @@
       <div id="about-head">
         <img src="assets/logo.png" alt="">
         <div>
-          <div id="about-name">overlay browser</div>
+          <div id="about-name">Overlay Browser</div>
           <div id="about-meta"><span id="about-version"></span><span id="about-update" hidden> · <a href="#" id="about-update-link"></a></span></div>
         </div>
       </div>

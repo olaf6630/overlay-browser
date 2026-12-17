@@ -2529,8 +2529,10 @@ $('about-more').onclick = () => {
 // main.js with welcome.js), and from About ("How it works", the steps of
 // state.welcomeIntro). Its content is a sequence of steps, one shown at a
 // time, each a section of the panel (data-step): the introduction (what
-// the app is and how to show it, then how it works), the highlights of the
-// versions since the one last used, other content tied to a version. Back
+// the app is and how to show it, then a step per feature, a description
+// and a picture); after an update, the steps of the features newer than
+// the version last used (marked "New in version"), then the other
+// highlights of the versions since then, other content tied to a version. Back
 // and Next move between them; on the last one the button closes the panel.
 // The panel of the startup closes only with that button, which tells
 // main.js ('welcome:close', prefs.lastVersion): hidden with it open, the
@@ -2553,8 +2555,11 @@ function renderWelcome() {
   $('welcome-title').textContent = t(w.kind === 'install' ? 'welcome.installTitle' : 'welcome.updateTitle');
   const step = welcomeSteps[welcomeStep];
   for (const section of welcomePanel.querySelectorAll('.welcome-step')) section.hidden = section.dataset.step !== step.id;
+  // A feature new for who updates: the version that brought it.
+  $('welcome-new').hidden = !step.since;
+  if (step.since) $('welcome-new').textContent = t('welcome.new', { version: shortVersion(step.since) });
   if (step.id === 'welcome') renderWelcomeIntro();
-  if (step.id === 'notes') renderWelcomeNotes(step.notes);
+  if (step.id === 'notes') renderWelcomeNotes(step.notes, welcomeSteps.some((s) => s.since));
   const last = welcomeStep === welcomeSteps.length - 1;
   $('welcome-progress').hidden = welcomeSteps.length < 2;
   $('welcome-progress').textContent = t('welcome.progress', { step: welcomeStep + 1, total: welcomeSteps.length });
@@ -2578,11 +2583,15 @@ function renderWelcomeIntro() {
   $('welcome-tray').textContent = t(TRAY_TEXT[os] ?? 'welcome.trayLinux');
 }
 
-// The highlights of each version: one item per line of its text.
-function renderWelcomeNotes(notes) {
+// "1.1" for 1.1.0.
+const shortVersion = (version) => version.replace(/\.0$/, '');
+
+// The highlights of each version: one item per line of its text. `others`:
+// after the steps of the features, the other highlights.
+function renderWelcomeNotes(notes, others) {
   $('welcome-notes').replaceChildren(...notes.flatMap(({ version, key }) => {
     const title = document.createElement('h2');
-    title.textContent = t('welcome.version', { version: version.replace(/\.0$/, '') });
+    title.textContent = t(others ? 'welcome.otherNotes' : 'welcome.version', { version: shortVersion(version) });
     const items = document.createElement('ul');
     items.append(...t(key).split('\n').map((text) => {
       const li = document.createElement('li');

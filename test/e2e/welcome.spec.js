@@ -4,6 +4,12 @@ const fs = require('fs');
 const path = require('path');
 const { test, expect } = require('@playwright/test');
 const { launch } = require('./helpers');
+const { FEATURES } = require('../../welcome');
+
+// The introduction: what the app is, then a step per feature.
+const INTRO = ['welcome', ...FEATURES.map((f) => f.id)];
+// What is new for who updates from 1.0: the features of 1.1.
+const NEW_IN_1_1 = FEATURES.filter((f) => f.since === '1.1.0').map((f) => f.id);
 
 let o;
 test.afterEach(async () => { await o?.close(); o = null; });
@@ -30,26 +36,33 @@ test('new install: the overlay shows with the introduction, in steps', async () 
   await expect(panel(page)).toBeVisible();
   // First step: what the app is and how to show it.
   await expect(step(page, 'welcome')).toBeVisible();
-  await expect(step(page, 'howItWorks')).toBeHidden();
+  await expect(step(page, 'lists')).toBeHidden();
   await expect(step(page, 'notes')).toBeHidden();
+  await expect(page.locator('#welcome-new')).toBeHidden();
   // The shortcut in its sentence, or that it could not be registered (the
   // real app, if open, has it).
   await expect(page.locator('#welcome-shortcut')).not.toBeEmpty();
   await expect(page.locator('#welcome-tray')).not.toBeEmpty();
-  await expect(page.locator('#welcome-progress')).toHaveText(/1\D+2/);
+  await expect(page.locator('#welcome-progress')).toHaveText(new RegExp(`1\\D+${INTRO.length}`));
   await expect(back(page)).toBeHidden();
   await expect(next(page)).toBeFocused();
   // Next and Back move between the steps.
   const nextLabel = await next(page).textContent();
   await next(page).click();
   await expect(step(page, 'welcome')).toBeHidden();
-  await expect(step(page, 'howItWorks')).toBeVisible();
-  await expect(page.locator('#welcome-progress')).toHaveText(/2\D+2/);
-  await expect(next(page)).not.toHaveText(nextLabel);   // the last one closes
+  await expect(step(page, 'lists')).toBeVisible();
+  await expect(page.locator('#welcome-progress')).toHaveText(new RegExp(`2\\D+${INTRO.length}`));
   await back(page).click();
   await expect(step(page, 'welcome')).toBeVisible();
   await expect(back(page)).toBeHidden();
-  await next(page).click();
+  // Every feature, each with its picture, not marked as new.
+  for (const id of INTRO.slice(1)) {
+    await next(page).click();
+    await expect(step(page, id)).toBeVisible();
+    await expect.poll(() => step(page, id).locator('.welcome-picture').evaluate((img) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
+    await expect(page.locator('#welcome-new')).toBeHidden();
+  }
+  await expect(next(page)).not.toHaveText(nextLabel);   // the last one closes
   // Not closed by moving between the steps...
   expect(await o.test('welcome')).not.toBeNull();
   // ...but with the button of the last one: the running version is saved.
@@ -60,22 +73,29 @@ test('new install: the overlay shows with the introduction, in steps', async () 
   expect(await o.test('welcome')).toBeNull();
 });
 
-test('update: the highlights of the versions in between', async () => {
+test('update: the new features and the highlights of the versions in between', async () => {
   // Preferences of 1.0, without lastVersion.
   o = await launch({ welcome: true, show: false });
   const { page, app } = o;
   await expect.poll(() => visible(app)).toBe(true);
   await expect(step(page, 'welcome')).toBeHidden();
-  await expect(page.locator('#welcome-notes h2').first()).toHaveText('New in version 1.1');
-  expect(await page.locator('#welcome-notes li').count()).toBeGreaterThan(0);
-  // A single step: no progress nor Back.
-  await expect(page.locator('#welcome-progress')).toBeHidden();
-  await expect(back(page)).toBeHidden();
-  await expect(next(page)).toHaveText('Continue');
   // Esc and a click outside do not close it.
   await page.keyboard.press('Escape');
   await page.locator('#welcome').click({ position: { x: 5, y: 5 } });
   await expect(panel(page)).toBeVisible();
+  // The features of 1.1, marked as new, not those of 1.0...
+  const total = NEW_IN_1_1.length + 1;
+  for (const [i, id] of NEW_IN_1_1.entries()) {
+    await expect(step(page, id)).toBeVisible();
+    await expect(page.locator('#welcome-new')).toHaveText('New in version 1.1');
+    await expect(page.locator('#welcome-progress')).toHaveText(new RegExp(`${i + 1}\\D+${total}`));
+    await next(page).click();
+  }
+  // ...then the other highlights.
+  await expect(page.locator('#welcome-notes h2').first()).toHaveText('Also new in version 1.1');
+  expect(await page.locator('#welcome-notes li').count()).toBeGreaterThan(0);
+  await expect(page.locator('#welcome-new')).toBeHidden();
+  await expect(next(page)).toHaveText('Continue');
   expect(o.savedPrefs().lastVersion ?? null).toBeNull();
   await next(page).click();
   await expect(panel(page)).toBeHidden();
@@ -107,7 +127,7 @@ test('while the panel is open the overlay does not hide on blur', async () => {
   await expect.poll(() => visible(app)).toBe(true);
   await blur(app);
   expect(await visible(app)).toBe(true);
-  await next(page).click();
+  for (let i = 0; i <= NEW_IN_1_1.length; i++) await next(page).click();   // to the end
   await expect.poll(() => o.test('welcome')).toBeNull();
   await blur(app);
   await expect.poll(() => visible(app)).toBe(false);
@@ -121,7 +141,7 @@ test('hidden without closing the panel, it is shown again', async () => {
   await o.show();
   // On the same step.
   await expect(panel(o.page)).toBeVisible();
-  await expect(step(o.page, 'howItWorks')).toBeVisible();
+  await expect(step(o.page, 'lists')).toBeVisible();
   // And at the next start: the introduction again, from its first step,
   // although the preferences now exist.
   expect(o.savedPrefs().introPending).toBe(true);
@@ -141,8 +161,10 @@ test('the introduction from About', async () => {
   await expect(page.locator('#about-dialog')).toBeHidden();
   await expect(panel(page)).toBeVisible();
   await expect(step(page, 'welcome')).toBeVisible();
-  await next(page).click();
-  await expect(step(page, 'howItWorks')).toBeVisible();
+  for (const id of INTRO.slice(1)) {
+    await next(page).click();
+    await expect(step(page, id)).toBeVisible();
+  }
   await expect(next(page)).toHaveText('Close');
   // Closed as the other dialogs, without touching the preferences.
   await page.keyboard.press('Escape');
@@ -150,8 +172,7 @@ test('the introduction from About', async () => {
   await page.locator('#about-btn').click();
   await page.locator('#about-more').click();
   await expect(step(page, 'welcome')).toBeVisible();   // from the start again
-  await next(page).click();
-  await next(page).click();
+  for (let i = 0; i < INTRO.length; i++) await next(page).click();
   await expect(panel(page)).toBeHidden();
   expect(o.savedPrefs().lastVersion ?? null).toBeNull();
 });
@@ -162,7 +183,7 @@ test('the picture of the lists is in the language of the app', async () => {
   await page.locator('#about-btn').click();
   await page.locator('#about-more').click();
   await next(page).click();
-  const picture = step(page, 'howItWorks').locator('.welcome-picture');
+  const picture = step(page, 'lists').locator('.welcome-picture');
   await expect(picture).toHaveAttribute('src', 'assets/welcome/lists-it.png');
   await expect.poll(() => picture.evaluate((img) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
   // Changed with the language.
