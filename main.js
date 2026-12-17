@@ -7,6 +7,7 @@ const { OPACITY_RANGE, UNLOAD_RANGE, HISTORY_DAYS, isValidSetting, loadSettings 
 const history = require('./history');
 const { searchHistory } = require('./suggest');
 const { newestRelease } = require('./versions');
+const { welcomeContent, introSteps, isNewerVersion } = require('./welcome');
 const { parseAccelerator, acceleratorLabel } = require('./accelerator');
 const { contextMenuItems, tabMenuItems } = require('./context-menu');
 const { isLocalUrl, popupTitle } = require('./urls');
@@ -149,6 +150,12 @@ function loadPrefs() {
     settings: loadSettings(loaded.settings),
     // Newer version whose notice the user closed: not shown again for it.
     updateDismissed: typeof loaded.updateDismissed === 'string' ? loaded.updateDismissed : null,
+    // Version these preferences were last used with, once the welcome panel
+    // was closed (see 'welcome panel'); null in those of 1.0 and older.
+    lastVersion: typeof loaded.lastVersion === 'string' ? loaded.lastVersion : null,
+    // The introduction of a new install not closed yet: shown again at the
+    // next start, also if the preferences were saved meanwhile.
+    introPending: loaded.introPending === true,
     // Bookmarks file of the browser source read last (the sources' ids are
     // positions in the list, which changes with the browsers installed).
     bookmarkSource: typeof loaded.bookmarkSource === 'string' ? loaded.bookmarkSource : null,
@@ -603,7 +610,10 @@ function foregroundState() {
 }
 
 // `reason`: what asked to show/hide (shortcut source, tray, blur...), for the log.
-function showWindow(reason = 'other') {
+// `detectApp` false: the application the overlay is opened over is not
+// looked for (the startup show of the welcome panel, over the installer or
+// the desktop): the list stays the one in use.
+function showWindow(reason = 'other', { detectApp = true } = {}) {
   shownAt = Date.now();
   log(`show (${reason}): start, foreground=${foregroundState()}`);
   platformCall('beforeShow');
@@ -613,7 +623,7 @@ function showWindow(reason = 'other') {
   hiddenPopups = [];
   platformCall('afterShow');
   win.webContents.send('win:visible', true);
-  detectForegroundApp();
+  if (detectApp) detectForegroundApp();
   log(`show (${reason}): done in ${Date.now() - shownAt} ms, visible=${win.isVisible()} ` +
     `focused=${win.isFocused()} foreground=${foregroundState()}`);
   // A game can take the foreground back right after: checked again shortly after.
@@ -705,7 +715,10 @@ function onOverlayBlur(blurred) {
 
 // `blurred`: the window that lost the focus, the one to give it back to.
 function hideOnBlur(blurred) {
-  if (!prefs.settings.hideOnBlur || !win.isVisible() || overlayFocused() || dialogOpen) return;
+  // While the welcome panel shown at startup is open the overlay hides only
+  // with the shortcut or the tray: a user who does not know them yet would
+  // lose it.
+  if (!prefs.settings.hideOnBlur || !win.isVisible() || overlayFocused() || dialogOpen || welcome) return;
   // Checked again when the menu closes (see 'context menu of the tabs').
   if (tabMenu) { tabMenu.blurred = blurred; return; }
   let owns = null;
@@ -1585,6 +1598,8 @@ handle('state:load', () => ({
   about: aboutInfo(),          // versions and system, shown in the About dialog
   updates: UPDATES_ENABLED,    // false: no check for new versions, the option is hidden
   update: updateState(),       // newer version to tell about, or null
+  welcome,                     // content of the welcome panel to show, or null
+  welcomeIntro: introSteps(),  // steps of the introduction opened from About
 }));
 handle('tab:menu', (_e, tab) => showTabMenu(tab));
 const validIndex = (i) => Number.isInteger(i) && i >= 0 && i < prefs.windowPositions.length;
@@ -1630,6 +1645,48 @@ function keepDownloadsChanged(keep) {
   }
   sendDownloads();
 }
+// ---------- welcome panel ----------
+//
+// After an install the app starts hidden, with only the tray icon: the
+// overlay shows at startup with a panel of the page (index.js) that tells
+// what the app is and how to show it; after an update, what the versions
+// in between bring, if anything (welcome.js). prefs.lastVersion is set to
+// the running version only when the panel is closed with its button: hidden
+// with the panel still open, the overlay shows it again at the next show,
+// and at the next start. When there is nothing to show it is set at once.
+// In test mode only when the test asks for it (OVERLAY_TEST_WELCOME, see
+// test/e2e/helpers.js).
+const WELCOME_ENABLED = TEST_DIR ? process.env.OVERLAY_TEST_WELCOME === '1' : true;
+let welcome = null;   // content of the panel shown at startup, until it is closed
+
+function initWelcome(install) {
+  if (!WELCOME_ENABLED) return;
+  welcome = welcomeContent({ install: install || prefs.introPending, lastVersion: prefs.lastVersion, current: app.getVersion() });
+  if (welcome?.kind === 'install' && !prefs.introPending) {
+    prefs.introPending = true;
+    savePrefs();
+  } else if (!welcome && isNewerVersion(app.getVersion(), prefs.lastVersion)) {
+    prefs.lastVersion = app.getVersion();
+    savePrefs();
+  }
+}
+
+// The page has drawn the panel: the overlay shows, without looking for the
+// application it is opened over (the installer, the desktop).
+handle('welcome:ready', () => {
+  if (!welcome || win.isVisible()) return;
+  log(`welcome: shown (${welcome.kind})`);
+  showWindow('welcome', { detectApp: false });
+});
+handle('welcome:close', () => {
+  if (!welcome) return;
+  welcome = null;
+  log('welcome: closed');
+  prefs.introPending = false;
+  if (isNewerVersion(app.getVersion(), prefs.lastVersion)) prefs.lastVersion = app.getVersion();
+  savePrefs();
+});
+
 // Memory used by the app, process by process (measured by the platform
 // module, see memoryUsage in platform/index.js). For each process: its type
 // (Electron's: 'Browser', 'GPU', 'Tab', 'Utility'...), the bytes, the ids of
@@ -2211,7 +2268,9 @@ if (!app.requestSingleInstanceLock()) {
 }
 
 function start() {
+  const install = !fs.existsSync(prefsFile());
   prefs = loadPrefs();
+  initWelcome(install);
   setupClientHints();
   setupPermissions();
   setupDownloads();
@@ -2298,6 +2357,7 @@ if (TEST_DIR) {
     openedFiles: [],       // files, see downloadFileAction
     platform,              // to replace what depends on the real focus
     prefs: () => prefs,
+    welcome: () => welcome,   // the welcome panel shown at startup until closed
     history: () => historyEntries,
     historyIcons: () => historyIcons,
     // Writes history.json now instead of after the delay.

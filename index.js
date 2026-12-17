@@ -1541,10 +1541,6 @@ function renderHome() {
   $('export-btn').disabled = !hasSites();
   const cur = currentList();
   const others = lists.filter((l) => l !== cur);
-  // What the lists are; how to choose one when there are others to choose.
-  const desc = [t('home.listsDesc')];
-  if (others.some((l) => l.id)) desc.push(t('home.listsUse', { use: t('lists.use') }));
-  $('lists-desc').textContent = desc.join(' ');
   listsEl.replaceChildren(listSection(cur, true));
   if (others.length) listsEl.append(el('h2', 'lists-title', t('lists.others')), ...others.map((l) => listSection(l, false)));
   const key = focusKey ?? focused;
@@ -2518,6 +2514,134 @@ aboutCopy.onclick = async () => {
   clearTimeout(copiedTimer);
   copiedTimer = setTimeout(() => { aboutCopy.textContent = t('about.copy'); }, 2000);
 };
+$('about-more').onclick = () => {
+  logAction('welcome panel opened from About');
+  openWelcome({ kind: 'install', steps: welcomeIntro }, false);
+};
+
+// ---------- welcome panel ----------
+//
+// Shown at startup after an install or an update (state.welcome, decided by
+// main.js with welcome.js), and from About ("How it works", the steps of
+// state.welcomeIntro). Its content is a sequence of steps, one shown at a
+// time, each a section of the panel (data-step): the introduction (what
+// the app is and how to show it, then a step per feature, a description
+// and a picture); after an update, a general step (the version, where to
+// see every feature again), then the steps of the features newer than
+// the version last used (marked "New in version"), then the other
+// highlights of the versions since then, other content tied to a version. Back
+// and Next move between them; on the last one the button closes the panel.
+// The panel of the startup closes only with that button, which tells
+// main.js ('welcome:close', prefs.lastVersion): hidden with it open, the
+// overlay shows it again on the same step. The one of About closes as the
+// other dialogs.
+
+const welcomePanel = $('welcome');
+const welcomeBack = $('welcome-back'), welcomeNext = $('welcome-next');
+let welcomeContent = null;    // what the panel shows, null when closed
+let welcomeIntro = [];        // steps of the introduction (state.welcomeIntro)
+let welcomeSteps = [];        // the steps the page has a section for
+let welcomeStep = 0;          // index of the step shown
+let welcomeStartup = false;   // the panel of the startup, not closed yet
+const TRAY_TEXT = { win32: 'welcome.trayWindows', darwin: 'welcome.trayMac' };
+const stepSection = (id) => welcomePanel.querySelector(`.welcome-step[data-step="${id}"]`);
+
+function renderWelcome() {
+  const w = welcomeContent;
+  if (!w) return;
+  $('welcome-title').textContent = t(w.kind === 'install' ? 'welcome.installTitle' : 'welcome.updateTitle');
+  const step = welcomeSteps[welcomeStep];
+  for (const section of welcomePanel.querySelectorAll('.welcome-step')) section.hidden = section.dataset.step !== step.id;
+  // A feature new for who updates: the version that brought it.
+  $('welcome-new').hidden = !step.since;
+  if (step.since) $('welcome-new').textContent = t('welcome.new', { version: shortVersion(step.since) });
+  if (step.id === 'welcome') renderWelcomeIntro();
+  if (step.id === 'updated') $('welcome-updated').textContent = t('welcome.updated', { version: shortVersion(step.version) });
+  if (step.id === 'notes') renderWelcomeNotes(step.notes, welcomeSteps.some((s) => s.since));
+  const last = welcomeStep === welcomeSteps.length - 1;
+  $('welcome-progress').hidden = welcomeSteps.length < 2;
+  $('welcome-progress').textContent = t('welcome.progress', { step: welcomeStep + 1, total: welcomeSteps.length });
+  welcomeBack.hidden = welcomeStep === 0;
+  welcomeNext.textContent = !last ? t(stepSection(welcomeSteps[welcomeStep + 1].id).dataset.nextLabel || 'welcome.next')
+    : !welcomeStartup ? t('about.close')
+    : t(w.kind === 'install' ? 'welcome.start' : 'welcome.continue');
+}
+
+// The shortcut in a <kbd> within its sentence, and where the tray icon is.
+function renderWelcomeIntro() {
+  const line = $('welcome-shortcut');
+  if (currentShortcut) {
+    const [before, after = ''] = t('welcome.shortcut').split('{shortcut}');
+    const kbd = document.createElement('kbd');
+    kbd.textContent = OverlayAccelerator.acceleratorLabel(currentShortcut, os);
+    line.replaceChildren(before, kbd, after);
+  } else {
+    line.textContent = t('welcome.shortcutNone');
+  }
+  $('welcome-tray').textContent = t(TRAY_TEXT[os] ?? 'welcome.trayLinux');
+}
+
+// "1.1" for 1.1.0.
+const shortVersion = (version) => version.replace(/\.0$/, '');
+
+// The highlights of each version: one item per line of its text. `others`:
+// after the steps of the features, the other highlights.
+function renderWelcomeNotes(notes, others) {
+  $('welcome-notes').replaceChildren(...notes.flatMap(({ version, key }) => {
+    const title = document.createElement('h2');
+    title.textContent = t(others ? 'welcome.otherNotes' : 'welcome.version', { version: shortVersion(version) });
+    const items = document.createElement('ul');
+    items.append(...t(key).split('\n').map((text) => {
+      const li = document.createElement('li');
+      li.textContent = text;
+      return li;
+    }));
+    return [title, items];
+  }));
+}
+
+// Returns false if there is no step to show (none the page knows).
+function openWelcome(content, startup) {
+  closeDialog?.(null);   // one dialog at a time
+  const steps = content.steps.filter((s) => stepSection(s.id));
+  if (!steps.length) return false;
+  welcomeContent = content;
+  welcomeSteps = steps;
+  welcomeStep = 0;
+  welcomeStartup = startup;
+  renderWelcome();
+  welcomePanel.hidden = false;
+  closeDialog = closeWelcomeDialog;
+  setTimeout(() => welcomeNext.focus());
+  return true;
+}
+// Esc, a click outside, another dialog opening: the panel of the startup stays.
+function closeWelcomeDialog() {
+  if (!welcomeStartup) hideWelcome();
+}
+function hideWelcome() {
+  if (closeDialog === closeWelcomeDialog) closeDialog = null;
+  welcomePanel.hidden = true;
+  welcomeContent = null;
+}
+function finishWelcome() {
+  if (welcomeStartup) {
+    welcomeStartup = false;
+    window.overlay.closeWelcome();
+  }
+  hideWelcome();
+}
+function goToWelcomeStep(index) {
+  welcomeStep = index;
+  renderWelcome();
+  welcomeNext.focus();
+}
+welcomeNext.onclick = () => {
+  if (welcomeStep < welcomeSteps.length - 1) goToWelcomeStep(welcomeStep + 1);
+  else finishWelcome();
+};
+welcomeBack.onclick = () => { if (welcomeStep > 0) goToWelcomeStep(welcomeStep - 1); };
+welcomePanel.addEventListener('mousedown', (e) => { if (e.target === welcomePanel) closeDialog?.(null); });
 
 // When the window gets focus, the keyboard goes to the open site
 // (otherwise it would stay on the page holding the tabs), unless
@@ -3693,6 +3817,8 @@ function applyI18n(state) {
   for (const el of document.querySelectorAll('[data-i18n-title]')) el.title = t(el.dataset.i18nTitle);
   for (const el of document.querySelectorAll('[data-i18n-label]')) el.setAttribute('aria-label', t(el.dataset.i18nLabel));
   for (const el of document.querySelectorAll('[data-i18n-placeholder]')) el.placeholder = t(el.dataset.i18nPlaceholder);
+  // Pictures of the app, one file per language (LOCALIZED_FILES in overlay-page.js).
+  for (const el of document.querySelectorAll('[data-i18n-picture]')) el.src = el.dataset.i18nPicture.replace('{lang}', i18n.language);
   renderLanguageSelect();
   renderAccents();
 }
@@ -3743,6 +3869,7 @@ languageSelect.onchange = async () => {
   $('app-version').textContent = t('home.version', { version: state.version });
   $('about-version').textContent = t('home.version', { version: state.version });
   about = state.about;
+  welcomeIntro = state.welcomeIntro;
   $('check-updates-setting').hidden = !state.updates;
   update = state.update;
   renderUpdate();
@@ -3750,5 +3877,10 @@ languageSelect.onchange = async () => {
   // unless it was left on the Home or the Settings page.
   showCurrentList();
   lookupPreset();
+  // After an install or an update: the overlay shows with the panel.
+  if (state.welcome) {
+    if (openWelcome(state.welcome, true)) window.overlay.welcomeReady();
+    else window.overlay.closeWelcome();   // nothing this page can show
+  }
   for (const l of lists) for (const site of l.sites) if (!site.title) resolveTitle(site);
 })();

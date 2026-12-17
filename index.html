@@ -71,12 +71,11 @@
     <div id="home-info">
       <img id="app-logo" src="assets/logo.png" alt="">
       <div>
-        <div id="app-name">overlay browser</div>
+        <div id="app-name">Overlay Browser</div>
         <div id="app-meta"><span id="app-version"></span><span id="app-update" hidden> · <a href="#" id="app-update-link"></a></span></div>
       </div>
       <button id="about-btn" data-i18n-title="about.open" data-i18n-label="about.open"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg></button>
     </div>
-    <p class="desc" id="lists-desc"></p>
     <div class="notice" id="pinned" hidden>
       <span id="pinned-label"></span>
       <span class="name" id="pinned-name"></span>
@@ -260,6 +259,58 @@
 
   <div id="views" hidden><div id="browse-empty" hidden><p data-i18n="browse.empty"></p><p id="browse-example" hidden><span data-i18n="browse.example"></span> <a href="#" id="browse-suggest"></a></p><p data-i18n="browse.dropHint"></p><p data-i18n="browse.startHint"></p></div></div>
 
+  <!-- Welcome panel: before the dialogs, which open above it -->
+  <div id="welcome" class="modal" hidden>
+    <div class="box" role="dialog" aria-labelledby="welcome-title">
+      <div id="welcome-head">
+        <img src="assets/logo.png" alt="">
+        <h1 id="welcome-title"></h1>
+        <span id="welcome-new" class="badge" hidden></span>
+      </div>
+      <!-- One section per step (data-step: its id in welcome.js), shown one at
+           a time; data-next-label: the locale key of the button that leads
+           to it, if not "Next" -->
+      <section class="welcome-step" data-step="welcome">
+        <p data-i18n="welcome.intro"></p>
+        <p id="welcome-shortcut"></p>
+        <p id="welcome-tray"></p>
+      </section>
+      <!-- The general step of an update, as "welcome" of the introduction -->
+      <section class="welcome-step" data-step="updated">
+        <p id="welcome-updated"></p>
+        <p data-i18n="welcome.updatedAbout"></p>
+      </section>
+      <!-- The steps on the features (FEATURES in welcome.js): a description
+           and a picture, made by scripts/welcome-pictures.js -->
+      <section class="welcome-step" data-step="lists">
+        <p data-i18n="welcome.lists"></p>
+        <img class="welcome-picture" data-i18n-picture="assets/welcome/lists-{lang}.png" alt="">
+      </section>
+      <section class="welcome-step" data-step="browse">
+        <p data-i18n="welcome.browse"></p>
+        <img class="welcome-picture" data-i18n-picture="assets/welcome/browse-{lang}.png" alt="">
+      </section>
+      <section class="welcome-step" data-step="history">
+        <p data-i18n="welcome.history"></p>
+        <img class="welcome-picture" data-i18n-picture="assets/welcome/history-{lang}.png" alt="">
+      </section>
+      <section class="welcome-step" data-step="downloads">
+        <p data-i18n="welcome.downloads"></p>
+        <img class="welcome-picture" data-i18n-picture="assets/welcome/downloads-{lang}.png" alt="">
+      </section>
+      <section class="welcome-step" data-step="positions">
+        <p data-i18n="welcome.positions"></p>
+        <img class="welcome-picture" data-i18n-picture="assets/welcome/positions-{lang}.png" alt="">
+      </section>
+      <section class="welcome-step" data-step="notes" id="welcome-notes"></section>
+      <div class="buttons">
+        <span id="welcome-progress"></span>
+        <button type="button" id="welcome-back" data-i18n="welcome.back"></button>
+        <button type="button" id="welcome-next" class="primary"></button>
+      </div>
+    </div>
+  </div>
+
   <div id="dialog" class="modal" hidden>
     <form class="box" id="dialog-form">
       <div id="dialog-msg"></div>
@@ -277,11 +328,12 @@
       <div id="about-head">
         <img src="assets/logo.png" alt="">
         <div>
-          <div id="about-name">overlay browser</div>
+          <div id="about-name">Overlay Browser</div>
           <div id="about-meta"><span id="about-version"></span><span id="about-update" hidden> · <a href="#" id="about-update-link"></a></span></div>
         </div>
       </div>
       <p id="about-desc" data-i18n="about.description"></p>
+      <button type="button" id="about-more" data-i18n="about.more"></button>
       <div id="about-system"></div>
       <div id="about-links">
         <a href="#" data-link="repo" data-i18n="about.repo"></a>

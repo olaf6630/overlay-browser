@@ -2,7 +2,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { PAGE_SCHEME, PAGE_URL, PAGE_FILES, pageFile } = require('../../overlay-page');
+const { PAGE_SCHEME, PAGE_URL, PAGE_FILES, LOCALIZED_FILES, LANGUAGES, pageFile } = require('../../overlay-page');
 const { isLocalUrl } = require('../../urls');
 const { permissionDecision } = require('../../permissions');
 const pkg = require('../../package.json');
@@ -29,7 +29,12 @@ test('every file index.html loads is served, exists and is in the package', () =
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const loaded = [...html.matchAll(/\b(?:src|href)="([^"#]+)"/g)].map((m) => m[1]);
   assert.ok(loaded.includes('index.js'), 'no files found: has index.html changed?');
-  assert.deepEqual([...new Set(['index.html', ...loaded])].sort(), [...PAGE_FILES.keys()].sort());
+  // The pictures with one file per language: one for each language.
+  const pictures = [...html.matchAll(/\bdata-i18n-picture="([^"#]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(pictures.sort(), LOCALIZED_FILES.map(([file]) => file).sort());
+  assert.ok(LANGUAGES.includes('en') && LANGUAGES.includes('it'), LANGUAGES.join());
+  const localized = pictures.flatMap((file) => LANGUAGES.map((lang) => file.replace('{lang}', lang)));
+  assert.deepEqual([...new Set(['index.html', ...loaded, ...localized])].sort(), [...PAGE_FILES.keys()].sort());
   for (const file of PAGE_FILES.keys()) {
     assert.ok(fs.existsSync(path.join(root, file)), file);
     assert.ok(pkg.build.files.includes(file) || pkg.build.files.includes(`${file.split('/')[0]}/**/*`), `${file}: build.files`);

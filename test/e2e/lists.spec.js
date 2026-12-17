@@ -15,20 +15,6 @@ test.afterEach(async () => { await o?.close(); o = null; });
 const tabs = (page) => page.locator('#tabs .tab');
 const current = (page) => page.locator('#lists section.list.current');
 
-test('the Home tells what the lists are, above them, and how to use another one when there is', async () => {
-  const en = require('../../locales/en.json');
-  o = await launch();
-  const desc = o.page.locator('#lists-desc');
-  await expect(desc).toHaveText(en['home.listsDesc']);
-  const [d, l] = await Promise.all([desc.boundingBox(), o.page.locator('#lists').boundingBox()]);
-  expect(d.y + d.height).toBeLessThanOrEqual(l.y);
-  await o.close();
-
-  o = await launch({ prefs: { lists: [list(null, []), list({ exe: 'game.exe' }, [site(server.url('/A'), 'A')])] } });
-  await expect(o.page.locator('#lists-desc'))
-    .toHaveText(`${en['home.listsDesc']} ${en['home.listsUse'].replace('{use}', en['lists.use'])}`);
-});
-
 test('a corrupted preferences file: the app starts on the defaults and saves a valid one', async () => {
   o = await launch({ prefsText: '{"lists": [ {"id": "x", "sit' });
   const { page } = o;

@@ -45,13 +45,14 @@ Read the relevant document when the task needs it, not up front:
 | `chrome-hints.js` | Session preload of the site pages (Chrome's Client Hints, for the Google login). |
 | `platform/` | One module per OS behind a common interface. |
 | `bookmarks.js` | Bookmark import (read-only) and export. |
-| `urls.js`, `suggest.js`, `settings.js`, `history.js`, `versions.js`, `accelerator.js`, `context-menu.js`, `permissions.js`, `data-dir.js`, `downloads.js`, `overlay-page.js`, `languages.js` | Pure logic modules, unit tested. |
+| `urls.js`, `suggest.js`, `settings.js`, `history.js`, `versions.js`, `accelerator.js`, `context-menu.js`, `permissions.js`, `data-dir.js`, `downloads.js`, `overlay-page.js`, `languages.js`, `window-zoom.js`, `welcome.js` | Pure logic modules, unit tested. |
 | `locales/*.json` | UI texts, one file per language. |
 | `lists/` | Predefined lists shipped with the app (disabled for now). |
 | `assets/` | Tray icons, logo. |
 | `build/` | Package icons and AppX tiles. |
 | `store/` | Microsoft Store submission material. |
 | `test/` | Unit tests (`test/unit/`) and UI tests (`test/e2e/`). |
+| `scripts/` | Development scripts: `welcome-pictures.js` makes the pictures of the welcome panel's steps (`npm run welcome-pictures`). |
 | `docs/` | Documentation, see [Documentation](#documentation). |
 | `.github/workflows/` | `test.yml` (tests on pushes to `release/**` and on pull requests), release workflow (on `v*` tags), `store.yml` (manual AppX build). |
 
