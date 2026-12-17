@@ -9,6 +9,8 @@ packages (only the folders in `build.files` of `package.json` do).
 store/
   README.md          this guide
   listing/<lang>.md  listing texts, one file per language of the package
+  listings.csv       the listings to import into Partner Center (listings.js)
+  listings.js        generates listings.csv from listing/<lang>.md
   screenshots/       screenshots, one folder per language (screenshots.js)
   screenshots.js     generates the screenshots
   privacy.md         privacy policy (its URL goes in the submission)
@@ -23,21 +25,50 @@ store/
    Locally: `npm run dist:store` on Windows.
 2. **Screenshots.** Generate them for the version (see below) if the
    interface changed.
-3. **Partner Center**, new submission of the app:
+3. **Listings.** Update the texts of `listing/<lang>.md` (at least *What's
+   new in this version*), then `npm run store-listings` to regenerate
+   `listings.csv` (see [Importing the listings](#importing-the-listings)).
+4. **Partner Center**, new submission of the app:
    - *Packages*: upload the `.appx`.
    - *Store listings*: one listing per language of the package (`appx.languages`
-     in `package.json`: en-US, it-IT, de-DE, es-ES, fr-FR, pt-BR, ru-RU, zh-CN), with
-     the texts of `listing/<lang>.md` and the screenshots of
-     `screenshots/<lang>/`.
+     in `package.json`: en-US, it-IT, de-DE, es-ES, fr-FR, pt-BR, ru-RU, zh-CN):
+     import `listings.csv` with the screenshots, see below.
    - *Properties* and *Age ratings*: see below; they rarely change between
      versions.
-4. **Submit** and wait for the certification (from a few hours to some days).
+5. **Submit** and wait for the certification (from a few hours to some days).
+
+## Importing the listings
+
+`listings.csv` is in the format of Partner Center's *Export listings* /
+*Import listings* (submission overview, *Store listings*): one row per
+field, one column per language. The texts are written in
+`listing/<lang>.md`, never in the CSV: `npm run store-listings` rewrites,
+in every language column, the fields taken from the listings (product name,
+description, what's new, product features, screenshots and their captions,
+short description, search terms, copyright, license terms). The other rows
+and cells (IDs, developer name, logos…) are kept as they are; a new
+`listing/<lang>.md` gets its column, with those cells copied from English.
+The script stops if a listing exceeds the limits below. A unit test fails
+when the CSV is not up to date with the listings.
+
+The screenshots are given as paths relative to `store/`
+(`screenshots/<lang>/1-site.png`): in *Import listings* choose the `store`
+folder, not only the CSV, so that Partner Center finds them.
+
+If Partner Center's format changes (new rows or columns), export the
+listings of the current submission, save them over `listings.csv` and run
+`npm run store-listings` again. The CSV keeps its bytes as exported (records
+ending with CRLF, line breaks inside a cell LF): `.gitattributes` keeps Git
+from converting them.
 
 ## Listing fields
 
 Each `listing/<lang>.md` has one section per Partner Center field, in the
-order of the listing page. The limits below are the ones of Partner Center
-at the time of writing: check them there if a field is refused.
+order of the listing page; the lists (product features, screenshots, search
+terms) are numbered `1.`, `2.`…, and a screenshot is written
+``1. `1-site.png`: caption``. The limits below are the ones of Partner Center
+at the time of writing, checked by `listings.js` (`LIMITS`): check them
+there if a field is refused.
 
 | Field | Limit |
 |---|---|
