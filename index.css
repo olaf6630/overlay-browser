@@ -272,7 +272,7 @@ span.suggest-icon { background: #3a3a3a; }
 /* The same size at every step, the window permitting: the head and the
    buttons stay where they are, a step longer than the room scrolls */
 /* As large as the window but for a small border: it hides what is below */
-#welcome .box { display: flex; flex-direction: column; width: calc(100vw - 24px); height: calc(100vh - 24px); padding: 22px 24px; }
+#welcome .box { display: flex; flex-direction: column; width: calc(100vw - 48px); height: calc(100vh - 48px); padding: 22px 24px; }
 .welcome-step { flex: 1; min-height: 0; overflow-y: auto; margin-top: 6px; }
 #welcome .buttons { flex: none; }
 #welcome-head { flex: none; display: flex; align-items: center; gap: 12px; }
@@ -300,7 +300,6 @@ span.suggest-icon { background: #3a3a3a; }
 #settings > * { max-width: 720px; }
 /* Site lists: the current one first, then the others (collapsed) */
 /* What the lists are, above them */
-#lists-desc { max-width: 720px; margin-top: 0; margin-bottom: 20px; font-size: 13px; color: #999; }
 #lists { display: flex; flex-direction: column; gap: 18px; max-width: 720px; margin-top: 8px; }
 /* More room between the boxes above the lists and the current list */
 #pinned:not([hidden]) ~ #lists, #preset:not([hidden]) ~ #lists { margin-top: 20px; }

@@ -1541,10 +1541,6 @@ function renderHome() {
   $('export-btn').disabled = !hasSites();
   const cur = currentList();
   const others = lists.filter((l) => l !== cur);
-  // What the lists are; how to choose one when there are others to choose.
-  const desc = [t('home.listsDesc')];
-  if (others.some((l) => l.id)) desc.push(t('home.listsUse', { use: t('lists.use') }));
-  $('lists-desc').textContent = desc.join(' ');
   listsEl.replaceChildren(listSection(cur, true));
   if (others.length) listsEl.append(el('h2', 'lists-title', t('lists.others')), ...others.map((l) => listSection(l, false)));
   const key = focusKey ?? focused;
@@ -2530,7 +2526,8 @@ $('about-more').onclick = () => {
 // state.welcomeIntro). Its content is a sequence of steps, one shown at a
 // time, each a section of the panel (data-step): the introduction (what
 // the app is and how to show it, then a step per feature, a description
-// and a picture); after an update, the steps of the features newer than
+// and a picture); after an update, a general step (the version, where to
+// see every feature again), then the steps of the features newer than
 // the version last used (marked "New in version"), then the other
 // highlights of the versions since then, other content tied to a version. Back
 // and Next move between them; on the last one the button closes the panel.
@@ -2559,6 +2556,7 @@ function renderWelcome() {
   $('welcome-new').hidden = !step.since;
   if (step.since) $('welcome-new').textContent = t('welcome.new', { version: shortVersion(step.since) });
   if (step.id === 'welcome') renderWelcomeIntro();
+  if (step.id === 'updated') $('welcome-updated').textContent = t('welcome.updated', { version: shortVersion(step.version) });
   if (step.id === 'notes') renderWelcomeNotes(step.notes, welcomeSteps.some((s) => s.since));
   const last = welcomeStep === welcomeSteps.length - 1;
   $('welcome-progress').hidden = welcomeSteps.length < 2;

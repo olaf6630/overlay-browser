@@ -36,6 +36,7 @@ test('new install: the overlay shows with the introduction, in steps', async () 
   await expect(panel(page)).toBeVisible();
   // First step: what the app is and how to show it.
   await expect(step(page, 'welcome')).toBeVisible();
+  await expect(step(page, 'updated')).toBeHidden();
   await expect(step(page, 'lists')).toBeHidden();
   await expect(step(page, 'notes')).toBeHidden();
   await expect(page.locator('#welcome-new')).toBeHidden();
@@ -83,12 +84,19 @@ test('update: the new features and the highlights of the versions in between', a
   await page.keyboard.press('Escape');
   await page.locator('#welcome').click({ position: { x: 5, y: 5 } });
   await expect(panel(page)).toBeVisible();
-  // The features of 1.1, marked as new, not those of 1.0...
-  const total = NEW_IN_1_1.length + 1;
+  // First the general step, with the version...
+  const total = NEW_IN_1_1.length + 2;
+  await expect(step(page, 'updated')).toBeVisible();
+  const version = (await appVersion(app)).replace(/-.*/, '').replace(/\.0$/, '');
+  await expect(page.locator('#welcome-updated')).toContainText(version);
+  await expect(page.locator('#welcome-new')).toBeHidden();
+  await expect(page.locator('#welcome-progress')).toHaveText(new RegExp(`1\\D+${total}`));
+  await next(page).click();
+  // ...then the features of 1.1, marked as new, not those of 1.0...
   for (const [i, id] of NEW_IN_1_1.entries()) {
     await expect(step(page, id)).toBeVisible();
     await expect(page.locator('#welcome-new')).toHaveText('New in version 1.1');
-    await expect(page.locator('#welcome-progress')).toHaveText(new RegExp(`${i + 1}\\D+${total}`));
+    await expect(page.locator('#welcome-progress')).toHaveText(new RegExp(`${i + 2}\\D+${total}`));
     await next(page).click();
   }
   // ...then the other highlights.
@@ -127,7 +135,7 @@ test('while the panel is open the overlay does not hide on blur', async () => {
   await expect.poll(() => visible(app)).toBe(true);
   await blur(app);
   expect(await visible(app)).toBe(true);
-  for (let i = 0; i <= NEW_IN_1_1.length; i++) await next(page).click();   // to the end
+  for (let i = 0; i < NEW_IN_1_1.length + 2; i++) await next(page).click();   // to the end
   await expect.poll(() => o.test('welcome')).toBeNull();
   await blur(app);
   await expect.poll(() => visible(app)).toBe(false);

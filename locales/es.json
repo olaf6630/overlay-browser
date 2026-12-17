@@ -116,6 +116,8 @@
   "welcome.positions": "El botón del extremo derecho de la barra de pestañas maximiza o restaura la ventana. Mantenlo pulsado para guardar su posición y tamaño actuales, y recuperarlos con un clic, incluso en otra pantalla.",
   "welcome.start": "Empezar",
   "welcome.updateTitle": "Overlay Browser se ha actualizado",
+  "welcome.updated": "Te damos la bienvenida a la versión {version}. A continuación encontrarás las novedades desde la versión que usabas.",
+  "welcome.updatedAbout": "Puedes volver a ver todas las funciones cuando quieras: en la página Marcadores, abre «Acerca de Overlay Browser» y elige «Cómo funciona».",
   "welcome.version": "Novedades de la versión {version}",
   "welcome.otherNotes": "Otras novedades de la versión {version}",
   "welcome.new": "Nuevo en la versión {version}",
@@ -126,8 +128,6 @@
   "welcome.progress": "{step} de {total}",
 
   "home.empty": "No hay marcadores. Añade uno abajo.",
-  "home.listsDesc": "Cada aplicación tiene su propia lista de marcadores: cuando muestras Overlay Browser sobre una aplicación, por ejemplo un juego, se usa su lista.",
-  "home.listsUse": "Para usar otra lista, haz clic en «{use}».",
 
   "lists.general": "General",
   "lists.others": "Otras listas",

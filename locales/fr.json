@@ -116,6 +116,8 @@
   "welcome.positions": "Le bouton à l'extrémité droite de la barre d'onglets agrandit ou restaure la fenêtre. Maintenez-le enfoncé pour enregistrer sa position et sa taille actuelles, et les retrouver d'un clic, même sur un autre écran.",
   "welcome.start": "Commencer",
   "welcome.updateTitle": "Overlay Browser a été mis à jour",
+  "welcome.updated": "Bienvenue dans la version {version}. Voici ce qui a changé depuis la version que vous utilisiez.",
+  "welcome.updatedAbout": "Vous pouvez revoir toutes les fonctionnalités à tout moment : dans la page Marque-pages, ouvrez « À propos d'Overlay Browser » et choisissez « Comment ça marche ».",
   "welcome.version": "Nouveautés de la version {version}",
   "welcome.otherNotes": "Autres nouveautés de la version {version}",
   "welcome.new": "Nouveau dans la version {version}",
@@ -126,8 +128,6 @@
   "welcome.progress": "{step} sur {total}",
 
   "home.empty": "Aucun marque-page. Ajoutez-en un ci-dessous.",
-  "home.listsDesc": "Chaque application a sa propre liste de marque-pages : quand vous affichez Overlay Browser au-dessus d'une application, un jeu par exemple, c'est sa liste qui est utilisée.",
-  "home.listsUse": "Pour utiliser une autre liste, cliquez sur « {use} ».",
 
   "lists.general": "Générale",
   "lists.others": "Autres listes",

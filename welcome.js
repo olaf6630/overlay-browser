@@ -57,7 +57,9 @@ function compareCore(a, b) {
 }
 
 // The panel's content, { kind: 'install' | 'update', steps }, or null when
-// there is nothing to show. The steps of an update: those of the features
+// there is nothing to show. The steps of an update: first a general one
+// ({ id: 'updated', version }: the running release, x.y.z), as the
+// introduction starts with 'welcome'; then those of the features
 // newer than the version last used ({ id, since }: the version that brought
 // it, shown with it), then the smaller highlights ({ id: 'notes', notes:
 // [{ version, key }] }), then a step per extra content ({ id: name }), once
@@ -83,7 +85,7 @@ function welcomeContent({ install, lastVersion, current, features = FEATURES, re
     ...(notes.length ? [{ id: 'notes', notes }] : []),
     ...extras.map((id) => ({ id })),
   ];
-  return steps.length ? { kind: 'update', steps } : null;
+  return steps.length ? { kind: 'update', steps: [{ id: 'updated', version: cur.core.join('.') }, ...steps] } : null;
 }
 
 // Whether prefs.lastVersion must become the running version: it is missing,

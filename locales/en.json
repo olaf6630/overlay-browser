@@ -116,6 +116,8 @@
   "welcome.positions": "The button at the right end of the tab bar maximizes or restores the window. Hold it down to save its current position and size, and get them back with a click, on another screen too.",
   "welcome.start": "Get started",
   "welcome.updateTitle": "Overlay Browser has been updated",
+  "welcome.updated": "Welcome to version {version}. Here is what is new since the version you were using.",
+  "welcome.updatedAbout": "You can see all the features again at any time: on the Bookmarks page, open “About Overlay Browser” and choose “How it works”.",
   "welcome.version": "New in version {version}",
   "welcome.otherNotes": "Also new in version {version}",
   "welcome.new": "New in version {version}",
@@ -126,8 +128,6 @@
   "welcome.progress": "{step} of {total}",
 
   "home.empty": "No bookmarks. Add one below.",
-  "home.listsDesc": "Each application has its own list of bookmarks: when you show Overlay Browser over an application, a game for example, its list is used.",
-  "home.listsUse": "To use another list, click “{use}”.",
 
   "lists.general": "General",
   "lists.others": "Other lists",

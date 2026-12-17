@@ -116,6 +116,8 @@
   "welcome.positions": "Il pulsante all'estremità destra della barra delle schede ingrandisce o ripristina la finestra. Tienilo premuto per salvarne la posizione e le dimensioni attuali, e ritrovarle con un clic, anche su un altro schermo.",
   "welcome.start": "Inizia",
   "welcome.updateTitle": "Overlay Browser è stato aggiornato",
+  "welcome.updated": "Benvenuto nella versione {version}. Qui di seguito trovi le novità rispetto alla versione che usavi.",
+  "welcome.updatedAbout": "Puoi rivedere tutte le funzionalità in qualsiasi momento: nella pagina Segnalibri apri “Informazioni su Overlay Browser” e scegli “Come funziona”.",
   "welcome.version": "Novità della versione {version}",
   "welcome.otherNotes": "Altre novità della versione {version}",
   "welcome.new": "Nuovo nella versione {version}",
@@ -126,8 +128,6 @@
   "welcome.progress": "{step} di {total}",
 
   "home.empty": "Nessun segnalibro. Aggiungine uno qui sotto.",
-  "home.listsDesc": "Ogni applicazione ha la sua lista di segnalibri: quando mostri Overlay Browser sopra un'applicazione, ad esempio un gioco, si usa la sua lista.",
-  "home.listsUse": "Per usare un'altra lista, fai clic su “{use}”.",
 
   "lists.general": "Generale",
   "lists.others": "Altre liste",

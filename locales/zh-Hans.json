@@ -116,6 +116,8 @@
   "welcome.positions": "标签栏最右侧的按钮可以最大化或还原窗口。按住它可以保存窗口当前的位置和大小，之后单击即可恢复，在其他屏幕上也可以。",
   "welcome.start": "开始使用",
   "welcome.updateTitle": "Overlay Browser 已更新",
+  "welcome.updated": "欢迎使用 {version} 版。下面是自你之前使用的版本以来的新功能。",
+  "welcome.updatedAbout": "你可以随时重新查看所有功能：在“书签”页面中打开“关于 Overlay Browser”，然后选择“使用说明”。",
   "welcome.version": "{version} 版新功能",
   "welcome.otherNotes": "{version} 版的其他新功能",
   "welcome.new": "{version} 版新功能",
@@ -126,8 +128,6 @@
   "welcome.progress": "{step}/{total}",
 
   "home.empty": "没有书签。在下方添加一个。",
-  "home.listsDesc": "每个应用程序都有自己的书签列表：当你在某个应用程序（例如游戏）上方显示 Overlay Browser 时，就会使用该应用程序的列表。",
-  "home.listsUse": "要使用其他列表，请点击“{use}”。",
 
   "lists.general": "通用",
   "lists.others": "其他列表",

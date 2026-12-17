@@ -116,6 +116,8 @@
   "welcome.positions": "Die Schaltfläche am rechten Ende der Tableiste maximiert das Fenster oder stellt es wieder her. Halte sie gedrückt, um seine aktuelle Position und Größe zu speichern und sie mit einem Klick wiederherzustellen, auch auf einem anderen Bildschirm.",
   "welcome.start": "Los geht's",
   "welcome.updateTitle": "Overlay Browser wurde aktualisiert",
+  "welcome.updated": "Willkommen in Version {version}. Hier siehst du, was seit der Version, die du verwendet hast, neu ist.",
+  "welcome.updatedAbout": "Alle Funktionen kannst du jederzeit wieder ansehen: Öffne auf der Seite Lesezeichen „Über Overlay Browser“ und wähle „So funktioniert es“.",
   "welcome.version": "Neu in Version {version}",
   "welcome.otherNotes": "Weitere Neuerungen in Version {version}",
   "welcome.new": "Neu in Version {version}",
@@ -126,8 +128,6 @@
   "welcome.progress": "{step} von {total}",
 
   "home.empty": "Keine Lesezeichen. Füge unten eines hinzu.",
-  "home.listsDesc": "Jede Anwendung hat ihre eigene Lesezeichenliste: Wenn du Overlay Browser über einer Anwendung anzeigst, zum Beispiel einem Spiel, wird ihre Liste verwendet.",
-  "home.listsUse": "Um eine andere Liste zu verwenden, klicke auf „{use}“.",
 
   "lists.general": "Allgemein",
   "lists.others": "Andere Listen",
