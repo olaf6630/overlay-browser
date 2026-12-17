@@ -153,6 +153,9 @@ test('only the system settings (Microsoft Store): a text and a button instead of
   await expect(step(page).locator('.login-item-open')).not.toBeEmpty();
   await step(page).locator('.login-item-open').click();
   await expect.poll(async () => (await o.test('loginItem')).settingsOpened).toBe(1);
+  // Hidden: always on top, it would cover the system's settings.
+  await expect.poll(() => visible(app)).toBe(false);
+  await o.show();
   await next(page).click();
   await page.locator('#settings-btn').click();
   await expect(settingBox(page).locator('.login-item-switch')).toBeHidden();
@@ -170,6 +173,8 @@ test('approval asked by the system (macOS): said below the checkbox, with a link
   await expect(box.locator('.login-item-check')).toBeChecked();
   await box.locator('.login-item-open').click();
   await expect.poll(async () => (await o.test('loginItem')).settingsOpened).toBe(1);
+  await expect.poll(() => visible(o.app)).toBe(false);
+  await o.show();
   expect(logText()).toContain('login item: enabled, requires approval');
   await box.locator('.login-item-check').uncheck();
   await expect(box.locator('.login-item-system')).toBeHidden();

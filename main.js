@@ -1744,11 +1744,14 @@ handle('loginItem:set', (_e, enabled) => {
   log(`login item: ${loginItemLog(state)}`);
   return state;
 });
+// Then hides the overlay, which is always on top and would cover the
+// system's settings; the focus stays with them, not given back to the game.
 handle('loginItem:openSettings', () => {
   if (!loginItem?.openSettings) return;
   log('login item: system settings opened');
   if (TEST_DIR) loginItem.settingsOpened = (loginItem.settingsOpened ?? 0) + 1;
   else loginItem.openSettings();
+  if (win.isVisible()) hideWindow('system settings', { giveFocusBack: false });
 });
 
 // Test mode: a login item kept in memory, as OVERLAY_TEST_LOGIN_ITEM says
