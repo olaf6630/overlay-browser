@@ -1,6 +1,6 @@
 {
   "name": "overlay-browser",
-  "version": "1.1.0-dev",
+  "version": "1.2.0-dev",
   "description": "A browser made for gaming: it stays on top of the game, opens and closes with a key combination and remembers each game's sites",
   "main": "main.js",
   "scripts": {
