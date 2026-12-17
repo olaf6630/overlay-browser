@@ -348,6 +348,7 @@ function activate(id) {
   historyPage.hidden = id !== HISTORY;
   if (id === HISTORY) loadHistoryPage();
   if (id === DOWNLOADS) { renderDownloadsPage(); window.overlay.checkDownloads(); }
+  if (id === SETTINGS) refreshLoginItem();
   views.hidden = !isSite(id);
   for (const [wid, wv] of webviews) wv.style.display = wid === id ? 'flex' : 'none';
   browseEmpty.hidden = !(id === BROWSE && !webviews.has(BROWSE));
@@ -458,6 +459,8 @@ window.overlay.onVisible((visible) => {
   if (visible && (active === DOWNLOADS || !downloadsPanel.hidden)) window.overlay.checkDownloads();
   // Pages visited meanwhile (by a site on its own), times to update.
   if (visible && active === HISTORY) loadHistoryPage();
+  // Start at login changed from the system's settings meanwhile.
+  if (visible && (active === SETTINGS || (!welcomePanel.hidden && welcomeSteps[welcomeStep]?.id === 'startAtLogin'))) refreshLoginItem();
   sweepPages();
   // The page of the active tab was closed while the overlay was hidden:
   // it is opened again.
@@ -2558,6 +2561,7 @@ function renderWelcome() {
   if (step.id === 'welcome') renderWelcomeIntro();
   if (step.id === 'updated') $('welcome-updated').textContent = t('welcome.updated', { version: shortVersion(step.version) });
   if (step.id === 'notes') renderWelcomeNotes(step.notes, welcomeSteps.some((s) => s.since));
+  if (step.id === 'startAtLogin') refreshLoginItem();
   const last = welcomeStep === welcomeSteps.length - 1;
   $('welcome-progress').hidden = welcomeSteps.length < 2;
   $('welcome-progress').textContent = t('welcome.progress', { step: welcomeStep + 1, total: welcomeSteps.length });
@@ -2937,6 +2941,54 @@ function initOptions(settings) {
 }
 // Changed elsewhere (hideOnBlur from the tray menu).
 window.overlay.onSettingChanged((key, value) => { if (OPTIONS[key]) OPTIONS[key].checked = !!value; });
+
+// ---------- start at login ----------
+//
+// The same option in the Settings and in a step of the welcome panel
+// ('startAtLogin', see welcome.js): a checkbox, applied at once on click.
+// Its state is the system's (see 'start at login' in main.js): it comes
+// with state.loginItem and is read again whenever the option comes into
+// sight, since the user may change it from the system's settings too.
+// Where the app can only open the system's settings (Microsoft Store
+// version) a text and a button take the checkbox's place; on macOS, when
+// the system asks the user to allow it, the same below the checkbox.
+// null: not offered here, the option is hidden (and main.js leaves the
+// step out of the panel); run from the sources (npm start), the option is
+// shown disabled, its tooltip says why.
+
+const loginItemBoxes = [$('login-item-setting'), $('login-item-welcome')];
+let loginItem = null;   // { enabled, approval }, { manual: true }, { development: true } or null
+
+function renderLoginItem() {
+  $('login-item-setting').hidden = !loginItem;
+  if (!loginItem) return;
+  const note = loginItem.manual ? 'manual' : loginItem.approval ? 'approval' : null;
+  for (const box of loginItemBoxes) {
+    const el = (cls) => box.querySelector(cls);
+    box.classList.toggle('manual', !!loginItem.manual);
+    el('.login-item-switch').hidden = !!loginItem.manual;
+    el('.login-item-check').checked = !!loginItem.enabled;
+    el('.login-item-check').disabled = !!loginItem.development;
+    el('.login-item-switch').title = loginItem.development ? t('loginItem.development') : '';
+    el('.login-item-system').hidden = !note;
+    if (!note) continue;
+    el('.login-item-note').textContent = t(note === 'manual' ? 'loginItem.manual' : 'loginItem.approval');
+    el('.login-item-open').textContent = t(note === 'manual' ? 'loginItem.openWindows' : 'loginItem.openMac');
+  }
+}
+async function refreshLoginItem() {
+  if (!loginItem) return;
+  loginItem = await window.overlay.loginItem();
+  renderLoginItem();
+}
+for (const box of loginItemBoxes) {
+  const check = box.querySelector('.login-item-check');
+  check.onchange = async () => {
+    loginItem = await window.overlay.setLoginItem(check.checked);
+    renderLoginItem();
+  };
+  box.querySelector('.login-item-open').onclick = () => window.overlay.openLoginItemSettings();
+}
 
 // ---------- browsing history ----------
 //
@@ -3836,6 +3888,7 @@ languageSelect.onchange = async () => {
   renderHistoryDays();
   renderDownloads();
   renderDownloadDir();
+  renderLoginItem();
   if (!capturing) showShortcut(currentShortcut);
 };
 
@@ -3870,6 +3923,8 @@ languageSelect.onchange = async () => {
   $('about-version').textContent = t('home.version', { version: state.version });
   about = state.about;
   welcomeIntro = state.welcomeIntro;
+  loginItem = state.loginItem;
+  renderLoginItem();
   $('check-updates-setting').hidden = !state.updates;
   update = state.update;
   renderUpdate();

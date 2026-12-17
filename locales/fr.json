@@ -126,6 +126,8 @@
   "welcome.next": "Suivant",
   "welcome.back": "Précédent",
   "welcome.progress": "{step} sur {total}",
+  "welcome.startAtLogin": "Overlay Browser peut se lancer tout seul quand vous ouvrez votre session, pour être déjà prêt quand vous jouez : il reste masqué jusqu'à ce que vous l'affichiez.",
+  "welcome.startAtLoginLater": "Vous pouvez changer ce choix à tout moment dans les Paramètres.",
 
   "home.empty": "Aucun marque-page. Ajoutez-en un ci-dessous.",
 
@@ -225,6 +227,13 @@
   "settings.hideOnBlurDesc": "Par exemple en cliquant sur le jeu ou sur une autre fenêtre.",
   "settings.checkUpdates": "Rechercher les nouvelles versions",
   "settings.checkUpdatesDesc": "Cherche sur GitHub une version plus récente d’Overlay Browser au démarrage puis toutes les 6 heures, et la signale par une bande sous la barre d'adresse. Si vous utilisez une bêta, aussi les bêtas plus récentes.",
+  "loginItem.label": "Lancer Overlay Browser à l'ouverture de session",
+  "loginItem.desc": "Il se lance masqué, prêt à être affiché avec le raccourci clavier.",
+  "loginItem.manual": "Pour lancer Overlay Browser à l'ouverture de session Windows, activez-le dans les Paramètres Windows, sous Applications › Démarrage.",
+  "loginItem.openWindows": "Ouvrir les Paramètres Windows",
+  "loginItem.approval": "macOS vous demande de l'autoriser : activez Overlay Browser dans Réglages Système, sous Général › Ouverture.",
+  "loginItem.openMac": "Ouvrir Réglages Système",
+  "loginItem.development": "Indisponible quand Overlay Browser est lancé depuis les sources (npm start) : uniquement dans l'application installée.",
   "settings.browseStart": "Page d'accueil de l'onglet Naviguer :",
   "settings.browseStartPlaceholder": "Aucune",
   "settings.browseStartClear": "Vider (aucune page d'accueil)",

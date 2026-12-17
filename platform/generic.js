@@ -41,6 +41,8 @@ module.exports = {
   ownsForeground() { return null; },
   bookmarkStores() { return []; },
   browserPolicies() { return []; },
+  // Starting at login is not offered.
+  loginItem() { return null; },
   // Electron's values are in kilobytes.
   memoryUsage(metrics) {
     return { kind: 'workingSet', bytes: new Map(metrics.map((m) => [m.pid, m.memory.workingSetSize * 1024])) };

@@ -20,7 +20,7 @@
 // - Memory is the physical footprint of each process (proc_pid_rusage), the
 //   value shown by Activity Monitor.
 
-const { app, Menu } = require('electron');
+const { app, Menu, shell } = require('electron');
 const generic = require('./generic');
 const { hostedApp } = require('./hosted');
 
@@ -131,6 +131,28 @@ function memoryUsage(metrics) {
   return { kind: 'footprint', bytes: new Map(metrics.map((m, i) => [m.pid, footprint[i]])) };
 }
 
+// ---------- start at login ----------
+//
+// A login item of the app (SMAppService on macOS 13 and later), offered
+// only when the app is in /Applications: elsewhere it may run from a
+// temporary copy (App Translocation, for an app opened from the dmg or
+// from Downloads) that would no longer exist at the next login. macOS may
+// ask the user to allow it in System Settings → Login Items
+// (status 'requires-approval'): the page then says so, with a link.
+function loginItem() {
+  if (!app.isPackaged || !app.isInApplicationsFolder()) return null;
+  return {
+    get() {
+      const { openAtLogin, status } = app.getLoginItemSettings();
+      const approval = status === 'requires-approval';
+      return { enabled: openAtLogin || approval, approval };
+    },
+    set(enabled) { app.setLoginItemSettings({ openAtLogin: enabled }); },
+    update() {},
+    openSettings() { shell.openExternal('x-apple.systempreferences:com.apple.LoginItems-Settings.extension'); },
+  };
+}
+
 // ---------- module ----------
 
 module.exports = {
@@ -157,6 +179,7 @@ module.exports = {
   // The panel becomes the key window when shown, without activating the app.
   afterShow() {},
   memoryUsage,
+  loginItem,
   // No bookmarkStores: macOS does not let an app read other apps' data
   // (the browsers' too) without Full Disk Access. Bookmarks are imported
   // from an HTML file exported by the browser.

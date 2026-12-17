@@ -69,11 +69,12 @@ IPC channels, grouped by subject:
 | Updates | `update:available`, `update:open`, `update:dismiss` |
 | About | `about:open`, `about:copy` |
 | Welcome panel | `welcome:ready`, `welcome:close` |
+| Start at login | `loginItem:get`, `loginItem:set`, `loginItem:openSettings` |
 | Diagnostics and memory | `log:action`, `log:memory`, `log:show`, `log:clear`, `memory:get` |
 
 Every channel the page sends is registered with `handle` / `on` (in place of `ipcMain.handle` / `ipcMain.on`), which answer only the overlay's page (`fromOverlay`: the main frame of the window's webContents, on `app://overlay/index.html`); a message from anything else is refused and logged as an error.
 
-`main.js` sends the page the foreground app at every show (`app:foreground`), the visibility of the overlay (`win:visible`), the window maximized or restored (`win:zoomed`) and moved or resized (`win:moved`), the newer version (`update:available`) and the settings changed from the tray (`settings:changed`); the app version, the locale texts and the content of the welcome panel to show at startup (`welcome`) and the steps of its introduction (`welcomeIntro`) come with the initial state.
+`main.js` sends the page the foreground app at every show (`app:foreground`), the visibility of the overlay (`win:visible`), the window maximized or restored (`win:zoomed`) and moved or resized (`win:moved`), the newer version (`update:available`) and the settings changed from the tray (`settings:changed`); the app version, the locale texts and the content of the welcome panel to show at startup (`welcome`), the steps of its introduction (`welcomeIntro`) and the state of start at login (`loginItem`: null where not offered, `{ development: true }` run from the sources) come with the initial state.
 
 ## Classes and Data Model
 
@@ -139,13 +140,14 @@ Kept out of `main.js` and the overlay page so that they can be unit tested:
 - `settings.js`: `DEFAULT_SETTINGS` (`keepDownloads` among them), ranges, `HISTORY_DAYS`, `ACCENTS`, `SEARCH_ENGINES`, `isValidSetting`, `loadSettings`.
 - `languages.js`: `matchLanguage`, the app's language that matches the system languages (exact tag, then the Chinese variant by script or region, then the base language).
 - `versions.js`: `parseVersion`, `compareVersions`, `newestRelease` (which GitHub release is offered).
-- `welcome.js`: what the welcome panel shows at startup (`welcomeContent`: the steps of the introduction after an install; after an update a general step, then those of the versions in between; nothing otherwise), `introSteps` (the introduction opened from About), `FEATURES` (the steps on the features, each with the version that brought it), `RELEASES` (the other content tied to each version: its smaller highlights, `notes`, and other content, `extras`), `isNewerVersion` (whether `prefs.lastVersion` is to be updated).
+- `welcome.js`: what the welcome panel shows at startup (`welcomeContent`: the steps of the introduction after an install, then the choices; after an update a general step, then those of the versions in between; nothing otherwise; without the steps this system cannot show), `introSteps` (the introduction opened from About), `FEATURES` (the steps on the features, each with the version that brought it), `RELEASES` (the other content tied to each version: its smaller highlights, `notes`, and other content, `extras`), `isNewerVersion` (whether `prefs.lastVersion` is to be updated).
 - `accelerator.js`: `parseAccelerator` (the shortcut as the keyboard hook sees it); `acceleratorLabel` (as it is shown: Settings page, tray tooltip, messages, with the Super key named as on each OS, Win/Cmd/Super, the saved value unchanged); also loaded by `index.html` as `OverlayAccelerator`.
 - `downloads.js`: `shownFileName` (a downloaded file's name as shown, in the save dialog and the downloads), `isRunnableFile` (programs, scripts, installers and shortcuts, never opened from the downloads), `asksWhereToSave` (whether a download goes through the save dialog, by `settings.downloadConfirm`), `savedFileName` and `numberedName` (the name of a file saved without asking, and of the next free one); the download history: `loadDownloads`, `pruneDownloads`, `downloadsFile` (the content of `downloads.json`), `panelEntries`; also loaded by `index.html` as `OverlayDownloads`, for `filterDownloads`, `downloadLists`, `groupByDay` and `formatSize`.
 - `overlay-page.js`: the overlay page's address (`PAGE_URL`), the files served (`PAGE_FILES`, with those of `LOCALIZED_FILES` for each language) and `pageFile` (the file an address asks for).
 - `data-dir.js`: `userDataDir` (the data folder of the packages, of the app run from the sources, of a test), `seedDevData` (the first development folder, from the packaged app's preferences).
 - `window-zoom.js`: the window's saved positions (`loadPositions`, `addPosition`, `removePosition`, `sameBounds`, `isValidBounds`), the names of the screens by where they are compared with the primary one (`screenNames`), the drawing of a position on its screen (`screenPreview`) and the content of the zoom button's menu (`zoomMenuState`).
 - `context-menu.js`: `contextMenuItems` and `tabMenuItems`, which items the context menus of the pages and of the tabs have, turned into the menus by `main.js`.
+- `platform/login-item.js`: the pure logic of start at login (see [platforms.md](platforms.md)): `windowsExecutable` (the portable file, not its extraction folder), `windowsEntryMoved`, `autostartDir`, `autostartEntry` (the XDG Autostart file) and `autostartEnabled`.
 - `permissions.js`: `permissionDecision` (allow, deny or ask the user, for the permissions asked by the site pages), `permissionGranted` (the synchronous checks), `linkScheme` and `requestingHost` (shown in the confirmation of a link to another application).
 
 New modules must be added to `build.files` in `package.json`.

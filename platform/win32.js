@@ -1,9 +1,10 @@
 // Windows platform: focus and edge snapping through the Win32 API (koffi).
 // See index.js for the interface.
 
-const { screen } = require('electron');
+const { app, screen, shell } = require('electron');
 const generic = require('./generic');
 const { isRuntime, hostedApp } = require('./hosted');
+const { LOGIN_ITEM_NAME, windowsExecutable, windowsEntryMoved } = require('./login-item');
 
 // ---------- Win32 API ----------
 //
@@ -544,6 +545,40 @@ function browserPolicies() {
   })).map(([browser]) => browser);
 }
 
+// ---------- start at login ----------
+//
+// - Installer and portable versions: a value of the `Run` registry key of
+//   the user (app.setLoginItemSettings) with a fixed name, removed by the
+//   uninstaller (build/installer.nsh). The real state is
+//   executableWillLaunchAtLogin: the user can turn the entry off in Task
+//   Manager or in Windows Settings; turning it on again from the app turns
+//   it back on there too (`enabled`, the StartupApproved key). The portable
+//   version names its file, not the temporary folder it runs from, and
+//   writes the entry again at startup if the file was moved.
+// - Microsoft Store version: the `Run` key does not work in a package. The
+//   package declares a startup task, off (build/appx-extensions.xml), which
+//   the app cannot read nor change without the WinRT API: the page only
+//   offers a link to Windows Settings → Apps → Startup.
+// - Run from the sources (npm start): not offered.
+function loginItem() {
+  if (process.windowsStore) {
+    return { get: () => ({ manual: true }), update() {}, openSettings() { shell.openExternal('ms-settings:startupapps'); } };
+  }
+  if (!app.isPackaged) return null;
+  const executable = windowsExecutable(process.env, process.execPath);
+  const settings = () => app.getLoginItemSettings({ path: executable });
+  const set = (enabled) => app.setLoginItemSettings(enabled
+    ? { openAtLogin: true, enabled: true, name: LOGIN_ITEM_NAME, path: executable }
+    : { openAtLogin: false, name: LOGIN_ITEM_NAME, path: executable });
+  return {
+    get: () => ({ enabled: settings().executableWillLaunchAtLogin }),
+    set,
+    update() {
+      if (process.env.PORTABLE_EXECUTABLE_FILE && windowsEntryMoved(settings().launchItems, executable)) set(true);
+    },
+  };
+}
+
 // ---------- module ----------
 
 module.exports = win32 ? {
@@ -564,6 +599,7 @@ module.exports = win32 ? {
   memoryUsage,
   bookmarkStores,
   browserPolicies,
+  loginItem,
 } : {
   // Without the native API only the parts that do not need it remain.
   ...generic,
@@ -573,4 +609,5 @@ module.exports = win32 ? {
   memoryUsage,
   bookmarkStores,
   browserPolicies,
+  loginItem,
 };

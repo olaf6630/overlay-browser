@@ -111,6 +111,18 @@
     <div class="hint" id="shortcut-hint"></div>
 
     <h2 data-i18n="settings.behavior"></h2>
+    <!-- Start at login: shown only where the system allows it (state.loginItem) -->
+    <div class="login-item" id="login-item-setting" hidden>
+      <label class="setting check login-item-switch">
+        <input type="checkbox" class="login-item-check">
+        <span><span data-i18n="loginItem.label"></span>
+          <span class="desc" data-i18n="loginItem.desc"></span></span>
+      </label>
+      <div class="setting login-item-system" hidden>
+        <span class="login-item-note"></span>
+        <button type="button" class="login-item-open"></button>
+      </div>
+    </div>
     <label class="setting check">
       <input type="checkbox" id="opt-hide-on-blur">
       <span><span data-i18n="settings.hideOnBlur"></span>
@@ -303,6 +315,23 @@
         <img class="welcome-picture" data-i18n-picture="assets/welcome/positions-{lang}.png" alt="">
       </section>
       <section class="welcome-step" data-step="notes" id="welcome-notes"></section>
+      <!-- The choices: after an install, or for who updates from 1.0
+           (installSteps and RELEASES in welcome.js) -->
+      <section class="welcome-step" data-step="startAtLogin">
+        <p data-i18n="welcome.startAtLogin"></p>
+        <div class="login-item" id="login-item-welcome">
+          <label class="setting check login-item-switch">
+            <input type="checkbox" class="login-item-check">
+            <span><span data-i18n="loginItem.label"></span>
+              <span class="desc" data-i18n="loginItem.desc"></span></span>
+          </label>
+          <div class="setting login-item-system" hidden>
+            <span class="login-item-note"></span>
+            <button type="button" class="login-item-open"></button>
+          </div>
+        </div>
+        <p class="hint" data-i18n="welcome.startAtLoginLater"></p>
+      </section>
       <div class="buttons">
         <span id="welcome-progress"></span>
         <button type="button" id="welcome-back" data-i18n="welcome.back"></button>

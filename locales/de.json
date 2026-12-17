@@ -126,6 +126,8 @@
   "welcome.next": "Weiter",
   "welcome.back": "Zurück",
   "welcome.progress": "{step} von {total}",
+  "welcome.startAtLogin": "Overlay Browser kann sich bei der Anmeldung am Computer von selbst starten, damit er schon bereit ist, wenn du spielst: Er bleibt ausgeblendet, bis du ihn anzeigst.",
+  "welcome.startAtLoginLater": "Du kannst das jederzeit in den Einstellungen ändern.",
 
   "home.empty": "Keine Lesezeichen. Füge unten eines hinzu.",
 
@@ -225,6 +227,13 @@
   "settings.hideOnBlurDesc": "Zum Beispiel beim Klick auf das Spiel oder auf ein anderes Fenster.",
   "settings.checkUpdates": "Nach neuen Versionen suchen",
   "settings.checkUpdatesDesc": "Sucht beim Start und danach alle 6 Stunden auf GitHub nach einer neueren Version von Overlay Browser und zeigt sie mit einem Streifen unter der Adressleiste an. Wenn du eine Beta verwendest, auch neuere Betas.",
+  "loginItem.label": "Overlay Browser bei der Anmeldung starten",
+  "loginItem.desc": "Er startet ausgeblendet, bereit zum Anzeigen mit der Tastenkombination.",
+  "loginItem.manual": "Damit Overlay Browser bei der Anmeldung an Windows startet, aktiviere ihn in den Windows-Einstellungen unter Apps › Autostart.",
+  "loginItem.openWindows": "Windows-Einstellungen öffnen",
+  "loginItem.approval": "macOS fragt nach deiner Erlaubnis: Aktiviere Overlay Browser in den Systemeinstellungen unter Allgemein › Anmeldeobjekte.",
+  "loginItem.openMac": "Systemeinstellungen öffnen",
+  "loginItem.development": "Nicht verfügbar, wenn Overlay Browser aus dem Quellcode gestartet wird (npm start): nur in der installierten App.",
   "settings.browseStart": "Startseite des Tabs Surfen:",
   "settings.browseStartPlaceholder": "Keine",
   "settings.browseStartClear": "Leeren (keine Startseite)",

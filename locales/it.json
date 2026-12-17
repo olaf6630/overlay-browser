@@ -126,6 +126,8 @@
   "welcome.next": "Avanti",
   "welcome.back": "Indietro",
   "welcome.progress": "{step} di {total}",
+  "welcome.startAtLogin": "Overlay Browser può avviarsi da solo quando accedi al computer, così è già pronto quando giochi: resta nascosto finché non lo mostri.",
+  "welcome.startAtLoginLater": "Puoi cambiare questa scelta in qualsiasi momento nelle Impostazioni.",
 
   "home.empty": "Nessun segnalibro. Aggiungine uno qui sotto.",
 
@@ -225,6 +227,13 @@
   "settings.hideOnBlurDesc": "Ad esempio cliccando sul gioco o su un'altra finestra.",
   "settings.checkUpdates": "Controlla se ci sono nuove versioni",
   "settings.checkUpdatesDesc": "Cerca su GitHub una versione più recente di Overlay Browser all’avvio e poi ogni 6 ore, e la segnala con una striscia sotto la barra dell'indirizzo. Se usi una beta, anche le beta più recenti.",
+  "loginItem.label": "Avvia Overlay Browser all'accesso",
+  "loginItem.desc": "Si avvia nascosto, pronto da mostrare con la scorciatoia da tastiera.",
+  "loginItem.manual": "Per avviare Overlay Browser quando accedi a Windows, attivalo nelle Impostazioni di Windows, in App › Avvio.",
+  "loginItem.openWindows": "Apri le Impostazioni di Windows",
+  "loginItem.approval": "macOS chiede di consentirlo: attiva Overlay Browser in Impostazioni di Sistema, in Generali › Elementi login.",
+  "loginItem.openMac": "Apri Impostazioni di Sistema",
+  "loginItem.development": "Non disponibile quando Overlay Browser è avviato dai sorgenti (npm start): solo nell'app installata.",
   "settings.browseStart": "Pagina iniziale della scheda Naviga:",
   "settings.browseStartPlaceholder": "Nessuna",
   "settings.browseStartClear": "Svuota (nessuna pagina iniziale)",

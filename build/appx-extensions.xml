@@ -1,0 +1,7 @@
+<!-- Extensions of the AppX package (appx.customExtensionsPath in package.json).
+     Start at login: the `Run` registry key does not work in a package, a
+     startup task does. Off (Enabled="false"): turned on only by the user, in
+     Windows Settings, Apps, Startup (see loginItem in platform/win32.js). -->
+        <desktop:Extension Category="windows.startupTask" Executable="app\Overlay Browser.exe" EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="OverlayBrowserStartup" Enabled="false" DisplayName="Overlay Browser" />
+        </desktop:Extension>

@@ -295,6 +295,19 @@ span.suggest-icon { background: #3a3a3a; }
 .setting.check { align-items: flex-start; cursor: pointer; max-width: 720px; }
 .setting.check input { margin: 3px 0 0; width: 16px; height: 16px; cursor: pointer; }
 .setting .desc { display: block; font-size: 13px; color: #999; margin-top: 2px; }
+/* Start at login, in the Settings and in the welcome panel: the checkbox,
+   or (Microsoft Store version, approval on macOS) a link to the system's
+   settings, below the checkbox when there is one */
+#login-item-setting { margin-bottom: 14px; }
+.welcome-step .login-item { margin: 22px 0; }
+.login-item-system { max-width: 720px; font-size: 13px; color: #bbb; }
+.login-item-switch:not([hidden]) + .login-item-system { margin: 8px 0 0 24px; }
+.login-item-system button { flex: none; font-size: 13px; padding: 2px 10px; }
+/* Run from the sources: shown disabled, the tooltip says why */
+.login-item-switch:has(input:disabled) { opacity: 0.5; cursor: default; }
+.login-item-switch input:disabled { cursor: default; }
+/* Without the checkbox the text is the option itself */
+.login-item.manual .login-item-system { font-size: inherit; color: inherit; gap: 12px; }
 #show-log-setting, #history-clear-setting { margin-top: 14px; }
 /* Content of the Home (notices and lists) and of the Settings, at most
    720px wide, centered in the page */

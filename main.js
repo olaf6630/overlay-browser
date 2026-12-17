@@ -1600,6 +1600,7 @@ handle('state:load', () => ({
   update: updateState(),       // newer version to tell about, or null
   welcome,                     // content of the welcome panel to show, or null
   welcomeIntro: introSteps(),  // steps of the introduction opened from About
+  loginItem: loginItemState(), // start at login, null where not offered
 }));
 handle('tab:menu', (_e, tab) => showTabMenu(tab));
 const validIndex = (i) => Number.isInteger(i) && i >= 0 && i < prefs.windowPositions.length;
@@ -1661,7 +1662,10 @@ let welcome = null;   // content of the panel shown at startup, until it is clos
 
 function initWelcome(install) {
   if (!WELCOME_ENABLED) return;
-  welcome = welcomeContent({ install: install || prefs.introPending, lastVersion: prefs.lastVersion, current: app.getVersion() });
+  welcome = welcomeContent({
+    install: install || prefs.introPending, lastVersion: prefs.lastVersion, current: app.getVersion(),
+    skip: loginItem ? [] : ['startAtLogin'],
+  });
   if (welcome?.kind === 'install' && !prefs.introPending) {
     prefs.introPending = true;
     savePrefs();
@@ -1686,6 +1690,84 @@ handle('welcome:close', () => {
   if (isNewerVersion(app.getVersion(), prefs.lastVersion)) prefs.lastVersion = app.getVersion();
   savePrefs();
 });
+
+// ---------- start at login ----------
+//
+// Offered in the welcome panel (after an install, or an update from 1.0)
+// and in the Settings, where the system allows it (platform.loginItem, see
+// platform/index.js). The state is always read from the system, never kept
+// in prefs.json: the user can change it from the system's settings too.
+// The app started at login needs nothing special: the window is created
+// hidden, only the tray icon appears.
+let loginItem = null;   // platform.loginItem(), or the test's (testLoginItem)
+// Errors by their code only: their message may have a path, with the user's name.
+const loginItemError = (err) => err?.code || err?.name || 'unknown';
+
+function initLoginItem() {
+  try {
+    loginItem = TEST_DIR ? testLoginItem(process.env.OVERLAY_TEST_LOGIN_ITEM) : platform.loginItem();
+    loginItem?.update();
+  } catch (err) {
+    logError(`login item: ERROR ${loginItemError(err)}`);
+  }
+  log(`login item: ${loginItemLog(loginItemState())}`);
+}
+// Run from the sources (npm start) it is never offered: the Settings show
+// the option disabled, saying why (in test mode as the test asks).
+const LOGIN_ITEM_DEVELOPMENT = TEST_DIR ? process.env.OVERLAY_TEST_LOGIN_ITEM === 'development' : !app.isPackaged;
+// For the page: { enabled, approval }, { manual: true }, { development:
+// true } (run from the sources) or null (not offered).
+function loginItemState() {
+  if (!loginItem) return LOGIN_ITEM_DEVELOPMENT ? { development: true } : null;
+  try {
+    const state = loginItem.get();
+    return state.manual ? { manual: true } : { enabled: !!state.enabled, approval: !!state.approval };
+  } catch (err) {
+    logError(`login item: ERROR reading the state: ${loginItemError(err)}`);
+    return null;
+  }
+}
+const loginItemLog = (state) => (!state ? 'unsupported' : state.development ? 'unsupported (development)' : state.manual ? 'system settings only'
+  : `${state.enabled ? 'enabled' : 'disabled'}${state.approval ? ', requires approval' : ''}`);
+
+// Read again when the page shows the option: it may have changed outside.
+handle('loginItem:get', () => loginItemState());
+// Applied at once, from the panel or the Settings; returns the new state.
+handle('loginItem:set', (_e, enabled) => {
+  if (typeof enabled !== 'boolean' || !loginItem?.set) return loginItemState();
+  try {
+    loginItem.set(enabled);
+  } catch (err) {
+    logError(`login item: ERROR ${enabled ? 'enabling' : 'disabling'}: ${loginItemError(err)}`);
+  }
+  const state = loginItemState();
+  log(`login item: ${loginItemLog(state)}`);
+  return state;
+});
+handle('loginItem:openSettings', () => {
+  if (!loginItem?.openSettings) return;
+  log('login item: system settings opened');
+  if (TEST_DIR) loginItem.settingsOpened = (loginItem.settingsOpened ?? 0) + 1;
+  else loginItem.openSettings();
+});
+
+// Test mode: a login item kept in memory, as OVERLAY_TEST_LOGIN_ITEM says
+// (see test/e2e/helpers.js): '' not offered; 'development' not offered,
+// as when run from the sources; 'off' or 'on' its state;
+// 'approval' turned on only after the user allows it (macOS); 'manual'
+// only the system's settings (Microsoft Store version).
+function testLoginItem(mode) {
+  if (!mode || mode === 'development') return null;
+  if (mode === 'manual') return { get: () => ({ manual: true }), update() {}, openSettings() {} };
+  const item = {
+    enabled: mode === 'on',
+    get: () => ({ enabled: item.enabled, approval: mode === 'approval' && item.enabled }),
+    set(enabled) { item.enabled = enabled; },
+    update() {},
+    openSettings() {},
+  };
+  return item;
+}
 
 // Memory used by the app, process by process (measured by the platform
 // module, see memoryUsage in platform/index.js). For each process: its type
@@ -2270,6 +2352,7 @@ if (!app.requestSingleInstanceLock()) {
 function start() {
   const install = !fs.existsSync(prefsFile());
   prefs = loadPrefs();
+  initLoginItem();
   initWelcome(install);
   setupClientHints();
   setupPermissions();
@@ -2358,6 +2441,11 @@ if (TEST_DIR) {
     platform,              // to replace what depends on the real focus
     prefs: () => prefs,
     welcome: () => welcome,   // the welcome panel shown at startup until closed
+    // The test's login item (testLoginItem): its state, whether the
+    // system's settings were opened.
+    loginItem: () => loginItem && { enabled: loginItem.enabled ?? null, settingsOpened: loginItem.settingsOpened ?? 0 },
+    // Changes it as the user would from the system's settings.
+    setLoginItem: (enabled) => { loginItem.enabled = enabled; },
     history: () => historyEntries,
     historyIcons: () => historyIcons,
     // Writes history.json now instead of after the delay.

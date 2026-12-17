@@ -126,6 +126,8 @@
   "welcome.next": "下一步",
   "welcome.back": "上一步",
   "welcome.progress": "{step}/{total}",
+  "welcome.startAtLogin": "Overlay Browser 可以在你登录电脑时自动启动，这样玩游戏时它已经准备就绪：在你显示它之前，它会一直隐藏。",
+  "welcome.startAtLoginLater": "你可以随时在“设置”中更改。",
 
   "home.empty": "没有书签。在下方添加一个。",
 
@@ -225,6 +227,13 @@
   "settings.hideOnBlurDesc": "例如点击游戏或其他窗口时。",
   "settings.checkUpdates": "检查新版本",
   "settings.checkUpdatesDesc": "启动时以及之后每 6 小时在 GitHub 上检查是否有较新版本的 Overlay Browser，并在地址栏下方用横条提示你。如果你使用测试版，也会检查是否有更新的测试版。",
+  "loginItem.label": "登录时启动 Overlay Browser",
+  "loginItem.desc": "启动后保持隐藏，随时可用快捷键显示。",
+  "loginItem.manual": "要在登录 Windows 时启动 Overlay Browser，请在 Windows 设置的“应用 › 启动”中开启它。",
+  "loginItem.openWindows": "打开 Windows 设置",
+  "loginItem.approval": "macOS 需要你的许可：请在“系统设置”的“通用 › 登录项”中开启 Overlay Browser。",
+  "loginItem.openMac": "打开系统设置",
+  "loginItem.development": "从源代码运行 Overlay Browser（npm start）时不可用：仅在已安装的应用中可用。",
   "settings.browseStart": "“浏览”标签页的起始页：",
   "settings.browseStartPlaceholder": "无",
   "settings.browseStartClear": "清除（无起始页）",

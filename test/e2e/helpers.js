@@ -24,15 +24,18 @@ function testPrefs({ settings, ...rest } = {}) {
 // history.json and downloads.json, if any, a string as it is). `presets`: the predefined lists on (disabled in the app for now,
 // see PRESETS_ENABLED in main.js). `welcome`: the welcome panel on (off
 // otherwise, see WELCOME_ENABLED in main.js); `install`: no prefs.json, as
-// after an install (the language is then the system's).
-async function launch({ prefs, prefsText, history, downloads, dir, foregroundApp = null, show = true, presets = false, welcome = false, install = false } = {}) {
+// after an install (the language is then the system's). `loginItem`: start
+// at login as the system would offer it (see testLoginItem in main.js):
+// 'off', 'on', 'approval', 'manual', 'development' (not offered, as when run
+// from the sources: shown disabled), or '' not offered.
+async function launch({ prefs, prefsText, history, downloads, dir, foregroundApp = null, show = true, presets = false, welcome = false, install = false, loginItem = '' } = {}) {
   if (!dir) {
     dir = fs.mkdtempSync(path.join(os.tmpdir(), 'overlay-e2e-'));
     if (!install) fs.writeFileSync(path.join(dir, 'prefs.json'), prefsText ?? JSON.stringify(testPrefs(prefs)));
     if (history) fs.writeFileSync(path.join(dir, 'history.json'), typeof history === 'string' ? history : JSON.stringify(history));
     if (downloads) fs.writeFileSync(path.join(dir, 'downloads.json'), typeof downloads === 'string' ? downloads : JSON.stringify(downloads));
   }
-  const env = { ...process.env, OVERLAY_TEST_DIR: dir, OVERLAY_TEST_PRESETS: presets ? '1' : '', OVERLAY_TEST_WELCOME: welcome ? '1' : '' };
+  const env = { ...process.env, OVERLAY_TEST_DIR: dir, OVERLAY_TEST_PRESETS: presets ? '1' : '', OVERLAY_TEST_WELCOME: welcome ? '1' : '', OVERLAY_TEST_LOGIN_ITEM: loginItem };
   delete env.ELECTRON_RUN_AS_NODE;
   const app = await electron.launch({ args: [ROOT], env });
   const page = await app.firstWindow();
