@@ -126,6 +126,8 @@
   "welcome.next": "Next",
   "welcome.back": "Back",
   "welcome.progress": "{step} of {total}",
+  "welcome.startAtLogin": "Overlay Browser can start by itself when you log in to the computer, so it is already there when you play: it stays hidden until you show it.",
+  "welcome.startAtLoginLater": "You can change this at any time in the Settings.",
 
   "home.empty": "No bookmarks. Add one below.",
 
@@ -225,6 +227,13 @@
   "settings.hideOnBlurDesc": "For example when clicking on the game or on another window.",
   "settings.checkUpdates": "Check for new versions",
   "settings.checkUpdatesDesc": "Looks on GitHub for a newer version of Overlay Browser at startup and then every 6 hours, and tells you with a strip below the address bar. If you use a beta, newer betas too.",
+  "loginItem.label": "Start Overlay Browser at login",
+  "loginItem.desc": "It starts hidden, ready to be shown with the keyboard shortcut.",
+  "loginItem.manual": "To start Overlay Browser when you log in to Windows, turn it on in Windows Settings, under Apps › Startup.",
+  "loginItem.openWindows": "Open Windows Settings",
+  "loginItem.approval": "macOS asks you to allow it: turn on Overlay Browser in System Settings, under General › Login Items.",
+  "loginItem.openMac": "Open System Settings",
+  "loginItem.development": "Not available when Overlay Browser runs from the sources (npm start): only in the installed app.",
   "settings.browseStart": "Start page of the Browse tab:",
   "settings.browseStartPlaceholder": "None",
   "settings.browseStartClear": "Clear (no start page)",

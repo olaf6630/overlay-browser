@@ -1,6 +1,6 @@
 # Overlay Browser privacy policy
 
-*Effective date: December 15, 2026*
+*Effective date: December 17, 2026*
 
 Overlay Browser is a web browser that stays on top of games. It is free,
 open-source software made by an individual developer, Fabrizio Di Giuseppe.
@@ -48,6 +48,13 @@ What it saves stays on your computer.
   investigate problems. It never contains the addresses or titles of the
   pages you visit, the files you download, nor the keys you press. It stays on your computer: it
   reaches the developer only if you choose to attach it to a problem report.
+
+- **Start at login**, only if you turn it on (when the app is first
+  started, or in the settings): an entry in your system's list of the
+  programs started at login (Windows: the `Run` key of your user in the
+  registry, or the startup task of the Microsoft Store version; macOS: the
+  login items; Linux: a file in `~/.config/autostart`). Turning the option
+  off removes it.
 
 Uninstalling the Microsoft Store version removes all of it. For the other
 versions, delete the app's data folder (see the

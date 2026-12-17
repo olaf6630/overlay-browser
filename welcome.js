@@ -36,7 +36,8 @@ const FEATURES = [
 // its prereleases (betas, the development version) show it too, and then
 // the release itself no longer does.
 const RELEASES = [
-  { version: '1.1.0', notes: 'welcome.notes.1.1' },
+  // Start at login: asked after an install too (installSteps).
+  { version: '1.1.0', notes: 'welcome.notes.1.1', extras: ['startAtLogin'] },
 ];
 
 // Preferences without prefs.lastVersion are of 1.0.x, the first release,
@@ -46,9 +47,10 @@ const FIRST_RELEASE = '1.0.0';
 // The introduction, also opened from About: what the app is and how to
 // show it, then its features.
 const introSteps = (features = FEATURES) => [{ id: 'welcome' }, ...features.map(({ id }) => ({ id }))];
-// After an install: the introduction, then what to set up first (a step of
-// choices, e.g. 'setup', goes here: not in the introduction of About).
-const installSteps = (features) => [...introSteps(features)];
+// After an install: the introduction, then what to set up first (steps of
+// choices, not in the introduction of About): whether the app starts at
+// login.
+const installSteps = (features) => [...introSteps(features), { id: 'startAtLogin' }];
 
 // Only the x.y.z numbers: a version and its prereleases are the same here.
 function compareCore(a, b) {
@@ -66,11 +68,13 @@ function compareCore(a, b) {
 // even if several versions have it.
 // `install`: no preferences yet; `lastVersion`: prefs.lastVersion (null or
 // invalid: preferences of 1.0.x, see FIRST_RELEASE); `current`: the
-// running version.
-function welcomeContent({ install, lastVersion, current, features = FEATURES, releases = RELEASES }) {
+// running version; `skip`: the ids of the steps that cannot be shown here
+// (e.g. 'startAtLogin' where the system does not allow it), left out.
+function welcomeContent({ install, lastVersion, current, features = FEATURES, releases = RELEASES, skip = [] }) {
   const cur = parseVersion(current);
   if (!cur) return null;
-  if (install) return { kind: 'install', steps: installSteps(features) };
+  const shown = (step) => !skip.includes(step.id);
+  if (install) return { kind: 'install', steps: installSteps(features).filter(shown) };
   const last = (lastVersion && parseVersion(lastVersion)) || parseVersion(FIRST_RELEASE);
   if (compareCore(last, cur) >= 0) return null;
   const isBetween = (version) => {
@@ -84,7 +88,7 @@ function welcomeContent({ install, lastVersion, current, features = FEATURES, re
     ...features.filter((f) => isBetween(f.since)).map(({ id, since }) => ({ id, since })),
     ...(notes.length ? [{ id: 'notes', notes }] : []),
     ...extras.map((id) => ({ id })),
-  ];
+  ].filter(shown);
   return steps.length ? { kind: 'update', steps: [{ id: 'updated', version: cur.core.join('.') }, ...steps] } : null;
 }
 

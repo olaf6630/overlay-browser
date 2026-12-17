@@ -85,6 +85,23 @@
 //   browserPolicies()  the browsers whose data folder is moved by the
 //                      UserDataDir policy, for the diagnostic log (only
 //                      whether it is set); empty where not checked.
+//   loginItem()        starting the app at login, called once at startup:
+//                      null where it is not offered (run from the sources,
+//                      Linux outside an AppImage, macOS outside
+//                      /Applications), otherwise
+//     get()              the state, always read from the system (the user
+//                        can change it there too), never kept in prefs.json:
+//                        { enabled, approval } where approval (macOS) means
+//                        on but waiting to be allowed in the system's
+//                        settings; or { manual: true } where the app can
+//                        neither read nor change it, only open the
+//                        system's settings (Microsoft Store version)
+//     set(enabled)       turns it on or off (absent with manual)
+//     update()           at startup: if on, points it again at the
+//                        executable, which may have moved (portable file,
+//                        AppImage with the version in its name)
+//     openSettings()     opens the system's settings of the apps started at
+//                        login (only with manual or approval)
 //
 // generic.js implements the interface with Electron alone: the other
 // modules start from it and override what they do natively.

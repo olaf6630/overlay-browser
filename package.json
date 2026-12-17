@@ -108,7 +108,8 @@
     "nsis": {
       "oneClick": true,
       "perMachine": false,
-      "artifactName": "${productName}-Setup-${version}.${ext}"
+      "artifactName": "${productName}-Setup-${version}.${ext}",
+      "include": "build/installer.nsh"
     },
     "portable": {
       "artifactName": "${productName}-Portable-${version}.${ext}"
@@ -129,7 +130,8 @@
         "ru-RU",
         "zh-CN"
       ],
-      "artifactName": "${productName}-Store-${version}.${ext}"
+      "artifactName": "${productName}-Store-${version}.${ext}",
+      "customExtensionsPath": "build/appx-extensions.xml"
     }
   },
   "dependencies": {

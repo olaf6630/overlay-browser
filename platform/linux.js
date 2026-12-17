@@ -28,6 +28,7 @@
 const fs = require('fs');
 const generic = require('./generic');
 const { isRuntime, hostedApp } = require('./hosted');
+const { AUTOSTART_FILE, autostartDir, autostartEntry, autostartEnabled } = require('./login-item');
 const { createDesktopEntries } = require('./desktop-entries');
 
 const desktopEntries = createDesktopEntries();
@@ -320,6 +321,38 @@ function browserPolicies() {
   }).map(([browser]) => browser);
 }
 
+// ---------- start at login ----------
+//
+// Electron's login item settings do not exist on Linux: a desktop entry in
+// the XDG autostart folder starts the AppImage, offered only when the app
+// runs from one (APPIMAGE: its path). The AppImage's name has the version,
+// so a new version run from another file writes its own path at startup.
+function loginItem() {
+  const appImage = process.env.APPIMAGE;
+  const content = autostartEntry(appImage);
+  if (!content) return null;
+  const path = require('path');
+  const os = require('os');
+  const dir = autostartDir(process.env, os.homedir());
+  const file = path.join(dir, AUTOSTART_FILE);
+  const read = () => { try { return fs.readFileSync(file, 'utf8'); } catch { return null; } };
+  const write = () => {
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(file, content);
+  };
+  return {
+    get: () => ({ enabled: autostartEnabled(read()) }),
+    set(enabled) {
+      if (enabled) write();
+      else fs.rmSync(file, { force: true });
+    },
+    update() {
+      const text = read();
+      if (autostartEnabled(text) && text !== content) write();
+    },
+  };
+}
+
 module.exports = {
   ...generic,
   id: x11 ? 'linux-x11' : 'linux-basic',
@@ -334,5 +367,6 @@ module.exports = {
   memoryUsage,
   bookmarkStores,
   browserPolicies,
+  loginItem,
   ...(x11 ? { beforeShow, afterShow, beforeHide, foregroundApp } : {}),
 };

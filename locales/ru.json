@@ -126,6 +126,8 @@
   "welcome.next": "Далее",
   "welcome.back": "Назад",
   "welcome.progress": "{step} из {total}",
+  "welcome.startAtLogin": "Overlay Browser может запускаться сам при входе в систему, чтобы быть наготове, когда вы играете: он остаётся скрытым, пока вы его не покажете.",
+  "welcome.startAtLoginLater": "Это можно изменить в любой момент в Настройках.",
 
   "home.empty": "Закладок нет. Добавьте закладку ниже.",
 
@@ -225,6 +227,13 @@
   "settings.hideOnBlurDesc": "Например, при щелчке по игре или по другому окну.",
   "settings.checkUpdates": "Проверять новые версии",
   "settings.checkUpdatesDesc": "При запуске и затем каждые 6 часов ищет на GitHub более новую версию Overlay Browser и сообщает о ней полосой под адресной строкой. Если вы используете бету, то и о более новых бетах.",
+  "loginItem.label": "Запускать Overlay Browser при входе в систему",
+  "loginItem.desc": "Он запускается скрытым и готов к показу по сочетанию клавиш.",
+  "loginItem.manual": "Чтобы Overlay Browser запускался при входе в Windows, включите его в Параметрах Windows, в разделе Приложения › Автозагрузка.",
+  "loginItem.openWindows": "Открыть Параметры Windows",
+  "loginItem.approval": "macOS просит ваше разрешение: включите Overlay Browser в Системных настройках, в разделе Основные › Объекты входа.",
+  "loginItem.openMac": "Открыть Системные настройки",
+  "loginItem.development": "Недоступно, когда Overlay Browser запущен из исходного кода (npm start): только в установленном приложении.",
   "settings.browseStart": "Начальная страница вкладки «Обзор»:",
   "settings.browseStartPlaceholder": "Нет",
   "settings.browseStartClear": "Очистить (без начальной страницы)",

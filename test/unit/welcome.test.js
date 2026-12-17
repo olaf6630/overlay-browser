@@ -21,18 +21,38 @@ const content = (lastVersion, current, install = false) => welcomeContent({ inst
 const notes = (...n) => ({ id: 'notes', notes: n });
 // The general step that starts an update.
 const updated = (version) => ({ id: 'updated', version });
-const install = { kind: 'install', steps: [{ id: 'welcome' }, { id: 'lists' }, { id: 'history' }, { id: 'downloads' }, { id: 'login' }] };
+const intro = [{ id: 'welcome' }, { id: 'lists' }, { id: 'history' }, { id: 'downloads' }, { id: 'login' }];
+const install = { kind: 'install', steps: [...intro, { id: 'startAtLogin' }] };
 
-test('welcomeContent: new install, the introduction with every feature', () => {
+test('welcomeContent: new install, the introduction with every feature, then start at login', () => {
   assert.deepEqual(content(null, '1.2.0', true), install);
   assert.deepEqual(content('1.0.0', '1.2.0', true), install);
 });
 
 test('introSteps: the introduction of About, the steps of an install', () => {
-  assert.deepEqual(introSteps(features), install.steps);
+  assert.deepEqual(introSteps(features), intro);
   assert.deepEqual(introSteps(), [{ id: 'welcome' }, ...FEATURES.map(({ id }) => ({ id }))]);
-  // The install starts with them (a setup step may follow, not in About).
-  assert.deepEqual(welcomeContent({ install: true, current: '1.1.0' }).steps.slice(0, introSteps().length), introSteps());
+  // The install starts with them, then the choices, not in About.
+  assert.deepEqual(welcomeContent({ install: true, current: '1.1.0' }).steps, [...introSteps(), { id: 'startAtLogin' }]);
+});
+
+test('welcomeContent: the steps that cannot be shown are left out', () => {
+  const skip = ['startAtLogin'];
+  assert.deepEqual(welcomeContent({ install: true, current: '1.2.0', features, releases, skip }), { kind: 'install', steps: intro });
+  assert.deepEqual(welcomeContent({ lastVersion: '1.1.0', current: '1.2.0', features, releases, skip }), {
+    kind: 'update', steps: [updated('1.2.0'), { id: 'login', since: '1.2.0' }, notes({ version: '1.2.0', key: 'n.1.2' })],
+  });
+  // Only what is left out: nothing to show.
+  assert.equal(welcomeContent({ lastVersion: '1.2.0', current: '1.3.0', features, releases, skip: ['startAtLogin', 'other'] }), null);
+});
+
+test('welcomeContent: start at login asked to who updates from 1.0, not from 1.1', () => {
+  const steps = (lastVersion, current) => welcomeContent({ lastVersion, current })?.steps.map((s) => s.id) ?? [];
+  assert.ok(steps(null, '1.1.0').includes('startAtLogin'));
+  assert.ok(steps('1.0.3', '1.1.0-beta.1').includes('startAtLogin'));
+  assert.ok(steps('1.0.3', '1.2.0').includes('startAtLogin'));
+  assert.ok(!steps('1.1.0', '1.2.0').includes('startAtLogin'));
+  assert.ok(!steps('1.1.0-beta.1', '1.1.0').includes('startAtLogin'));
 });
 
 test('welcomeContent: update, the features and highlights of the versions in between', () => {
@@ -107,7 +127,8 @@ test('isNewerVersion', () => {
   assert.equal(isNewerVersion('dev', null), false);
 });
 
-test('RELEASES: valid release versions, oldest first, texts in the locales', () => {
+test('RELEASES: valid release versions, oldest first, texts in the locales, a step for each extra', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', '..', 'index.html'), 'utf8');
   const en = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'locales', 'en.json'), 'utf8'));
   let previous = null;
   for (const r of RELEASES) {
@@ -115,6 +136,7 @@ test('RELEASES: valid release versions, oldest first, texts in the locales', () 
     if (previous) assert.ok(isNewerVersion(r.version, previous), `${r.version} after ${previous}`);
     previous = r.version;
     if (r.notes) assert.ok(r.notes in en, `${r.notes} missing in en.json`);
+    for (const id of r.extras ?? []) assert.ok(html.includes(`data-step="${id}"`), `${id}: no section in index.html`);
   }
 });
 
