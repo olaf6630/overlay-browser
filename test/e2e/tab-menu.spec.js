@@ -230,9 +230,30 @@ test('a dialog keeps the keyboard when a site\'s page takes the focus', async ()
   await page.keyboard.press('Escape');
   await expect(page.locator('#copy-dialog')).toBeHidden();
 
-  // The other dialogs too: the confirmation of the removal.
+  // Shown again, the site's page taking the focus before the dialog gives
+  // it (its focus() skipped once here): its first element, not the Cancel
+  // of the previous time.
+  await page.evaluate(() => {
+    const focus = HTMLElement.prototype.focus;
+    HTMLElement.prototype.focus = function (...args) {
+      if (this.id !== 'copy-lists') return focus.apply(this, args);
+      HTMLElement.prototype.focus = focus;
+      return undefined;
+    };
+  });
   await tabs(page).nth(0).click({ button: 'right' });
   await menuItems(app, 2);
+  await choose(app, 'Add to another list…');
+  await expect(page.locator('#copy-dialog')).toBeVisible();
+  await expect.poll(() => page.evaluate(() => HTMLElement.prototype.focus.toString().includes('copy-lists'))).toBe(false);
+  await siteTakesFocus();
+  await expect(page.locator('#copy-lists')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#copy-dialog')).toBeHidden();
+
+  // The other dialogs too: the confirmation of the removal.
+  await tabs(page).nth(0).click({ button: 'right' });
+  await menuItems(app, 3);
   await choose(app, 'Remove bookmark');
   await expect(page.locator('#dialog')).toBeVisible();
   await expect(page.locator('#dialog-ok')).toBeFocused();

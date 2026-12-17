@@ -2659,9 +2659,12 @@ window.addEventListener('focus', () => {
 // macOS, on a slow machine, a few ms after the dialog took the focus,
 // without any focus() of ours (#45); `inert` does not prevent it. The
 // focus then goes back to the dialog's element that had it last.
-let dialogFocus = null;
+// Remembered with the opening of the dialog it belongs to (each opening
+// sets a new closeDialog): a dialog shown again does not get back the
+// element of the previous time (the Cancel clicked then).
+let dialogFocus = null;   // { element, owner: closeDialog }
 document.addEventListener('focusin', (e) => {
-  if (closeDialog && e.target.closest?.('.modal')) dialogFocus = e.target;
+  if (closeDialog && e.target.closest?.('.modal')) dialogFocus = { element: e.target, owner: closeDialog };
 });
 window.addEventListener('blur', () => {
   // A blur of the page with a webview focused: the focus went into the
@@ -2671,8 +2674,10 @@ window.addEventListener('blur', () => {
   setTimeout(() => {
     const dialog = [...document.querySelectorAll('.modal')].find((m) => !m.hidden);
     if (!closeDialog || !dialog || document.activeElement?.tagName !== 'WEBVIEW') return;
-    const target = dialogFocus && dialog.contains(dialogFocus) && !dialogFocus.disabled ? dialogFocus
-      : dialog.querySelector('[tabindex="0"], input:not([disabled]), button:not([disabled])');
+    const usable = (el) => el && dialog.contains(el) && !el.disabled && el.checkVisibility();
+    const last = dialogFocus?.owner === closeDialog ? dialogFocus.element : null;
+    const target = usable(last) ? last
+      : [...dialog.querySelectorAll('[tabindex="0"], input, select, textarea, button')].find(usable);
     if (!target) return;
     logAction('focus taken back by the dialog');
     target.focus();
