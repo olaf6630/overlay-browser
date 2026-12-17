@@ -58,10 +58,10 @@ Read the relevant document when the task needs it, not up front:
 
 ## Branches and releases
 
-- `release/<major.minor>` (now `release/1.0`): fixes and small polish for the version being released. Release tags (`v1.0.0-beta.2`, `v1.0.0`, `v1.0.1`…) are created here; the release workflow runs on any `v*` tag, whatever the branch.
-- `main`: development of the next version (now 1.1; bookmark import/export, unloading of unused pages and the Browse tab, first planned for 1.1, were moved into 1.0 during its beta). New features go on `feature/<name>` branches from `main`, merged back into `main`.
+- `release/<major.minor>` (now `release/1.1`): fixes and small polish for the version being released. Release tags (`v1.1.0-beta.1`, `v1.1.0`, `v1.1.1`…) are created here; the release workflow runs on any `v*` tag, whatever the branch.
+- `main`: development of the next version (now 1.2). New features go on `feature/<name>` branches from `main`, merged back into `main`.
 - Experiments go on `experiment/<name>` branches from `main`. On them no tests are added nor run, unless the user asks for it explicitly.
-- A fix for the released version is always made on the release branch, then the release branch is merged into `main` (`git merge release/1.0`); never merge `main` into a release branch or cherry-pick features into it. Only exception: while a version is still in beta (no stable tag yet), if the user decides that the features on `main` go into it, the release branch is moved forward to `main` (`git checkout release/1.0 && git merge --ff-only main`), only when the release branch has no commits missing from `main` (merge it into `main` first); then a new beta is tagged.
+- A fix for the released version is always made on the release branch, then the release branch is merged into `main` (`git merge release/1.1`); never merge `main` into a release branch or cherry-pick features into it. Only exception: while a version is still in beta (no stable tag yet), if the user decides that the features on `main` go into it, the release branch is moved forward to `main` (`git checkout release/1.1 && git merge --ff-only main`), only when the release branch has no commits missing from `main` (merge it into `main` first); then a new beta is tagged.
 - Changes on `main` that only touch the project's documentation (`AGENTS.md`, `docs/`, `README.md`) can be brought into the release branch with `git cherry-pick`, so that fixes are made with the current documentation; never commits that change code, packaging or the version.
 - When the next version is ready for beta, create `release/<next>` from `main`.
 
