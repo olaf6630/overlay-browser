@@ -76,10 +76,10 @@ Novidades da versão 1.1:
 
 Legendas, na ordem dos arquivos em `screenshots/pt-BR/`:
 
-1. `1-site.png`: A wiki do jogo, a uma tecla de distância do jogo
-2. `2-map.png`: Cada jogo tem suas abas: wiki, mapa, calculadoras
-3. `3-home.png`: Uma lista de favoritos para cada jogo, escolhida automaticamente
-4. `4-settings.png`: Seu atalho de teclado, opacidade, cor de destaque e mais
+1. `1-bookmarks.png`: Uma lista de favoritos para cada jogo, escolhida automaticamente
+2. `2-browse.png`: A wiki do jogo, a uma tecla de distância do jogo
+3. `3-history.png`: O histórico por site e as posições salvas da janela
+4. `4-settings.png`: Libere a memória das páginas sem uso, ou mantenha todas carregadas
 
 ## Short description
 

@@ -76,10 +76,10 @@ Nouveautés de la version 1.1 :
 
 Légendes, dans l'ordre des fichiers de `screenshots/fr-FR/` :
 
-1. `1-site.png` : Le wiki du jeu, à une touche du jeu
-2. `2-map.png` : Chaque jeu a ses onglets : wiki, carte, calculateurs
-3. `3-home.png` : Une liste de marque-pages par jeu, choisie automatiquement
-4. `4-settings.png` : Votre raccourci clavier, l'opacité, la couleur d'accentuation et plus encore
+1. `1-bookmarks.png` : Une liste de marque-pages par jeu, choisie automatiquement
+2. `2-browse.png` : Le wiki du jeu, à une touche du jeu
+3. `3-history.png` : L'historique par site, et les positions enregistrées de la fenêtre
+4. `4-settings.png` : Libérez la mémoire des pages inutilisées, ou gardez-les toutes chargées
 
 ## Short description
 

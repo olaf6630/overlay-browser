@@ -76,10 +76,10 @@ New in version 1.1:
 
 Captions, in the order of the files in `screenshots/en-US/`:
 
-1. `1-site.png`: The game's wiki, a key press away from the game
-2. `2-map.png`: Each game has its own tabs: wiki, map, calculators
-3. `3-home.png`: One list of bookmarks per game, chosen automatically
-4. `4-settings.png`: Your keyboard shortcut, opacity, accent color and more
+1. `1-bookmarks.png`: One list of bookmarks per game, chosen automatically
+2. `2-browse.png`: The game's wiki, a key press away from the game
+3. `3-history.png`: The history by site, and the saved window positions
+4. `4-settings.png`: Free the memory of unused pages, or keep them all loaded
 
 ## Short description
 

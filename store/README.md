@@ -94,20 +94,27 @@ node store/screenshots.js it en    # only these (codes of locales/, e.g. zh-Hans
 ```
 
 The script starts the real app in test mode (like the UI tests) with demo
-preferences: two made-up games, *Starfall Odyssey* and *Iron Harbor*, with
-real sites (Wikipedia in the screenshot's language, OpenStreetMap), so it
-needs the network. For each language it saves, at 1366×768:
+preferences and fictional games and sites (`scripts/demo.js`, shared with
+the pictures of the welcome panel): the games *Starfall*, *Ironvale Tactics*
+and *Skyreach Rally*, a wiki of Starfall, a history and saved window
+positions on two screens, all served by the app itself: no network, no real
+brand. The sites' pages are the same in every language, in English. For
+each language it saves, at 1366×768:
 
-1. `1-site.png`: a site's tab (a Wikipedia article);
-2. `2-map.png`: another site's tab (a map);
-3. `3-home.png`: the Bookmarks page with the lists;
-4. `4-settings.png`: the Settings.
+1. `1-bookmarks.png`: the Bookmarks page, the list in use closed so that
+   all the lists show, another one open with its bookmarks;
+2. `2-browse.png`: the tab of a bookmark, an article of the wiki;
+3. `3-history.png`: the History page, with the menu of the saved window
+   positions open;
+4. `4-settings.png`: the Settings at the Memory section, the pages of the
+   list in use shown.
+
+The folder of a language is emptied first: a screenshot no longer made does
+not stay. The captions are in `listing/<lang>.md`, by file name.
 
 **Generate the screenshots for the Store on Windows**, after setting the
-new version in `package.json`: the Bookmarks page shows the version, the Settings
-show the key combination as named on the system (`Win+F10` on Windows,
-`Super+F10` on Linux), and the fonts are the system's. The screen must be at
-least 1366×768.
+new version in `package.json`: the Bookmarks page shows the version, and the
+fonts are the system's. The screen must be at least 1366×768.
 
 Not generated: a screenshot of the overlay over a game, which is the best
 one to show what the app is for. If you make one by hand, use a game whose

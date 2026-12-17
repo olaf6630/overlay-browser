@@ -76,10 +76,10 @@ Overlay Browser 会识别你将其显示在哪款游戏上方，并显示该游�
 
 说明文字，按 `screenshots/zh-CN/` 中文件的顺序排列：
 
-1. `1-site.png`: 游戏 wiki，一键即可从游戏中打开
-2. `2-map.png`: 每款游戏都有自己的标签页：wiki、地图、计算器
-3. `3-home.png`: 每款游戏一个书签列表，自动选择
-4. `4-settings.png`: 你的快捷键、不透明度、强调色及更多设置
+1. `1-bookmarks.png`: 每款游戏一个书签列表，自动选择
+2. `2-browse.png`: 游戏 wiki，一键即可从游戏中打开
+3. `3-history.png`: 按网站显示的历史记录，以及保存的窗口位置
+4. `4-settings.png`: 释放未使用页面的内存，或将它们全部保留在内存中
 
 ## Short description
 

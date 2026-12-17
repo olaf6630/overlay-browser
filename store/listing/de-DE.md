@@ -76,10 +76,10 @@ Neu in Version 1.1:
 
 Bildunterschriften, in der Reihenfolge der Dateien in `screenshots/de-DE/`:
 
-1. `1-site.png`: Das Wiki des Spiels, nur einen Tastendruck vom Spiel entfernt
-2. `2-map.png`: Jedes Spiel hat seine eigenen Tabs: Wiki, Karte, Rechner
-3. `3-home.png`: Eine Lesezeichenliste pro Spiel, automatisch gewählt
-4. `4-settings.png`: Deine Tastenkombination, Deckkraft, Akzentfarbe und mehr
+1. `1-bookmarks.png`: Eine Lesezeichenliste pro Spiel, automatisch gewählt
+2. `2-browse.png`: Das Wiki des Spiels, nur einen Tastendruck vom Spiel entfernt
+3. `3-history.png`: Der Verlauf nach Website und die gespeicherten Fensterpositionen
+4. `4-settings.png`: Den Speicher unbenutzter Seiten freigeben oder alle geladen lassen
 
 ## Short description
 

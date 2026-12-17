@@ -76,10 +76,10 @@ Novedades de la versión 1.1:
 
 Leyendas, en el orden de los archivos de `screenshots/es-ES/`:
 
-1. `1-site.png`: La wiki del juego, a una tecla de distancia del juego
-2. `2-map.png`: Cada juego tiene sus pestañas: wiki, mapa, calculadoras
-3. `3-home.png`: Una lista de marcadores para cada juego, elegida automáticamente
-4. `4-settings.png`: Tu atajo de teclado, opacidad, color de acento y más
+1. `1-bookmarks.png`: Una lista de marcadores para cada juego, elegida automáticamente
+2. `2-browse.png`: La wiki del juego, a una tecla del juego
+3. `3-history.png`: El historial por sitio y las posiciones guardadas de la ventana
+4. `4-settings.png`: Libera la memoria de las páginas sin usar, o mantenlas todas cargadas
 
 ## Short description
 

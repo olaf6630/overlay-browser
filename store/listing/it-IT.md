@@ -76,10 +76,10 @@ Novità della versione 1.1:
 
 Didascalie, nell'ordine dei file in `screenshots/it-IT/`:
 
-1. `1-site.png`: La wiki del gioco, a un tasto di distanza dal gioco
-2. `2-map.png`: Ogni gioco ha le sue schede: wiki, mappa, calcolatori
-3. `3-home.png`: Una lista di segnalibri per ogni gioco, scelta automaticamente
-4. `4-settings.png`: La tua scorciatoia da tastiera, opacità, colore e altro
+1. `1-bookmarks.png`: Una lista di segnalibri per ogni gioco, scelta automaticamente
+2. `2-browse.png`: La wiki del gioco, a un tasto di distanza dal gioco
+3. `3-history.png`: La cronologia per sito, e le posizioni salvate della finestra
+4. `4-settings.png`: Libera la memoria delle pagine non usate, o tienile tutte caricate
 
 ## Short description
 
