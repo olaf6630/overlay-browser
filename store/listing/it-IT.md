@@ -6,65 +6,80 @@ Overlay Browser
 
 ## Description
 
-Un browser fatto per giocare: resta sopra il gioco, si apre e si chiude con una combinazione di tasti e ricorda per ogni gioco i suoi siti.
+Un browser fatto per giocare: resta sopra il gioco, si mostra e si nasconde con una scorciatoia da tastiera e ricorda i segnalibri di ogni gioco.
 
-Tieni a portata di mano wiki, mappe, calcolatori e database mentre giochi, senza uscire dal gioco. Premi Win+F10 e l'overlay compare sopra il gioco; premilo di nuovo e sparisce, restituendo la tastiera al gioco. Le pagine restano esattamente dove le avevi lasciate.
+Tieni a portata di mano wiki, mappe, calcolatori e database mentre giochi, senza uscire dal gioco. Premi Win+F10 e Overlay Browser compare sopra il gioco; premilo di nuovo e sparisce, restituendo la tastiera al gioco. Le pagine restano esattamente dove le avevi lasciate.
 
-UNA LISTA DI SITI PER OGNI GIOCO
-Overlay Browser riconosce il gioco sopra cui lo apri e mostra i siti di quel gioco: la sua wiki, la sua mappa, il suo calcolatore di build. Sopra un altro gioco trovi i tab di quel gioco. Le liste si creano quando aggiungi il primo sito e prendono il nome del gioco. L'overlay si riapre sempre sull'ultimo tab usato.
+UNA LISTA DI SEGNALIBRI PER OGNI GIOCO
+Overlay Browser riconosce il gioco sopra cui lo mostri e mostra i segnalibri di quel gioco, ognuno nella sua scheda: la sua wiki, la sua mappa, il suo calcolatore di build. Sopra un altro gioco trovi le schede di quel gioco. Le liste si creano quando aggiungi il primo segnalibro e prendono il nome del gioco. Overlay Browser si riapre sempre sull'ultima scheda usata.
 
 FATTO PER NON DARE FASTIDIO
-- Sempre sopra il gioco, si mostra e si nasconde con una combinazione di tasti a tua scelta.
-- Opacità della finestra regolabile, per intravedere il gioco dietro l'overlay.
-- Nessun pulsante sulla barra delle applicazioni: l'app aspetta nell'area di notifica.
-- Le pagine che non stai guardando vengono chiuse dopo un po' per risparmiare memoria, e si ricaricano dove le avevi lasciate.
+- Sempre sopra il gioco, si mostra e si nasconde con una scorciatoia da tastiera a tua scelta.
+- Opacità della finestra regolabile, per intravedere il gioco dietro la finestra.
+- Salva le posizioni e le dimensioni della finestra, e ritrovale con un clic, anche su un altro schermo.
+- Nessun pulsante sulla barra delle applicazioni: Overlay Browser aspetta nell'area di notifica, e può avviarsi da solo quando accedi a Windows.
+- I file si scaricano senza uscire dal gioco: il pulsante Download ne mostra l'avanzamento e li apre.
+- La memoria delle pagine che non stai guardando viene liberata dopo un po', e si ricaricano dove le avevi lasciate; oppure tienile tutte in memoria, se preferisci.
 
 UN BROWSER VERO
-- Tab che conservano la loro pagina, la cronologia e l'accesso agli account.
-- Un tab Naviga per aprire qualsiasi pagina o cercare con il motore che preferisci.
-- Fissa qualsiasi pagina come nuovo tab della lista del gioco.
+- Schede che conservano la loro pagina, la cronologia e l'accesso agli account.
+- Una scheda Naviga per aprire qualsiasi indirizzo o cercare con il motore che preferisci.
+- La barra dell'indirizzo ti suggerisce i segnalibri e le pagine visitate mentre scrivi.
+- Una scheda Cronologia con le pagine visitate, per sito, conservate sul tuo computer per i giorni che scegli tu.
+- Aggiungi qualsiasi pagina ai segnalibri della lista del gioco, in una scheda tutta sua, e aggiungi un segnalibro anche a un'altra lista.
+- Apri una scheda o un link nel browser predefinito, o trascina un link da lì su Overlay Browser.
 - Le finestre di accesso come "Accedi con Google" funzionano.
-- Importa i siti dai bookmark di Chrome, Edge, Firefox, Brave, Opera, Vivaldi e altri browser, o da un file di bookmark; esporta le tue liste come file di bookmark.
+- Importa i segnalibri di Chrome, Edge, Firefox, Brave, Opera, Vivaldi e altri browser, o da un file di segnalibri; esporta le tue liste come file di segnalibri.
 
 PRIVATO E GRATUITO
-Nessun account, nessuna pubblicità, nessun tracciamento: liste e impostazioni restano sul tuo computer. Overlay Browser è gratuito e open source (Apache License 2.0).
+Nessun account, nessuna pubblicità, nessun tracciamento: liste, cronologia e impostazioni restano sul tuo computer. Overlay Browser è gratuito e open source (Apache License 2.0).
 
 Disponibile in italiano, inglese, francese, tedesco, portoghese, russo, spagnolo e cinese semplificato.
 
-Suggerimento: i giochi a schermo intero "esclusivo" possono coprire qualsiasi finestra. Se l'overlay non compare sopra un gioco, imposta il gioco in modalità finestra senza bordi.
+Suggerimento: i giochi a schermo intero "esclusivo" possono coprire qualsiasi finestra. Se Overlay Browser non compare sopra un gioco, imposta il gioco in modalità finestra senza bordi.
 
 ## What's new in this version
 
-L'importazione dei bookmark trova più browser e più bookmark.
-- Ora viene trovato anche Firefox installato dal Microsoft Store.
-- Ora compaiono anche i profili creati con il nuovo gestore dei profili di Firefox.
-- Se in Chrome hai eseguito l'accesso con un account Google, vengono importati anche i bookmark salvati nell'account, non solo quelli sul computer.
-- Ora compaiono anche Chrome Beta, Dev e Canary, e i profili di Chrome e browser simili che si trovano in cartelle con nomi personalizzati.
-- Se un browser manca ancora, il log dettagliato (Impostazioni, Diagnostica) aiuta a capire perché. Non contiene mai i tuoi bookmark.
+Novità della versione 1.1:
+- Cronologia: la barra dell'indirizzo ti suggerisce le pagine visitate mentre scrivi, e la scheda Cronologia le mostra per sito. Restano sul tuo computer, per i giorni che scegli tu.
+- Download senza uscire dal gioco: il pulsante Download ne mostra l'avanzamento, e la cronologia dei download li elenca tutti.
+- Posizioni della finestra: il pulsante all'estremità destra della barra delle schede ingrandisce o ripristina la finestra; tienilo premuto per salvarne posizione e dimensioni, e ritrovarle con un clic.
+- Overlay Browser può avviarsi da solo quando accedi a Windows, nascosto finché non lo mostri.
+- Menu della scheda (clic destro): ricarica, apri nel browser predefinito, copia l'indirizzo, aggiungi a un'altra lista, libera memoria.
+- Apri un link nel browser predefinito; trascina un link sulla pagina Segnalibri o sulla scheda Naviga.
+- Un'opzione per non liberare mai la memoria delle pagine non usate.
+- Cinese semplificato, e testi e icone più chiari.
+- Ctrl+W, Ctrl+R e tasti simili non chiudono né ricaricano più Overlay Browser per sbaglio.
 
 ## Product features
 
-1. Resta sopra il gioco, si mostra e si nasconde con una combinazione di tasti (Win+F10 di default)
-2. Una lista di siti per ogni gioco, scelta automaticamente in base al gioco sopra cui lo apri
-3. I tab conservano pagina e posizione quando cambi tab o nascondi l'overlay
-4. Opacità della finestra regolabile per vedere il gioco dietro l'overlay
-5. Tab Naviga per aprire qualsiasi pagina o cercare con il tuo motore di ricerca preferito
-6. Fissa qualsiasi pagina come nuovo tab della lista del gioco
-7. Importa i siti dai bookmark dei browser o da un file di bookmark; esporta le liste come bookmark
-8. Le pagine inutilizzate vengono chiuse dopo un po' per risparmiare memoria, e si ricaricano dove le avevi lasciate
-9. Le finestre di accesso come "Accedi con Google" funzionano
-10. Colore di evidenziazione e tab compatti
-11. Disponibile in 8 lingue
-12. Nessun account, nessuna pubblicità, nessun tracciamento; gratuito e open source
+1. Resta sopra il gioco, si mostra e si nasconde con una scorciatoia da tastiera (Win+F10 di default)
+2. Una lista di segnalibri per ogni gioco, scelta automaticamente in base al gioco sopra cui lo mostri
+3. Le schede conservano pagina e posizione quando cambi scheda o nascondi Overlay Browser
+4. Opacità della finestra regolabile per vedere il gioco dietro la finestra
+5. Posizioni e dimensioni della finestra salvate, da ritrovare con un clic, su qualsiasi schermo
+6. Scheda Naviga per aprire qualsiasi indirizzo o cercare con il tuo motore di ricerca preferito
+7. Suggerimenti dai segnalibri e dalla cronologia mentre scrivi un indirizzo
+8. Scheda Cronologia con le pagine visitate, raggruppate per sito
+9. Download senza uscire dal gioco, con il loro avanzamento e la cronologia dei download
+10. Aggiungi qualsiasi pagina ai segnalibri della lista del gioco, o un segnalibro a un'altra lista
+11. Apri una scheda o un link nel browser predefinito
+12. Importa i segnalibri dei browser o da un file di segnalibri; esporta le liste come segnalibri
+13. La memoria delle pagine non usate viene liberata dopo un po', e si ricaricano dove le avevi lasciate
+14. Può avviarsi quando accedi a Windows, nascosto finché non lo mostri
+15. Le finestre di accesso come "Accedi con Google" funzionano
+16. Colore di evidenziazione e schede compatte
+17. Disponibile in 8 lingue
+18. Nessun account, nessuna pubblicità, nessun tracciamento; gratuito e open source
 
 ## Screenshots
 
 Didascalie, nell'ordine dei file in `screenshots/it-IT/`:
 
 1. `1-site.png`: La wiki del gioco, a un tasto di distanza dal gioco
-2. `2-map.png`: Ogni gioco ha i suoi tab: wiki, mappa, calcolatori
-3. `3-home.png`: Una lista di siti per ogni gioco, scelta automaticamente
-4. `4-settings.png`: La tua combinazione di tasti, opacità, colore e altro
+2. `2-map.png`: Ogni gioco ha le sue schede: wiki, mappa, calcolatori
+3. `3-home.png`: Una lista di segnalibri per ogni gioco, scelta automaticamente
+4. `4-settings.png`: La tua scorciatoia da tastiera, opacità, colore e altro
 
 ## Short description
 

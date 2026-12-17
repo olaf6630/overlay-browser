@@ -16,18 +16,23 @@ Overlay Browser reconoce el juego sobre el que lo muestras y muestra los marcado
 HECHO PARA NO ESTORBAR
 - Siempre encima del juego, se muestra y se oculta con el atajo de teclado que elijas.
 - Opacidad de la ventana ajustable, para ver el juego detrás de la ventana.
-- Sin botón en la barra de tareas: Overlay Browser espera en el área de notificación.
-- La memoria de las páginas que no estás mirando se libera al cabo de un tiempo, y se vuelven a cargar donde las dejaste.
+- Guarda posiciones y tamaños de la ventana, y recupéralos con un clic, incluso en otra pantalla.
+- Sin botón en la barra de tareas: Overlay Browser espera en el área de notificación, y puede iniciarse solo al iniciar sesión en Windows.
+- Los archivos se descargan sin salir del juego: el botón Descargas muestra su progreso y los abre.
+- La memoria de las páginas que no estás mirando se libera al cabo de un tiempo, y se vuelven a cargar donde las dejaste; o mantenlas todas en memoria, si lo prefieres.
 
 UN NAVEGADOR DE VERDAD
 - Pestañas que conservan su página, su historial y tu sesión.
 - Una pestaña Navegar para abrir cualquier dirección o buscar con el motor que prefieras.
-- Añade cualquier página a los marcadores de la lista del juego, en su propia pestaña.
+- La barra de direcciones te sugiere tus marcadores y las páginas visitadas mientras escribes.
+- Una pestaña Historial con las páginas visitadas, por sitio, guardadas en tu ordenador los días que elijas.
+- Añade cualquier página a los marcadores de la lista del juego, en su propia pestaña, y añade también un marcador a otra lista.
+- Abre una pestaña o un enlace en el navegador predeterminado, o arrastra un enlace desde él a Overlay Browser.
 - Las ventanas de inicio de sesión como "Iniciar sesión con Google" funcionan.
 - Importa los marcadores de Chrome, Edge, Firefox, Brave, Opera, Vivaldi y otros navegadores, o desde un archivo de marcadores; exporta tus listas como archivo de marcadores.
 
 PRIVADO Y GRATUITO
-Sin cuenta, sin anuncios, sin seguimiento: tus listas y ajustes se quedan en tu ordenador. Overlay Browser es gratuito y de código abierto (Apache License 2.0).
+Sin cuenta, sin anuncios, sin seguimiento: tus listas, tu historial y tus ajustes se quedan en tu ordenador. Overlay Browser es gratuito y de código abierto (Apache License 2.0).
 
 Disponible en español, inglés, francés, alemán, italiano, portugués, ruso y chino simplificado.
 
@@ -35,12 +40,16 @@ Consejo: los juegos en pantalla completa exclusiva pueden tapar cualquier ventan
 
 ## What's new in this version
 
-La importación de marcadores encuentra más navegadores y más marcadores.
-- Ahora se encuentra también Firefox instalado desde Microsoft Store.
-- Ahora aparecen también los perfiles creados con el nuevo gestor de perfiles de Firefox.
-- Si has iniciado sesión en Chrome con una cuenta de Google, se importan también los marcadores guardados en la cuenta, no solo los del equipo.
-- Ahora aparecen también Chrome Beta, Dev y Canary, y los perfiles de Chrome y navegadores similares que están en carpetas con nombres personalizados.
-- Si todavía falta un navegador, el registro detallado (Ajustes, Diagnóstico) ayuda a saber por qué. Nunca contiene tus marcadores.
+Novedades de la versión 1.1:
+- Historial: la barra de direcciones te sugiere las páginas visitadas mientras escribes, y la pestaña Historial las muestra por sitio. Se quedan en tu ordenador, los días que elijas.
+- Descargas sin salir del juego: el botón Descargas muestra su progreso, y el historial de descargas las muestra todas.
+- Posiciones de la ventana: el botón del extremo derecho de la barra de pestañas maximiza o restaura la ventana; mantenlo pulsado para guardar su posición y tamaño, y recuperarlos con un clic.
+- Overlay Browser puede iniciarse solo al iniciar sesión en Windows, oculto hasta que lo muestres.
+- Menú de la pestaña (clic derecho): recargar, abrir en el navegador predeterminado, copiar la dirección, añadir a otra lista, liberar memoria.
+- Abre un enlace en el navegador predeterminado; arrastra un enlace a la página Marcadores o a la pestaña Navegar.
+- Una opción para no liberar nunca la memoria de las páginas no usadas.
+- Chino simplificado, y textos e iconos más claros.
+- Ctrl+W, Ctrl+R y teclas similares ya no cierran ni recargan Overlay Browser por error.
 
 ## Product features
 
@@ -48,14 +57,20 @@ La importación de marcadores encuentra más navegadores y más marcadores.
 2. Una lista de marcadores para cada juego, elegida automáticamente según el juego sobre el que lo muestras
 3. Las pestañas conservan su página y posición al cambiar de pestaña u ocultar Overlay Browser
 4. Opacidad de la ventana ajustable para ver el juego detrás de la ventana
-5. Pestaña Navegar para abrir cualquier dirección o buscar con tu buscador favorito
-6. Añade cualquier página a los marcadores de la lista del juego
-7. Importa marcadores de los navegadores o de un archivo; exporta las listas como marcadores
-8. La memoria de las páginas sin usar se libera al cabo de un tiempo, y se vuelven a cargar donde las dejaste
-9. Las ventanas de inicio de sesión como "Iniciar sesión con Google" funcionan
-10. Color de acento y pestañas compactas
-11. Disponible en 8 idiomas
-12. Sin cuenta, sin anuncios, sin seguimiento; gratuito y de código abierto
+5. Posiciones y tamaños de la ventana guardados, recuperados con un clic, en cualquier pantalla
+6. Pestaña Navegar para abrir cualquier dirección o buscar con tu buscador favorito
+7. Sugerencias de tus marcadores y tu historial mientras escribes una dirección
+8. Pestaña Historial con las páginas visitadas, agrupadas por sitio
+9. Descargas sin salir del juego, con su progreso y un historial de descargas
+10. Añade cualquier página a los marcadores de la lista del juego, o un marcador a otra lista
+11. Abre una pestaña o un enlace en el navegador predeterminado
+12. Importa marcadores de los navegadores o de un archivo; exporta las listas como marcadores
+13. La memoria de las páginas sin usar se libera al cabo de un tiempo, y se vuelven a cargar donde las dejaste
+14. Puede iniciarse al iniciar sesión en Windows, oculto hasta que lo muestres
+15. Las ventanas de inicio de sesión como "Iniciar sesión con Google" funcionan
+16. Color de acento y pestañas compactas
+17. Disponible en 8 idiomas
+18. Sin cuenta, sin anuncios, sin seguimiento; gratuito y de código abierto
 
 ## Screenshots
 

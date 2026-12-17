@@ -16,18 +16,23 @@ Overlay Browser reconnaît le jeu au-dessus duquel vous l'affichez et affiche le
 CONÇU POUR NE PAS GÊNER
 - Toujours au-dessus du jeu, affiché et masqué avec le raccourci clavier de votre choix.
 - Opacité de la fenêtre réglable, pour apercevoir le jeu derrière la fenêtre.
-- Aucun bouton dans la barre des tâches : Overlay Browser attend dans la zone de notification.
-- La mémoire des pages que vous ne regardez pas est libérée au bout d'un moment, et elles se rechargent là où vous les avez laissées.
+- Enregistrez les positions et les tailles de la fenêtre, et retrouvez-les d'un clic, même sur un autre écran.
+- Aucun bouton dans la barre des tâches : Overlay Browser attend dans la zone de notification, et peut se lancer tout seul à l'ouverture de session Windows.
+- Les fichiers se téléchargent sans quitter le jeu : le bouton Téléchargements affiche leur progression et les ouvre.
+- La mémoire des pages que vous ne regardez pas est libérée au bout d'un moment, et elles se rechargent là où vous les avez laissées ; ou gardez-les toutes en mémoire, si vous préférez.
 
 UN VRAI NAVIGATEUR
 - Des onglets qui conservent leur page, leur historique et votre connexion.
 - Un onglet Naviguer pour ouvrir n'importe quelle adresse ou rechercher avec le moteur de votre choix.
-- Ajoutez n'importe quelle page aux marque-pages de la liste du jeu, dans son propre onglet.
+- La barre d'adresse vous suggère vos marque-pages et les pages visitées pendant la saisie.
+- Un onglet Historique avec les pages visitées, par site, gardées sur votre ordinateur pendant le nombre de jours que vous choisissez.
+- Ajoutez n'importe quelle page aux marque-pages de la liste du jeu, dans son propre onglet, et ajoutez aussi un marque-page à une autre liste.
+- Ouvrez un onglet ou un lien dans le navigateur par défaut, ou faites glisser un lien depuis celui-ci vers Overlay Browser.
 - Les fenêtres de connexion comme « Se connecter avec Google » fonctionnent.
 - Importez les marque-pages de Chrome, Edge, Firefox, Brave, Opera, Vivaldi et d'autres navigateurs, ou depuis un fichier de marque-pages ; exportez vos listes en fichier de marque-pages.
 
 PRIVÉ ET GRATUIT
-Pas de compte, pas de publicité, pas de pistage : vos listes et vos paramètres restent sur votre ordinateur. Overlay Browser est gratuit et open source (Apache License 2.0).
+Pas de compte, pas de publicité, pas de pistage : vos listes, votre historique et vos paramètres restent sur votre ordinateur. Overlay Browser est gratuit et open source (Apache License 2.0).
 
 Disponible en français, anglais, allemand, espagnol, italien, portugais, russe et chinois simplifié.
 
@@ -35,12 +40,16 @@ Astuce : les jeux en plein écran exclusif peuvent recouvrir toutes les fenêtre
 
 ## What's new in this version
 
-L'importation des marque-pages trouve plus de navigateurs et plus de marque-pages.
-- Firefox installé depuis le Microsoft Store est maintenant trouvé.
-- Les profils créés avec le nouveau gestionnaire de profils de Firefox apparaissent maintenant.
-- Si vous êtes connecté à Chrome avec un compte Google, les marque-pages enregistrés dans le compte sont aussi importés, pas seulement ceux de l'ordinateur.
-- Chrome Beta, Dev et Canary apparaissent maintenant, ainsi que les profils de Chrome et de navigateurs similaires placés dans des dossiers aux noms personnalisés.
-- S'il manque encore un navigateur, le journal détaillé (Paramètres, Diagnostic) aide à comprendre pourquoi. Il ne contient jamais vos marque-pages.
+Nouveautés de la version 1.1 :
+- Historique : la barre d'adresse vous suggère les pages visitées pendant la saisie, et l'onglet Historique les affiche par site. Elles restent sur votre ordinateur, pendant le nombre de jours que vous choisissez.
+- Téléchargements sans quitter le jeu : le bouton Téléchargements affiche leur progression, et l'historique des téléchargements les liste tous.
+- Positions de la fenêtre : le bouton à l'extrémité droite de la barre d'onglets agrandit ou restaure la fenêtre ; maintenez-le enfoncé pour enregistrer sa position et sa taille, et les retrouver d'un clic.
+- Overlay Browser peut se lancer tout seul à l'ouverture de session Windows, masqué jusqu'à ce que vous l'affichiez.
+- Menu de l'onglet (clic droit) : actualiser, ouvrir dans le navigateur par défaut, copier l'adresse, ajouter à une autre liste, libérer la mémoire.
+- Ouvrez un lien dans le navigateur par défaut ; faites glisser un lien sur la page Marque-pages ou l'onglet Naviguer.
+- Une option pour ne jamais libérer la mémoire des pages inutilisées.
+- Chinois simplifié, et des textes et des icônes plus clairs.
+- Ctrl+W, Ctrl+R et les touches similaires ne ferment ni n'actualisent plus Overlay Browser par erreur.
 
 ## Product features
 
@@ -48,14 +57,20 @@ L'importation des marque-pages trouve plus de navigateurs et plus de marque-page
 2. Une liste de marque-pages par jeu, choisie automatiquement selon le jeu au-dessus duquel vous l'affichez
 3. Les onglets conservent leur page et leur position quand vous changez d'onglet ou masquez Overlay Browser
 4. Opacité de la fenêtre réglable pour voir le jeu derrière la fenêtre
-5. Onglet Naviguer pour ouvrir n'importe quelle adresse ou rechercher avec votre moteur préféré
-6. Ajoutez n'importe quelle page aux marque-pages de la liste du jeu
-7. Importez les marque-pages des navigateurs ou d'un fichier de marque-pages ; exportez les listes en marque-pages
-8. La mémoire des pages inutilisées est libérée au bout d'un moment, et elles se rechargent là où vous les avez laissées
-9. Les fenêtres de connexion comme « Se connecter avec Google » fonctionnent
-10. Couleur d'accentuation et onglets compacts
-11. Disponible en 8 langues
-12. Pas de compte, pas de publicité, pas de pistage ; gratuit et open source
+5. Positions et tailles de la fenêtre enregistrées, retrouvées d'un clic, sur n'importe quel écran
+6. Onglet Naviguer pour ouvrir n'importe quelle adresse ou rechercher avec votre moteur préféré
+7. Suggestions de vos marque-pages et de votre historique pendant la saisie d'une adresse
+8. Onglet Historique avec les pages visitées, regroupées par site
+9. Téléchargements sans quitter le jeu, avec leur progression et un historique des téléchargements
+10. Ajoutez n'importe quelle page aux marque-pages de la liste du jeu, ou un marque-page à une autre liste
+11. Ouvrez un onglet ou un lien dans le navigateur par défaut
+12. Importez les marque-pages des navigateurs ou d'un fichier de marque-pages ; exportez les listes en marque-pages
+13. La mémoire des pages inutilisées est libérée au bout d'un moment, et elles se rechargent là où vous les avez laissées
+14. Peut se lancer à l'ouverture de session Windows, masqué jusqu'à ce que vous l'affichiez
+15. Les fenêtres de connexion comme « Se connecter avec Google » fonctionnent
+16. Couleur d'accentuation et onglets compacts
+17. Disponible en 8 langues
+18. Pas de compte, pas de publicité, pas de pistage ; gratuit et open source
 
 ## Screenshots
 
