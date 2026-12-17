@@ -16,9 +16,10 @@ const { LANGUAGES } = require('../overlay-page');
 const OUT = path.join(__dirname, '..', 'assets', 'welcome');
 // The pictures' size, the same for all (.welcome-picture in index.css): the
 // room of a step of the panel in the window of the default size (1000×700,
-// DEFAULT_SIZE in main.js), below three lines of text.
-const WIDTH = 880;
-const HEIGHT = 400;
+// DEFAULT_SIZE in main.js), less the picture's margin and border, below
+// three lines of text.
+const WIDTH = 852;
+const HEIGHT = 387;
 // The window while taking them: its texts at 90%, so that the picture shows
 // about as much as the window of the default size.
 const WINDOW_HEIGHT = 700;
