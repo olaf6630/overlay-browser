@@ -17,6 +17,7 @@ const PAGE_FILES = new Map([
   ['downloads.js', 'text/javascript; charset=utf-8'],
   ['history.js', 'text/javascript; charset=utf-8'],
   ['assets/logo.png', 'image/png'],
+  ['assets/welcome-tabs.png', 'image/png'],
 ]);
 
 // The file an address asks for, { file, type } with `file` relative to the
