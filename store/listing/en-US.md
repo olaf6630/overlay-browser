@@ -16,18 +16,23 @@ Overlay Browser recognizes the game you show it over and shows that game's bookm
 MADE TO STAY OUT OF THE WAY
 - Always on top of the game, shown and hidden with a keyboard shortcut of your choice.
 - Adjustable window opacity, to glimpse the game behind the window.
-- No taskbar button: Overlay Browser waits in the notification area.
-- The memory of the pages you are not looking at is freed after a while, and they reload where you left them.
+- Save the window's positions and sizes, and get them back with a click, on another screen too.
+- No taskbar button: Overlay Browser waits in the notification area, and can start by itself when you sign in to Windows.
+- Files download without leaving the game: the Downloads button shows their progress and opens them.
+- The memory of the pages you are not looking at is freed after a while, and they reload where you left them; or keep them all in memory, if you prefer.
 
 A REAL BROWSER
 - Tabs that keep their page, history and sign-in.
 - A Browse tab to open any address or search with the engine you prefer.
-- Add any page to the bookmarks of the game's list, in a tab of its own.
+- The address bar suggests your bookmarks and the pages you visited as you type.
+- A History tab with the pages you visited, by site, kept on your computer for as many days as you choose.
+- Add any page to the bookmarks of the game's list, in a tab of its own, and add a bookmark to another list too.
+- Open a tab or a link in your default browser, or drag a link from it onto Overlay Browser.
 - Sign-in windows such as "Sign in with Google" work.
 - Import the bookmarks of Chrome, Edge, Firefox, Brave, Opera, Vivaldi and other browsers, or from a bookmark file; export your lists as a bookmark file.
 
 PRIVATE AND FREE
-No account, no ads, no tracking: your lists and settings stay on your computer. Overlay Browser is free and open source (Apache License 2.0).
+No account, no ads, no tracking: your lists, history and settings stay on your computer. Overlay Browser is free and open source (Apache License 2.0).
 
 Available in English, French, German, Italian, Portuguese, Russian, Simplified Chinese and Spanish.
 
@@ -35,12 +40,16 @@ Tip: games in exclusive fullscreen mode may cover any window. If Overlay Browser
 
 ## What's new in this version
 
-The bookmark import finds more browsers and more bookmarks.
-- Firefox installed from the Microsoft Store is now found.
-- Profiles created with Firefox's new profile manager are now listed.
-- If you are signed in to Chrome with a Google account, the bookmarks saved in the account are imported too, not only those on the computer.
-- Chrome Beta, Dev and Canary are now listed, and so are the profiles of Chrome and similar browsers kept in folders with custom names.
-- If a browser is still missing, the detailed log (Settings, Diagnostics) helps to find out why. It never contains your bookmarks.
+New in version 1.1:
+- History: the address bar suggests the pages you visited as you type, and the History tab shows them by site. They stay on your computer, for as many days as you choose.
+- Downloads without leaving the game: the Downloads button shows their progress, and the download history lists them all.
+- Window positions: the button at the right end of the tab bar maximizes or restores the window; hold it down to save its position and size, and get them back with a click.
+- Overlay Browser can start by itself when you sign in to Windows, hidden until you show it.
+- Tab menu (right click): reload, open in your default browser, copy the address, add to another list, free memory.
+- Open a link in your default browser; drag a link onto the Bookmarks page or the Browse tab.
+- An option to never free the memory of unused pages.
+- Simplified Chinese, and clearer texts and icons.
+- Ctrl+W, Ctrl+R and similar keys no longer close or reload Overlay Browser by mistake.
 
 ## Product features
 
@@ -48,23 +57,29 @@ The bookmark import finds more browsers and more bookmarks.
 2. One list of bookmarks per game, chosen automatically from the game you show it over
 3. Tabs keep their page and position when you switch tab or hide Overlay Browser
 4. Adjustable window opacity to see the game behind the window
-5. Browse tab to open any address or search with your favorite search engine
-6. Add any page to the bookmarks of the game's list
-7. Import bookmarks from your browsers or a bookmark file; export lists as bookmarks
-8. The memory of unused pages is freed after a while, and they reload where you left them
-9. Sign-in windows such as "Sign in with Google" work
-10. Accent color and compact tabs
-11. Available in 8 languages
-12. No account, no ads, no tracking; free and open source
+5. Saved window positions and sizes, back with a click, on any screen
+6. Browse tab to open any address or search with your favorite search engine
+7. Address suggestions from your bookmarks and history as you type
+8. History tab with the pages you visited, grouped by site
+9. Downloads without leaving the game, with their progress and a download history
+10. Add any page to the bookmarks of the game's list, or a bookmark to another list
+11. Open a tab or a link in your default browser
+12. Import bookmarks from your browsers or a bookmark file; export lists as bookmarks
+13. The memory of unused pages is freed after a while, and they reload where you left them
+14. Can start when you sign in to Windows, hidden until you show it
+15. Sign-in windows such as "Sign in with Google" work
+16. Accent color and compact tabs
+17. Available in 8 languages
+18. No account, no ads, no tracking; free and open source
 
 ## Screenshots
 
 Captions, in the order of the files in `screenshots/en-US/`:
 
-1. `1-site.png`: The game's wiki, a key press away from the game
-2. `2-map.png`: Each game has its own tabs: wiki, map, calculators
-3. `3-home.png`: One list of bookmarks per game, chosen automatically
-4. `4-settings.png`: Your keyboard shortcut, opacity, accent color and more
+1. `1-bookmarks.png`: One list of bookmarks per game, chosen automatically
+2. `2-browse.png`: The game's wiki, a key press away from the game
+3. `3-history.png`: The history by site, and the saved window positions
+4. `4-settings.png`: Free the memory of unused pages, or keep them all loaded
 
 ## Short description
 

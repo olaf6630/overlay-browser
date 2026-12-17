@@ -1,0 +1,766 @@
+﻿Field,ID,Type (Type),default,en-us,it-it,de-de,es-es,fr-fr,pt-br,ru-ru,zh-cn
+Description,2,Text,,"A browser made for gaming: it stays on top of the game, shows and hides with a keyboard shortcut and remembers the bookmarks of each game.
+
+Keep wikis, maps, calculators and databases within reach while you play, without leaving the game. Press Win+F10 and Overlay Browser appears over the game; press it again and it disappears, giving the keyboard back to the game. The pages stay exactly where you left them.
+
+ONE LIST OF BOOKMARKS PER GAME
+Overlay Browser recognizes the game you show it over and shows that game's bookmarks, each in its own tab: its wiki, its map, its build calculator. Over another game you get that game's tabs. Lists are created the first time you add a bookmark and are named after the game. Overlay Browser always reopens on the last tab you used.
+
+MADE TO STAY OUT OF THE WAY
+- Always on top of the game, shown and hidden with a keyboard shortcut of your choice.
+- Adjustable window opacity, to glimpse the game behind the window.
+- Save the window's positions and sizes, and get them back with a click, on another screen too.
+- No taskbar button: Overlay Browser waits in the notification area, and can start by itself when you sign in to Windows.
+- Files download without leaving the game: the Downloads button shows their progress and opens them.
+- The memory of the pages you are not looking at is freed after a while, and they reload where you left them; or keep them all in memory, if you prefer.
+
+A REAL BROWSER
+- Tabs that keep their page, history and sign-in.
+- A Browse tab to open any address or search with the engine you prefer.
+- The address bar suggests your bookmarks and the pages you visited as you type.
+- A History tab with the pages you visited, by site, kept on your computer for as many days as you choose.
+- Add any page to the bookmarks of the game's list, in a tab of its own, and add a bookmark to another list too.
+- Open a tab or a link in your default browser, or drag a link from it onto Overlay Browser.
+- Sign-in windows such as ""Sign in with Google"" work.
+- Import the bookmarks of Chrome, Edge, Firefox, Brave, Opera, Vivaldi and other browsers, or from a bookmark file; export your lists as a bookmark file.
+
+PRIVATE AND FREE
+No account, no ads, no tracking: your lists, history and settings stay on your computer. Overlay Browser is free and open source (Apache License 2.0).
+
+Available in English, French, German, Italian, Portuguese, Russian, Simplified Chinese and Spanish.
+
+Tip: games in exclusive fullscreen mode may cover any window. If Overlay Browser does not appear over a game, set the game to borderless windowed mode.","Un browser fatto per giocare: resta sopra il gioco, si mostra e si nasconde con una scorciatoia da tastiera e ricorda i segnalibri di ogni gioco.
+
+Tieni a portata di mano wiki, mappe, calcolatori e database mentre giochi, senza uscire dal gioco. Premi Win+F10 e Overlay Browser compare sopra il gioco; premilo di nuovo e sparisce, restituendo la tastiera al gioco. Le pagine restano esattamente dove le avevi lasciate.
+
+UNA LISTA DI SEGNALIBRI PER OGNI GIOCO
+Overlay Browser riconosce il gioco sopra cui lo mostri e mostra i segnalibri di quel gioco, ognuno nella sua scheda: la sua wiki, la sua mappa, il suo calcolatore di build. Sopra un altro gioco trovi le schede di quel gioco. Le liste si creano quando aggiungi il primo segnalibro e prendono il nome del gioco. Overlay Browser si riapre sempre sull'ultima scheda usata.
+
+FATTO PER NON DARE FASTIDIO
+- Sempre sopra il gioco, si mostra e si nasconde con una scorciatoia da tastiera a tua scelta.
+- Opacità della finestra regolabile, per intravedere il gioco dietro la finestra.
+- Salva le posizioni e le dimensioni della finestra, e ritrovale con un clic, anche su un altro schermo.
+- Nessun pulsante sulla barra delle applicazioni: Overlay Browser aspetta nell'area di notifica, e può avviarsi da solo quando accedi a Windows.
+- I file si scaricano senza uscire dal gioco: il pulsante Download ne mostra l'avanzamento e li apre.
+- La memoria delle pagine che non stai guardando viene liberata dopo un po', e si ricaricano dove le avevi lasciate; oppure tienile tutte in memoria, se preferisci.
+
+UN BROWSER VERO
+- Schede che conservano la loro pagina, la cronologia e l'accesso agli account.
+- Una scheda Naviga per aprire qualsiasi indirizzo o cercare con il motore che preferisci.
+- La barra dell'indirizzo ti suggerisce i segnalibri e le pagine visitate mentre scrivi.
+- Una scheda Cronologia con le pagine visitate, per sito, conservate sul tuo computer per i giorni che scegli tu.
+- Aggiungi qualsiasi pagina ai segnalibri della lista del gioco, in una scheda tutta sua, e aggiungi un segnalibro anche a un'altra lista.
+- Apri una scheda o un link nel browser predefinito, o trascina un link da lì su Overlay Browser.
+- Le finestre di accesso come ""Accedi con Google"" funzionano.
+- Importa i segnalibri di Chrome, Edge, Firefox, Brave, Opera, Vivaldi e altri browser, o da un file di segnalibri; esporta le tue liste come file di segnalibri.
+
+PRIVATO E GRATUITO
+Nessun account, nessuna pubblicità, nessun tracciamento: liste, cronologia e impostazioni restano sul tuo computer. Overlay Browser è gratuito e open source (Apache License 2.0).
+
+Disponibile in italiano, inglese, francese, tedesco, portoghese, russo, spagnolo e cinese semplificato.
+
+Suggerimento: i giochi a schermo intero ""esclusivo"" possono coprire qualsiasi finestra. Se Overlay Browser non compare sopra un gioco, imposta il gioco in modalità finestra senza bordi.","Ein Browser fürs Spielen: Er bleibt über dem Spiel, wird mit einer Tastenkombination angezeigt und ausgeblendet und merkt sich die Lesezeichen jedes Spiels.
+
+Wikis, Karten, Rechner und Datenbanken immer griffbereit, während du spielst, ohne das Spiel zu verlassen. Drücke Win+F10 und Overlay Browser erscheint über dem Spiel; drücke die Tastenkombination noch einmal und er verschwindet, die Tastatur gehört wieder dem Spiel. Die Seiten bleiben genau dort, wo du sie verlassen hast.
+
+EINE LESEZEICHENLISTE PRO SPIEL
+Overlay Browser erkennt das Spiel, über dem du ihn anzeigst, und zeigt die Lesezeichen dieses Spiels, jedes in seinem Tab: sein Wiki, seine Karte, seinen Build-Rechner. Über einem anderen Spiel findest du dessen Tabs. Listen entstehen, sobald du das erste Lesezeichen hinzufügst, und tragen den Namen des Spiels. Overlay Browser öffnet sich immer wieder auf dem zuletzt benutzten Tab.
+
+GEMACHT, UM NICHT ZU STÖREN
+- Immer über dem Spiel, ein- und ausgeblendet mit einer Tastenkombination deiner Wahl.
+- Einstellbare Deckkraft des Fensters, um das Spiel dahinter zu sehen.
+- Speichere Positionen und Größen des Fensters und stelle sie mit einem Klick wieder her, auch auf einem anderen Bildschirm.
+- Keine Schaltfläche in der Taskleiste: Overlay Browser wartet im Infobereich und kann sich bei der Anmeldung an Windows von selbst starten.
+- Dateien werden heruntergeladen, ohne dass du das Spiel verlässt: Die Schaltfläche Downloads zeigt ihren Fortschritt und öffnet sie.
+- Der Speicher der Seiten, die du nicht ansiehst, wird nach einer Weile freigegeben, und sie laden dort neu, wo du sie verlassen hast; oder behalte sie alle im Speicher, wenn dir das lieber ist.
+
+EIN ECHTER BROWSER
+- Tabs behalten ihre Seite, ihren Verlauf und deine Anmeldung.
+- Ein Tab „Surfen“, um jede beliebige Adresse zu öffnen oder mit der Suchmaschine deiner Wahl zu suchen.
+- Die Adressleiste schlägt dir beim Tippen deine Lesezeichen und besuchte Seiten vor.
+- Ein Tab „Verlauf“ mit den besuchten Seiten, nach Website, so viele Tage auf deinem Computer aufbewahrt, wie du willst.
+- Füge jede Seite als Lesezeichen der Liste des Spiels hinzu, in einem eigenen Tab, und füge ein Lesezeichen auch zu einer anderen Liste hinzu.
+- Öffne einen Tab oder einen Link im Standardbrowser, oder ziehe einen Link von dort auf Overlay Browser.
+- Anmeldefenster wie „Mit Google anmelden“ funktionieren.
+- Importiere die Lesezeichen von Chrome, Edge, Firefox, Brave, Opera, Vivaldi und anderen Browsern oder aus einer Lesezeichendatei; exportiere deine Listen als Lesezeichendatei.
+
+PRIVAT UND KOSTENLOS
+Kein Konto, keine Werbung, kein Tracking: Deine Listen, dein Verlauf und deine Einstellungen bleiben auf deinem Computer. Overlay Browser ist kostenlos und Open Source (Apache License 2.0).
+
+Verfügbar auf Deutsch, Englisch, Französisch, Italienisch, Portugiesisch, Russisch, Spanisch und vereinfachtem Chinesisch.
+
+Tipp: Spiele im exklusiven Vollbildmodus können jedes Fenster verdecken. Wenn Overlay Browser über einem Spiel nicht erscheint, stelle das Spiel auf randloses Fenster um.","Un navegador hecho para jugar: se queda encima del juego, se muestra y se oculta con un atajo de teclado y recuerda los marcadores de cada juego.
+
+Ten a mano wikis, mapas, calculadoras y bases de datos mientras juegas, sin salir del juego. Pulsa Win+F10 y Overlay Browser aparece sobre el juego; vuelve a pulsarlo y desaparece, devolviendo el teclado al juego. Las páginas se quedan exactamente donde las dejaste.
+
+UNA LISTA DE MARCADORES PARA CADA JUEGO
+Overlay Browser reconoce el juego sobre el que lo muestras y muestra los marcadores de ese juego, cada uno en su pestaña: su wiki, su mapa, su calculadora de builds. Sobre otro juego encontrarás las pestañas de ese juego. Las listas se crean al añadir el primer marcador y llevan el nombre del juego. Overlay Browser siempre se vuelve a abrir en la última pestaña que usaste.
+
+HECHO PARA NO ESTORBAR
+- Siempre encima del juego, se muestra y se oculta con el atajo de teclado que elijas.
+- Opacidad de la ventana ajustable, para ver el juego detrás de la ventana.
+- Guarda posiciones y tamaños de la ventana, y recupéralos con un clic, incluso en otra pantalla.
+- Sin botón en la barra de tareas: Overlay Browser espera en el área de notificación, y puede iniciarse solo al iniciar sesión en Windows.
+- Los archivos se descargan sin salir del juego: el botón Descargas muestra su progreso y los abre.
+- La memoria de las páginas que no estás mirando se libera al cabo de un tiempo, y se vuelven a cargar donde las dejaste; o mantenlas todas en memoria, si lo prefieres.
+
+UN NAVEGADOR DE VERDAD
+- Pestañas que conservan su página, su historial y tu sesión.
+- Una pestaña Navegar para abrir cualquier dirección o buscar con el motor que prefieras.
+- La barra de direcciones te sugiere tus marcadores y las páginas visitadas mientras escribes.
+- Una pestaña Historial con las páginas visitadas, por sitio, guardadas en tu ordenador los días que elijas.
+- Añade cualquier página a los marcadores de la lista del juego, en su propia pestaña, y añade también un marcador a otra lista.
+- Abre una pestaña o un enlace en el navegador predeterminado, o arrastra un enlace desde él a Overlay Browser.
+- Las ventanas de inicio de sesión como ""Iniciar sesión con Google"" funcionan.
+- Importa los marcadores de Chrome, Edge, Firefox, Brave, Opera, Vivaldi y otros navegadores, o desde un archivo de marcadores; exporta tus listas como archivo de marcadores.
+
+PRIVADO Y GRATUITO
+Sin cuenta, sin anuncios, sin seguimiento: tus listas, tu historial y tus ajustes se quedan en tu ordenador. Overlay Browser es gratuito y de código abierto (Apache License 2.0).
+
+Disponible en español, inglés, francés, alemán, italiano, portugués, ruso y chino simplificado.
+
+Consejo: los juegos en pantalla completa exclusiva pueden tapar cualquier ventana. Si Overlay Browser no aparece sobre un juego, pon el juego en modo ventana sin bordes.","Un navigateur fait pour jouer : il reste au-dessus du jeu, s'affiche et se masque avec un raccourci clavier et retient les marque-pages de chaque jeu.
+
+Gardez wikis, cartes, calculateurs et bases de données à portée de main pendant que vous jouez, sans quitter le jeu. Appuyez sur Win+F10 et Overlay Browser apparaît au-dessus du jeu ; appuyez de nouveau et il disparaît, en rendant le clavier au jeu. Les pages restent exactement là où vous les avez laissées.
+
+UNE LISTE DE MARQUE-PAGES PAR JEU
+Overlay Browser reconnaît le jeu au-dessus duquel vous l'affichez et affiche les marque-pages de ce jeu, chacun dans son onglet : son wiki, sa carte, son calculateur de builds. Au-dessus d'un autre jeu, vous retrouvez les onglets de cet autre jeu. Les listes sont créées dès que vous ajoutez le premier marque-page et portent le nom du jeu. Overlay Browser se rouvre toujours sur le dernier onglet utilisé.
+
+CONÇU POUR NE PAS GÊNER
+- Toujours au-dessus du jeu, affiché et masqué avec le raccourci clavier de votre choix.
+- Opacité de la fenêtre réglable, pour apercevoir le jeu derrière la fenêtre.
+- Enregistrez les positions et les tailles de la fenêtre, et retrouvez-les d'un clic, même sur un autre écran.
+- Aucun bouton dans la barre des tâches : Overlay Browser attend dans la zone de notification, et peut se lancer tout seul à l'ouverture de session Windows.
+- Les fichiers se téléchargent sans quitter le jeu : le bouton Téléchargements affiche leur progression et les ouvre.
+- La mémoire des pages que vous ne regardez pas est libérée au bout d'un moment, et elles se rechargent là où vous les avez laissées ; ou gardez-les toutes en mémoire, si vous préférez.
+
+UN VRAI NAVIGATEUR
+- Des onglets qui conservent leur page, leur historique et votre connexion.
+- Un onglet Naviguer pour ouvrir n'importe quelle adresse ou rechercher avec le moteur de votre choix.
+- La barre d'adresse vous suggère vos marque-pages et les pages visitées pendant la saisie.
+- Un onglet Historique avec les pages visitées, par site, gardées sur votre ordinateur pendant le nombre de jours que vous choisissez.
+- Ajoutez n'importe quelle page aux marque-pages de la liste du jeu, dans son propre onglet, et ajoutez aussi un marque-page à une autre liste.
+- Ouvrez un onglet ou un lien dans le navigateur par défaut, ou faites glisser un lien depuis celui-ci vers Overlay Browser.
+- Les fenêtres de connexion comme « Se connecter avec Google » fonctionnent.
+- Importez les marque-pages de Chrome, Edge, Firefox, Brave, Opera, Vivaldi et d'autres navigateurs, ou depuis un fichier de marque-pages ; exportez vos listes en fichier de marque-pages.
+
+PRIVÉ ET GRATUIT
+Pas de compte, pas de publicité, pas de pistage : vos listes, votre historique et vos paramètres restent sur votre ordinateur. Overlay Browser est gratuit et open source (Apache License 2.0).
+
+Disponible en français, anglais, allemand, espagnol, italien, portugais, russe et chinois simplifié.
+
+Astuce : les jeux en plein écran exclusif peuvent recouvrir toutes les fenêtres. Si Overlay Browser n'apparaît pas au-dessus d'un jeu, passez le jeu en mode fenêtré sans bordure.","Um navegador feito para jogar: fica por cima do jogo, é mostrado e ocultado com um atalho de teclado e lembra os favoritos de cada jogo.
+
+Tenha wikis, mapas, calculadoras e bancos de dados ao alcance enquanto joga, sem sair do jogo. Pressione Win+F10 e o Overlay Browser aparece por cima do jogo; pressione de novo e ele desaparece, devolvendo o teclado ao jogo. As páginas ficam exatamente onde você as deixou.
+
+UMA LISTA DE FAVORITOS PARA CADA JOGO
+O Overlay Browser reconhece o jogo sobre o qual você o mostra e mostra os favoritos desse jogo, cada um na sua aba: a wiki, o mapa, a calculadora de builds. Sobre outro jogo, você encontra as abas daquele jogo. As listas são criadas quando você adiciona o primeiro favorito e recebem o nome do jogo. O Overlay Browser sempre reabre na última aba usada.
+
+FEITO PARA NÃO ATRAPALHAR
+- Sempre por cima do jogo, mostrado e ocultado com o atalho de teclado que você escolher.
+- Opacidade da janela ajustável, para ver o jogo atrás da janela.
+- Salve posições e tamanhos da janela e recupere-os com um clique, até em outra tela.
+- Nenhum botão na barra de tarefas: o Overlay Browser espera na área de notificação, e pode iniciar sozinho quando você entra no Windows.
+- Os arquivos são baixados sem sair do jogo: o botão Downloads mostra o progresso e os abre.
+- A memória das páginas que você não está olhando é liberada depois de um tempo, e elas recarregam onde você as deixou; ou mantenha todas na memória, se preferir.
+
+UM NAVEGADOR DE VERDADE
+- Abas que mantêm a página, o histórico e o seu login.
+- Uma aba Navegar para abrir qualquer endereço ou pesquisar com o buscador que você preferir.
+- A barra de endereço sugere seus favoritos e as páginas visitadas enquanto você digita.
+- Uma aba Histórico com as páginas visitadas, por site, guardadas no seu computador pelos dias que você escolher.
+- Adicione qualquer página aos favoritos da lista do jogo, na sua própria aba, e adicione também um favorito a outra lista.
+- Abra uma aba ou um link no navegador padrão, ou arraste um link dele para o Overlay Browser.
+- Janelas de login como ""Fazer login com o Google"" funcionam.
+- Importe os favoritos do Chrome, Edge, Firefox, Brave, Opera, Vivaldi e outros navegadores, ou de um arquivo de favoritos; exporte suas listas como arquivo de favoritos.
+
+PRIVADO E GRATUITO
+Sem conta, sem anúncios, sem rastreamento: suas listas, seu histórico e suas configurações ficam no seu computador. O Overlay Browser é gratuito e de código aberto (Apache License 2.0).
+
+Disponível em português, inglês, espanhol, francês, alemão, italiano, russo e chinês simplificado.
+
+Dica: jogos em tela cheia exclusiva podem cobrir qualquer janela. Se o Overlay Browser não aparecer sobre um jogo, coloque o jogo no modo janela sem bordas.","Браузер для игр: он остаётся поверх игры, показывается и скрывается сочетанием клавиш и запоминает закладки каждой игры.
+
+Держите вики, карты, калькуляторы и базы данных под рукой во время игры, не выходя из неё. Нажмите Win+F10 — и Overlay Browser появится поверх игры; нажмите ещё раз — он исчезнет и вернёт клавиатуру игре. Страницы остаются ровно там, где вы их оставили.
+
+СВОЙ СПИСОК ЗАКЛАДОК ДЛЯ КАЖДОЙ ИГРЫ
+Overlay Browser узнаёт игру, поверх которой вы его показали, и показывает закладки этой игры, каждую в своей вкладке: её вики, карту, калькулятор билдов. Поверх другой игры вы увидите вкладки другой игры. Список создаётся, когда вы добавляете первую закладку, и получает название игры. Overlay Browser всегда открывается на последней использованной вкладке.
+
+НЕ МЕШАЕТ ИГРАТЬ
+- Всегда поверх игры, показывается и скрывается выбранным вами сочетанием клавиш.
+- Настраиваемая прозрачность окна, чтобы видеть игру за окном.
+- Сохраняйте положения и размеры окна и возвращайтесь к ним одним щелчком, даже на другом экране.
+- Нет кнопки на панели задач: Overlay Browser ждёт в области уведомлений и может запускаться сам при входе в Windows.
+- Файлы загружаются без выхода из игры: кнопка «Загрузки» показывает ход загрузки и открывает их.
+- Память страниц, которые вы не просматриваете, через некоторое время освобождается, и они загружаются снова там, где вы их оставили; или держите их все в памяти, если хотите.
+
+НАСТОЯЩИЙ БРАУЗЕР
+- Вкладки сохраняют свою страницу, историю и вход в аккаунт.
+- Вкладка «Обзор», чтобы открыть любой адрес или искать в выбранной поисковой системе.
+- Адресная строка подсказывает ваши закладки и посещённые страницы при вводе.
+- Вкладка «История» с посещёнными страницами по сайтам; они хранятся на вашем компьютере столько дней, сколько вы выберете.
+- Добавьте любую страницу в закладки списка игры, в отдельной вкладке, а закладку — ещё и в другой список.
+- Откройте вкладку или ссылку в браузере по умолчанию или перетащите ссылку из него в Overlay Browser.
+- Окна входа, например «Войти через Google», работают.
+- Импортируйте закладки Chrome, Edge, Firefox, Brave, Opera, Vivaldi и других браузеров или из файла закладок; экспортируйте списки в файл закладок.
+
+КОНФИДЕНЦИАЛЬНО И БЕСПЛАТНО
+Без аккаунта, без рекламы, без отслеживания: ваши списки, история и настройки остаются на вашем компьютере. Overlay Browser бесплатен, его исходный код открыт (Apache License 2.0).
+
+Доступен на русском, английском, немецком, испанском, итальянском, португальском, французском и упрощённом китайском языках.
+
+Совет: игры в эксклюзивном полноэкранном режиме могут перекрывать любые окна. Если Overlay Browser не появляется поверх игры, переключите игру в режим окна без рамки.","专为游戏打造的浏览器：始终显示在游戏上方，可通过快捷键显示和隐藏，并记住每款游戏的书签。
+
+游戏时可随时查阅 wiki、地图、计算器和数据库，无需离开游戏。按 Win+F10，Overlay Browser 就会显示在游戏上方；再次按下便会消失，将键盘交还给游戏。页面会停留在你离开时的位置。
+
+每款游戏一个书签列表
+Overlay Browser 会识别你将其显示在哪款游戏上方，并显示该游戏的书签，每个书签位于各自的标签页中：它的 wiki、地图、配装计算器。换到另一款游戏上方，就会看到那款游戏的标签页。列表在首次添加书签时创建，并以游戏命名。Overlay Browser 总是重新打开你上次使用的标签页。
+
+精心设计，不打扰游戏
+- 始终显示在游戏上方，可使用你选择的快捷键显示和隐藏。
+- 可调节窗口不透明度，以便隐约看到窗口后面的游戏。
+- 保存窗口的位置和大小，之后单击即可恢复，在其他屏幕上也可以。
+- 没有任务栏按钮：Overlay Browser 驻留在通知区域，并可在你登录 Windows 时自动启动。
+- 下载文件无需离开游戏：“下载”按钮会显示下载进度，并可打开文件。
+- 你不查看的页面会在一段时间后释放内存，并在你离开的位置重新加载；如果你愿意，也可以将它们全部保留在内存中。
+
+真正的浏览器
+- 标签页会保留其页面、历史记录和登录状态。
+- 一个“浏览”标签页，可打开任意地址或用你喜欢的搜索引擎进行搜索。
+- 输入时，地址栏会推荐你的书签和访问过的页面。
+- “历史记录”标签页按网站显示你访问过的页面，它们保存在你的电脑上，保留天数由你选择。
+- 可将任意页面添加到游戏列表的书签中，作为独立的标签页，也可将书签添加到其他列表。
+- 在默认浏览器中打开标签页或链接，或将链接从默认浏览器拖到 Overlay Browser 中。
+- “使用 Google 账号登录”等登录窗口可正常工作。
+- 从 Chrome、Edge、Firefox、Brave、Opera、Vivaldi 及其他浏览器导入书签，或从书签文件导入；将列表导出为书签文件。
+
+私密且免费
+无需账号，无广告，无跟踪：你的列表、历史记录和设置保存在你的计算机上。Overlay Browser 免费且开源（Apache License 2.0）。
+
+提供简体中文、英语、法语、德语、意大利语、葡萄牙语、俄语和西班牙语版本。
+
+提示：独占全屏模式下的游戏可能会覆盖任何窗口。如果 Overlay Browser 未显示在游戏上方，请将游戏设置为无边框窗口模式。"
+ReleaseNotes,3,Text,,"New in version 1.1:
+- History: the address bar suggests the pages you visited as you type, and the History tab shows them by site. They stay on your computer, for as many days as you choose.
+- Downloads without leaving the game: the Downloads button shows their progress, and the download history lists them all.
+- Window positions: the button at the right end of the tab bar maximizes or restores the window; hold it down to save its position and size, and get them back with a click.
+- Overlay Browser can start by itself when you sign in to Windows, hidden until you show it.
+- Tab menu (right click): reload, open in your default browser, copy the address, add to another list, free memory.
+- Open a link in your default browser; drag a link onto the Bookmarks page or the Browse tab.
+- An option to never free the memory of unused pages.
+- Simplified Chinese, and clearer texts and icons.
+- Ctrl+W, Ctrl+R and similar keys no longer close or reload Overlay Browser by mistake.","Novità della versione 1.1:
+- Cronologia: la barra dell'indirizzo ti suggerisce le pagine visitate mentre scrivi, e la scheda Cronologia le mostra per sito. Restano sul tuo computer, per i giorni che scegli tu.
+- Download senza uscire dal gioco: il pulsante Download ne mostra l'avanzamento, e la cronologia dei download li elenca tutti.
+- Posizioni della finestra: il pulsante all'estremità destra della barra delle schede ingrandisce o ripristina la finestra; tienilo premuto per salvarne posizione e dimensioni, e ritrovarle con un clic.
+- Overlay Browser può avviarsi da solo quando accedi a Windows, nascosto finché non lo mostri.
+- Menu della scheda (clic destro): ricarica, apri nel browser predefinito, copia l'indirizzo, aggiungi a un'altra lista, libera memoria.
+- Apri un link nel browser predefinito; trascina un link sulla pagina Segnalibri o sulla scheda Naviga.
+- Un'opzione per non liberare mai la memoria delle pagine non usate.
+- Cinese semplificato, e testi e icone più chiari.
+- Ctrl+W, Ctrl+R e tasti simili non chiudono né ricaricano più Overlay Browser per sbaglio.","Neu in Version 1.1:
+- Verlauf: Die Adressleiste schlägt dir beim Tippen besuchte Seiten vor, und der Tab „Verlauf“ zeigt sie nach Website. Sie bleiben auf deinem Computer, so viele Tage, wie du willst.
+- Downloads, ohne das Spiel zu verlassen: Die Schaltfläche Downloads zeigt ihren Fortschritt, und der Download-Verlauf listet sie alle auf.
+- Fensterpositionen: Die Schaltfläche am rechten Ende der Tableiste maximiert das Fenster oder stellt es wieder her; halte sie gedrückt, um Position und Größe zu speichern und mit einem Klick wiederherzustellen.
+- Overlay Browser kann sich bei der Anmeldung an Windows von selbst starten, ausgeblendet, bis du ihn anzeigst.
+- Tab-Menü (Rechtsklick): neu laden, im Standardbrowser öffnen, Adresse kopieren, zu einer anderen Liste hinzufügen, Speicher freigeben.
+- Öffne einen Link im Standardbrowser; ziehe einen Link auf die Seite Lesezeichen oder den Tab „Surfen“.
+- Eine Option, den Speicher nicht verwendeter Seiten nie freizugeben.
+- Vereinfachtes Chinesisch sowie klarere Texte und Symbole.
+- Strg+W, Strg+R und ähnliche Tasten schließen Overlay Browser nicht mehr versehentlich und laden ihn nicht mehr neu.","Novedades de la versión 1.1:
+- Historial: la barra de direcciones te sugiere las páginas visitadas mientras escribes, y la pestaña Historial las muestra por sitio. Se quedan en tu ordenador, los días que elijas.
+- Descargas sin salir del juego: el botón Descargas muestra su progreso, y el historial de descargas las muestra todas.
+- Posiciones de la ventana: el botón del extremo derecho de la barra de pestañas maximiza o restaura la ventana; mantenlo pulsado para guardar su posición y tamaño, y recuperarlos con un clic.
+- Overlay Browser puede iniciarse solo al iniciar sesión en Windows, oculto hasta que lo muestres.
+- Menú de la pestaña (clic derecho): recargar, abrir en el navegador predeterminado, copiar la dirección, añadir a otra lista, liberar memoria.
+- Abre un enlace en el navegador predeterminado; arrastra un enlace a la página Marcadores o a la pestaña Navegar.
+- Una opción para no liberar nunca la memoria de las páginas no usadas.
+- Chino simplificado, y textos e iconos más claros.
+- Ctrl+W, Ctrl+R y teclas similares ya no cierran ni recargan Overlay Browser por error.","Nouveautés de la version 1.1 :
+- Historique : la barre d'adresse vous suggère les pages visitées pendant la saisie, et l'onglet Historique les affiche par site. Elles restent sur votre ordinateur, pendant le nombre de jours que vous choisissez.
+- Téléchargements sans quitter le jeu : le bouton Téléchargements affiche leur progression, et l'historique des téléchargements les liste tous.
+- Positions de la fenêtre : le bouton à l'extrémité droite de la barre d'onglets agrandit ou restaure la fenêtre ; maintenez-le enfoncé pour enregistrer sa position et sa taille, et les retrouver d'un clic.
+- Overlay Browser peut se lancer tout seul à l'ouverture de session Windows, masqué jusqu'à ce que vous l'affichiez.
+- Menu de l'onglet (clic droit) : actualiser, ouvrir dans le navigateur par défaut, copier l'adresse, ajouter à une autre liste, libérer la mémoire.
+- Ouvrez un lien dans le navigateur par défaut ; faites glisser un lien sur la page Marque-pages ou l'onglet Naviguer.
+- Une option pour ne jamais libérer la mémoire des pages inutilisées.
+- Chinois simplifié, et des textes et des icônes plus clairs.
+- Ctrl+W, Ctrl+R et les touches similaires ne ferment ni n'actualisent plus Overlay Browser par erreur.","Novidades da versão 1.1:
+- Histórico: a barra de endereço sugere as páginas visitadas enquanto você digita, e a aba Histórico as mostra por site. Elas ficam no seu computador, pelos dias que você escolher.
+- Downloads sem sair do jogo: o botão Downloads mostra o progresso, e o histórico de downloads lista todos eles.
+- Posições da janela: o botão na extremidade direita da barra de abas maximiza ou restaura a janela; mantenha-o pressionado para salvar a posição e o tamanho e recuperá-los com um clique.
+- O Overlay Browser pode iniciar sozinho quando você entra no Windows, oculto até você mostrá-lo.
+- Menu da aba (clique direito): recarregar, abrir no navegador padrão, copiar o endereço, adicionar a outra lista, liberar memória.
+- Abra um link no navegador padrão; arraste um link para a página Favoritos ou para a aba Navegar.
+- Uma opção para nunca liberar a memória das páginas não usadas.
+- Chinês simplificado, e textos e ícones mais claros.
+- Ctrl+W, Ctrl+R e teclas semelhantes não fecham nem recarregam mais o Overlay Browser por engano.","Новое в версии 1.1:
+- История: адресная строка подсказывает посещённые страницы при вводе, а вкладка «История» показывает их по сайтам. Они хранятся на вашем компьютере столько дней, сколько вы выберете.
+- Загрузки без выхода из игры: кнопка «Загрузки» показывает ход загрузки, а история загрузок показывает их все.
+- Положения окна: кнопка в правом конце панели вкладок разворачивает или восстанавливает окно; удерживайте её, чтобы сохранить положение и размер окна и возвращаться к ним одним щелчком.
+- Overlay Browser может запускаться сам при входе в Windows и оставаться скрытым, пока вы его не покажете.
+- Меню вкладки (правый щелчок): обновить, открыть в браузере по умолчанию, копировать адрес, добавить в другой список, освободить память.
+- Откройте ссылку в браузере по умолчанию; перетащите ссылку на страницу «Закладки» или на вкладку «Обзор».
+- Параметр, чтобы никогда не освобождать память неиспользуемых страниц.
+- Упрощённый китайский, а также более понятные тексты и значки.
+- Ctrl+W, Ctrl+R и похожие клавиши больше не закрывают и не перезагружают Overlay Browser по ошибке.","1.1 版新功能：
+- 历史记录：输入时地址栏会推荐你访问过的页面，“历史记录”标签页按网站显示它们。它们保存在你的电脑上，保留天数由你选择。
+- 下载无需离开游戏：“下载”按钮会显示下载进度，下载历史记录会列出所有下载。
+- 窗口位置：标签栏最右侧的按钮可以最大化或还原窗口；按住它可以保存窗口的位置和大小，之后单击即可恢复。
+- Overlay Browser 可以在你登录 Windows 时自动启动，在你显示它之前一直隐藏。
+- 标签页菜单（右键单击）：重新加载、在默认浏览器中打开、复制地址、添加到其他列表、释放内存。
+- 在默认浏览器中打开链接；将链接拖放到“书签”页面或“浏览”标签页。
+- 新增从不释放未使用页面内存的选项。
+- 简体中文，以及更清晰的文字和图标。
+- Ctrl+W、Ctrl+R 等按键不再意外关闭或重新加载 Overlay Browser。"
+Title,4,Text,,Overlay Browser,Overlay Browser,Overlay Browser,Overlay Browser,Overlay Browser,Overlay Browser,Overlay Browser,Overlay Browser
+ShortTitle,5,Text,,,,,,,,,
+SortTitle,6,Text,,,,,,,,,
+VoiceTitle,7,Text,,,,,,,,,
+ShortDescription,8,Text,,"A browser that stays on top of your game: open your game's wiki, map and calculators with a key press, then go back to playing.","Un browser che resta sopra il gioco: apri wiki, mappa e calcolatori del tuo gioco con un tasto, poi torna a giocare.","Ein Browser, der über deinem Spiel bleibt: Öffne Wiki, Karte und Rechner deines Spiels mit einem Tastendruck und spiel dann weiter.","Un navegador que se queda encima de tu juego: abre la wiki, el mapa y las calculadoras de tu juego con una tecla y vuelve a jugar.","Un navigateur qui reste au-dessus de votre jeu : ouvrez le wiki, la carte et les calculateurs de votre jeu d'une touche, puis retournez jouer.","Um navegador que fica por cima do seu jogo: abra a wiki, o mapa e as calculadoras do seu jogo com uma tecla e volte a jogar.","Браузер, который остаётся поверх игры: откройте вики, карту и калькуляторы своей игры одной клавишей и продолжайте играть.",一款始终显示在游戏上方的浏览器：按一个键即可打开游戏的 wiki、地图和计算器，然后继续游戏。
+DevStudio,9,Text,,Fabrizio Di Giuseppe,Fabrizio Di Giuseppe,Fabrizio Di Giuseppe,Fabrizio Di Giuseppe,Fabrizio Di Giuseppe,Fabrizio Di Giuseppe,Fabrizio Di Giuseppe,Fabrizio Di Giuseppe
+CopyrightTrademarkInformation,12,Text,,© 2026 Fabrizio Di Giuseppe. Licensed under the Apache License 2.0.,© 2026 Fabrizio Di Giuseppe. Distribuito con licenza Apache License 2.0.,© 2026 Fabrizio Di Giuseppe. Lizenziert unter der Apache License 2.0.,© 2026 Fabrizio Di Giuseppe. Distribuido bajo la Apache License 2.0.,© 2026 Fabrizio Di Giuseppe. Distribué sous licence Apache License 2.0.,© 2026 Fabrizio Di Giuseppe. Licenciado sob a Apache License 2.0.,© 2026 Fabrizio Di Giuseppe. Распространяется по лицензии Apache License 2.0.,© 2026 Fabrizio Di Giuseppe。依据 Apache License 2.0 许可发布。
+AdditionalLicenseTerms,13,Text,,"Overlay Browser is open-source software, licensed under the Apache License 2.0: https://github.com/siculo/overlay-browser/blob/main/LICENSE","Overlay Browser è software open source, distribuito con licenza Apache License 2.0: https://github.com/siculo/overlay-browser/blob/main/LICENSE","Overlay Browser ist Open-Source-Software, lizenziert unter der Apache License 2.0: https://github.com/siculo/overlay-browser/blob/main/LICENSE","Overlay Browser es software de código abierto, distribuido bajo la Apache License 2.0: https://github.com/siculo/overlay-browser/blob/main/LICENSE","Overlay Browser est un logiciel open source, distribué sous licence Apache License 2.0 : https://github.com/siculo/overlay-browser/blob/main/LICENSE","O Overlay Browser é um software de código aberto, licenciado sob a Apache License 2.0: https://github.com/siculo/overlay-browser/blob/main/LICENSE","Overlay Browser — программное обеспечение с открытым исходным кодом, распространяется по лицензии Apache License 2.0: https://github.com/siculo/overlay-browser/blob/main/LICENSE",Overlay Browser 是开源软件，采用 Apache License 2.0 许可：https://github.com/siculo/overlay-browser/blob/main/LICENSE
+DesktopScreenshot1,100,Relative path (or URL to file in Partner Center),,screenshots/en-US/1-bookmarks.png,screenshots/it-IT/1-bookmarks.png,screenshots/de-DE/1-bookmarks.png,screenshots/es-ES/1-bookmarks.png,screenshots/fr-FR/1-bookmarks.png,screenshots/pt-BR/1-bookmarks.png,screenshots/ru-RU/1-bookmarks.png,screenshots/zh-CN/1-bookmarks.png
+DesktopScreenshot2,101,Relative path (or URL to file in Partner Center),,screenshots/en-US/2-browse.png,screenshots/it-IT/2-browse.png,screenshots/de-DE/2-browse.png,screenshots/es-ES/2-browse.png,screenshots/fr-FR/2-browse.png,screenshots/pt-BR/2-browse.png,screenshots/ru-RU/2-browse.png,screenshots/zh-CN/2-browse.png
+DesktopScreenshot3,102,Relative path (or URL to file in Partner Center),,screenshots/en-US/3-history.png,screenshots/it-IT/3-history.png,screenshots/de-DE/3-history.png,screenshots/es-ES/3-history.png,screenshots/fr-FR/3-history.png,screenshots/pt-BR/3-history.png,screenshots/ru-RU/3-history.png,screenshots/zh-CN/3-history.png
+DesktopScreenshot4,103,Relative path (or URL to file in Partner Center),,screenshots/en-US/4-settings.png,screenshots/it-IT/4-settings.png,screenshots/de-DE/4-settings.png,screenshots/es-ES/4-settings.png,screenshots/fr-FR/4-settings.png,screenshots/pt-BR/4-settings.png,screenshots/ru-RU/4-settings.png,screenshots/zh-CN/4-settings.png
+DesktopScreenshot5,104,Relative path (or URL to file in Partner Center),,,,,,,,,
+DesktopScreenshot6,105,Relative path (or URL to file in Partner Center),,,,,,,,,
+DesktopScreenshot7,106,Relative path (or URL to file in Partner Center),,,,,,,,,
+DesktopScreenshot8,107,Relative path (or URL to file in Partner Center),,,,,,,,,
+DesktopScreenshot9,108,Relative path (or URL to file in Partner Center),,,,,,,,,
+DesktopScreenshot10,109,Relative path (or URL to file in Partner Center),,,,,,,,,
+DesktopScreenshot11,110,Relative path (or URL to file in Partner Center),,,,,,,,,
+DesktopScreenshot12,111,Relative path (or URL to file in Partner Center),,,,,,,,,
+DesktopScreenshot13,112,Relative path (or URL to file in Partner Center),,,,,,,,,
+DesktopScreenshot14,113,Relative path (or URL to file in Partner Center),,,,,,,,,
+DesktopScreenshot15,114,Relative path (or URL to file in Partner Center),,,,,,,,,
+DesktopScreenshot16,115,Relative path (or URL to file in Partner Center),,,,,,,,,
+DesktopScreenshot17,116,Relative path (or URL to file in Partner Center),,,,,,,,,
+DesktopScreenshot18,117,Relative path (or URL to file in Partner Center),,,,,,,,,
+DesktopScreenshot19,118,Relative path (or URL to file in Partner Center),,,,,,,,,
+DesktopScreenshot20,119,Relative path (or URL to file in Partner Center),,,,,,,,,
+DesktopScreenshot21,120,Relative path (or URL to file in Partner Center),,,,,,,,,
+DesktopScreenshot22,121,Relative path (or URL to file in Partner Center),,,,,,,,,
+DesktopScreenshot23,122,Relative path (or URL to file in Partner Center),,,,,,,,,
+DesktopScreenshot24,123,Relative path (or URL to file in Partner Center),,,,,,,,,
+DesktopScreenshot25,124,Relative path (or URL to file in Partner Center),,,,,,,,,
+DesktopScreenshot26,125,Relative path (or URL to file in Partner Center),,,,,,,,,
+DesktopScreenshot27,126,Relative path (or URL to file in Partner Center),,,,,,,,,
+DesktopScreenshot28,127,Relative path (or URL to file in Partner Center),,,,,,,,,
+DesktopScreenshot29,128,Relative path (or URL to file in Partner Center),,,,,,,,,
+DesktopScreenshot30,129,Relative path (or URL to file in Partner Center),,,,,,,,,
+DesktopScreenshotCaption1,150,Text,,"One list of bookmarks per game, chosen automatically","Una lista di segnalibri per ogni gioco, scelta automaticamente","Eine Lesezeichenliste pro Spiel, automatisch gewählt","Una lista de marcadores para cada juego, elegida automáticamente","Une liste de marque-pages par jeu, choisie automatiquement","Uma lista de favoritos para cada jogo, escolhida automaticamente","Свой список закладок для каждой игры, выбирается автоматически",每款游戏一个书签列表，自动选择
+DesktopScreenshotCaption2,151,Text,,"The game's wiki, a key press away from the game","La wiki del gioco, a un tasto di distanza dal gioco","Das Wiki des Spiels, nur einen Tastendruck vom Spiel entfernt","La wiki del juego, a una tecla del juego","Le wiki du jeu, à une touche du jeu","A wiki do jogo, a uma tecla de distância do jogo",Вики игры — на расстоянии одного нажатия клавиши,游戏 wiki，一键即可从游戏中打开
+DesktopScreenshotCaption3,152,Text,,"The history by site, and the saved window positions","La cronologia per sito, e le posizioni salvate della finestra",Der Verlauf nach Website und die gespeicherten Fensterpositionen,El historial por sitio y las posiciones guardadas de la ventana,"L'historique par site, et les positions enregistrées de la fenêtre",O histórico por site e as posições salvas da janela,История по сайтам и сохранённые положения окна,按网站显示的历史记录，以及保存的窗口位置
+DesktopScreenshotCaption4,153,Text,,"Free the memory of unused pages, or keep them all loaded","Libera la memoria delle pagine non usate, o tienile tutte caricate",Den Speicher unbenutzter Seiten freigeben oder alle geladen lassen,"Libera la memoria de las páginas sin usar, o mantenlas todas cargadas","Libérez la mémoire des pages inutilisées, ou gardez-les toutes chargées","Libere a memória das páginas sem uso, ou mantenha todas carregadas",Освобождайте память неиспользуемых страниц или держите их все загруженными,释放未使用页面的内存，或将它们全部保留在内存中
+DesktopScreenshotCaption5,154,Text,,,,,,,,,
+DesktopScreenshotCaption6,155,Text,,,,,,,,,
+DesktopScreenshotCaption7,156,Text,,,,,,,,,
+DesktopScreenshotCaption8,157,Text,,,,,,,,,
+DesktopScreenshotCaption9,158,Text,,,,,,,,,
+DesktopScreenshotCaption10,159,Text,,,,,,,,,
+DesktopScreenshotCaption11,160,Text,,,,,,,,,
+DesktopScreenshotCaption12,161,Text,,,,,,,,,
+DesktopScreenshotCaption13,162,Text,,,,,,,,,
+DesktopScreenshotCaption14,163,Text,,,,,,,,,
+DesktopScreenshotCaption15,164,Text,,,,,,,,,
+DesktopScreenshotCaption16,165,Text,,,,,,,,,
+DesktopScreenshotCaption17,166,Text,,,,,,,,,
+DesktopScreenshotCaption18,167,Text,,,,,,,,,
+DesktopScreenshotCaption19,168,Text,,,,,,,,,
+DesktopScreenshotCaption20,169,Text,,,,,,,,,
+DesktopScreenshotCaption21,170,Text,,,,,,,,,
+DesktopScreenshotCaption22,171,Text,,,,,,,,,
+DesktopScreenshotCaption23,172,Text,,,,,,,,,
+DesktopScreenshotCaption24,173,Text,,,,,,,,,
+DesktopScreenshotCaption25,174,Text,,,,,,,,,
+DesktopScreenshotCaption26,175,Text,,,,,,,,,
+DesktopScreenshotCaption27,176,Text,,,,,,,,,
+DesktopScreenshotCaption28,177,Text,,,,,,,,,
+DesktopScreenshotCaption29,178,Text,,,,,,,,,
+DesktopScreenshotCaption30,179,Text,,,,,,,,,
+MobileScreenshot1,200,Relative path (or URL to file in Partner Center),,,,,,,,,
+MobileScreenshot2,201,Relative path (or URL to file in Partner Center),,,,,,,,,
+MobileScreenshot3,202,Relative path (or URL to file in Partner Center),,,,,,,,,
+MobileScreenshot4,203,Relative path (or URL to file in Partner Center),,,,,,,,,
+MobileScreenshot5,204,Relative path (or URL to file in Partner Center),,,,,,,,,
+MobileScreenshot6,205,Relative path (or URL to file in Partner Center),,,,,,,,,
+MobileScreenshot7,206,Relative path (or URL to file in Partner Center),,,,,,,,,
+MobileScreenshot8,207,Relative path (or URL to file in Partner Center),,,,,,,,,
+MobileScreenshot9,208,Relative path (or URL to file in Partner Center),,,,,,,,,
+MobileScreenshot10,209,Relative path (or URL to file in Partner Center),,,,,,,,,
+MobileScreenshot11,210,Relative path (or URL to file in Partner Center),,,,,,,,,
+MobileScreenshot12,211,Relative path (or URL to file in Partner Center),,,,,,,,,
+MobileScreenshot13,212,Relative path (or URL to file in Partner Center),,,,,,,,,
+MobileScreenshot14,213,Relative path (or URL to file in Partner Center),,,,,,,,,
+MobileScreenshot15,214,Relative path (or URL to file in Partner Center),,,,,,,,,
+MobileScreenshot16,215,Relative path (or URL to file in Partner Center),,,,,,,,,
+MobileScreenshot17,216,Relative path (or URL to file in Partner Center),,,,,,,,,
+MobileScreenshot18,217,Relative path (or URL to file in Partner Center),,,,,,,,,
+MobileScreenshot19,218,Relative path (or URL to file in Partner Center),,,,,,,,,
+MobileScreenshot20,219,Relative path (or URL to file in Partner Center),,,,,,,,,
+MobileScreenshot21,220,Relative path (or URL to file in Partner Center),,,,,,,,,
+MobileScreenshot22,221,Relative path (or URL to file in Partner Center),,,,,,,,,
+MobileScreenshot23,222,Relative path (or URL to file in Partner Center),,,,,,,,,
+MobileScreenshot24,223,Relative path (or URL to file in Partner Center),,,,,,,,,
+MobileScreenshot25,224,Relative path (or URL to file in Partner Center),,,,,,,,,
+MobileScreenshot26,225,Relative path (or URL to file in Partner Center),,,,,,,,,
+MobileScreenshot27,226,Relative path (or URL to file in Partner Center),,,,,,,,,
+MobileScreenshot28,227,Relative path (or URL to file in Partner Center),,,,,,,,,
+MobileScreenshot29,228,Relative path (or URL to file in Partner Center),,,,,,,,,
+MobileScreenshot30,229,Relative path (or URL to file in Partner Center),,,,,,,,,
+MobileScreenshotCaption1,250,Text,,,,,,,,,
+MobileScreenshotCaption2,251,Text,,,,,,,,,
+MobileScreenshotCaption3,252,Text,,,,,,,,,
+MobileScreenshotCaption4,253,Text,,,,,,,,,
+MobileScreenshotCaption5,254,Text,,,,,,,,,
+MobileScreenshotCaption6,255,Text,,,,,,,,,
+MobileScreenshotCaption7,256,Text,,,,,,,,,
+MobileScreenshotCaption8,257,Text,,,,,,,,,
+MobileScreenshotCaption9,258,Text,,,,,,,,,
+MobileScreenshotCaption10,259,Text,,,,,,,,,
+MobileScreenshotCaption11,260,Text,,,,,,,,,
+MobileScreenshotCaption12,261,Text,,,,,,,,,
+MobileScreenshotCaption13,262,Text,,,,,,,,,
+MobileScreenshotCaption14,263,Text,,,,,,,,,
+MobileScreenshotCaption15,264,Text,,,,,,,,,
+MobileScreenshotCaption16,265,Text,,,,,,,,,
+MobileScreenshotCaption17,266,Text,,,,,,,,,
+MobileScreenshotCaption18,267,Text,,,,,,,,,
+MobileScreenshotCaption19,268,Text,,,,,,,,,
+MobileScreenshotCaption20,269,Text,,,,,,,,,
+MobileScreenshotCaption21,270,Text,,,,,,,,,
+MobileScreenshotCaption22,271,Text,,,,,,,,,
+MobileScreenshotCaption23,272,Text,,,,,,,,,
+MobileScreenshotCaption24,273,Text,,,,,,,,,
+MobileScreenshotCaption25,274,Text,,,,,,,,,
+MobileScreenshotCaption26,275,Text,,,,,,,,,
+MobileScreenshotCaption27,276,Text,,,,,,,,,
+MobileScreenshotCaption28,277,Text,,,,,,,,,
+MobileScreenshotCaption29,278,Text,,,,,,,,,
+MobileScreenshotCaption30,279,Text,,,,,,,,,
+XboxScreenshot1,300,Relative path (or URL to file in Partner Center),,,,,,,,,
+XboxScreenshot2,301,Relative path (or URL to file in Partner Center),,,,,,,,,
+XboxScreenshot3,302,Relative path (or URL to file in Partner Center),,,,,,,,,
+XboxScreenshot4,303,Relative path (or URL to file in Partner Center),,,,,,,,,
+XboxScreenshot5,304,Relative path (or URL to file in Partner Center),,,,,,,,,
+XboxScreenshot6,305,Relative path (or URL to file in Partner Center),,,,,,,,,
+XboxScreenshot7,306,Relative path (or URL to file in Partner Center),,,,,,,,,
+XboxScreenshot8,307,Relative path (or URL to file in Partner Center),,,,,,,,,
+XboxScreenshot9,308,Relative path (or URL to file in Partner Center),,,,,,,,,
+XboxScreenshot10,309,Relative path (or URL to file in Partner Center),,,,,,,,,
+XboxScreenshot11,310,Relative path (or URL to file in Partner Center),,,,,,,,,
+XboxScreenshot12,311,Relative path (or URL to file in Partner Center),,,,,,,,,
+XboxScreenshot13,312,Relative path (or URL to file in Partner Center),,,,,,,,,
+XboxScreenshot14,313,Relative path (or URL to file in Partner Center),,,,,,,,,
+XboxScreenshot15,314,Relative path (or URL to file in Partner Center),,,,,,,,,
+XboxScreenshot16,315,Relative path (or URL to file in Partner Center),,,,,,,,,
+XboxScreenshot17,316,Relative path (or URL to file in Partner Center),,,,,,,,,
+XboxScreenshot18,317,Relative path (or URL to file in Partner Center),,,,,,,,,
+XboxScreenshot19,318,Relative path (or URL to file in Partner Center),,,,,,,,,
+XboxScreenshot20,319,Relative path (or URL to file in Partner Center),,,,,,,,,
+XboxScreenshot21,320,Relative path (or URL to file in Partner Center),,,,,,,,,
+XboxScreenshot22,321,Relative path (or URL to file in Partner Center),,,,,,,,,
+XboxScreenshot23,322,Relative path (or URL to file in Partner Center),,,,,,,,,
+XboxScreenshot24,323,Relative path (or URL to file in Partner Center),,,,,,,,,
+XboxScreenshot25,324,Relative path (or URL to file in Partner Center),,,,,,,,,
+XboxScreenshot26,325,Relative path (or URL to file in Partner Center),,,,,,,,,
+XboxScreenshot27,326,Relative path (or URL to file in Partner Center),,,,,,,,,
+XboxScreenshot28,327,Relative path (or URL to file in Partner Center),,,,,,,,,
+XboxScreenshot29,328,Relative path (or URL to file in Partner Center),,,,,,,,,
+XboxScreenshot30,329,Relative path (or URL to file in Partner Center),,,,,,,,,
+XboxScreenshotCaption1,350,Text,,,,,,,,,
+XboxScreenshotCaption2,351,Text,,,,,,,,,
+XboxScreenshotCaption3,352,Text,,,,,,,,,
+XboxScreenshotCaption4,353,Text,,,,,,,,,
+XboxScreenshotCaption5,354,Text,,,,,,,,,
+XboxScreenshotCaption6,355,Text,,,,,,,,,
+XboxScreenshotCaption7,356,Text,,,,,,,,,
+XboxScreenshotCaption8,357,Text,,,,,,,,,
+XboxScreenshotCaption9,358,Text,,,,,,,,,
+XboxScreenshotCaption10,359,Text,,,,,,,,,
+XboxScreenshotCaption11,360,Text,,,,,,,,,
+XboxScreenshotCaption12,361,Text,,,,,,,,,
+XboxScreenshotCaption13,362,Text,,,,,,,,,
+XboxScreenshotCaption14,363,Text,,,,,,,,,
+XboxScreenshotCaption15,364,Text,,,,,,,,,
+XboxScreenshotCaption16,365,Text,,,,,,,,,
+XboxScreenshotCaption17,366,Text,,,,,,,,,
+XboxScreenshotCaption18,367,Text,,,,,,,,,
+XboxScreenshotCaption19,368,Text,,,,,,,,,
+XboxScreenshotCaption20,369,Text,,,,,,,,,
+XboxScreenshotCaption21,370,Text,,,,,,,,,
+XboxScreenshotCaption22,371,Text,,,,,,,,,
+XboxScreenshotCaption23,372,Text,,,,,,,,,
+XboxScreenshotCaption24,373,Text,,,,,,,,,
+XboxScreenshotCaption25,374,Text,,,,,,,,,
+XboxScreenshotCaption26,375,Text,,,,,,,,,
+XboxScreenshotCaption27,376,Text,,,,,,,,,
+XboxScreenshotCaption28,377,Text,,,,,,,,,
+XboxScreenshotCaption29,378,Text,,,,,,,,,
+XboxScreenshotCaption30,379,Text,,,,,,,,,
+HolographicScreenshot1,400,Relative path (or URL to file in Partner Center),,,,,,,,,
+HolographicScreenshot2,401,Relative path (or URL to file in Partner Center),,,,,,,,,
+HolographicScreenshot3,402,Relative path (or URL to file in Partner Center),,,,,,,,,
+HolographicScreenshot4,403,Relative path (or URL to file in Partner Center),,,,,,,,,
+HolographicScreenshot5,404,Relative path (or URL to file in Partner Center),,,,,,,,,
+HolographicScreenshot6,405,Relative path (or URL to file in Partner Center),,,,,,,,,
+HolographicScreenshot7,406,Relative path (or URL to file in Partner Center),,,,,,,,,
+HolographicScreenshot8,407,Relative path (or URL to file in Partner Center),,,,,,,,,
+HolographicScreenshot9,408,Relative path (or URL to file in Partner Center),,,,,,,,,
+HolographicScreenshot10,409,Relative path (or URL to file in Partner Center),,,,,,,,,
+HolographicScreenshot11,410,Relative path (or URL to file in Partner Center),,,,,,,,,
+HolographicScreenshot12,411,Relative path (or URL to file in Partner Center),,,,,,,,,
+HolographicScreenshot13,412,Relative path (or URL to file in Partner Center),,,,,,,,,
+HolographicScreenshot14,413,Relative path (or URL to file in Partner Center),,,,,,,,,
+HolographicScreenshot15,414,Relative path (or URL to file in Partner Center),,,,,,,,,
+HolographicScreenshot16,415,Relative path (or URL to file in Partner Center),,,,,,,,,
+HolographicScreenshot17,416,Relative path (or URL to file in Partner Center),,,,,,,,,
+HolographicScreenshot18,417,Relative path (or URL to file in Partner Center),,,,,,,,,
+HolographicScreenshot19,418,Relative path (or URL to file in Partner Center),,,,,,,,,
+HolographicScreenshot20,419,Relative path (or URL to file in Partner Center),,,,,,,,,
+HolographicScreenshot21,420,Relative path (or URL to file in Partner Center),,,,,,,,,
+HolographicScreenshot22,421,Relative path (or URL to file in Partner Center),,,,,,,,,
+HolographicScreenshot23,422,Relative path (or URL to file in Partner Center),,,,,,,,,
+HolographicScreenshot24,423,Relative path (or URL to file in Partner Center),,,,,,,,,
+HolographicScreenshot25,424,Relative path (or URL to file in Partner Center),,,,,,,,,
+HolographicScreenshot26,425,Relative path (or URL to file in Partner Center),,,,,,,,,
+HolographicScreenshot27,426,Relative path (or URL to file in Partner Center),,,,,,,,,
+HolographicScreenshot28,427,Relative path (or URL to file in Partner Center),,,,,,,,,
+HolographicScreenshot29,428,Relative path (or URL to file in Partner Center),,,,,,,,,
+HolographicScreenshot30,429,Relative path (or URL to file in Partner Center),,,,,,,,,
+HolographicScreenshotCaption1,450,Text,,,,,,,,,
+HolographicScreenshotCaption2,451,Text,,,,,,,,,
+HolographicScreenshotCaption3,452,Text,,,,,,,,,
+HolographicScreenshotCaption4,453,Text,,,,,,,,,
+HolographicScreenshotCaption5,454,Text,,,,,,,,,
+HolographicScreenshotCaption6,455,Text,,,,,,,,,
+HolographicScreenshotCaption7,456,Text,,,,,,,,,
+HolographicScreenshotCaption8,457,Text,,,,,,,,,
+HolographicScreenshotCaption9,458,Text,,,,,,,,,
+HolographicScreenshotCaption10,459,Text,,,,,,,,,
+HolographicScreenshotCaption11,460,Text,,,,,,,,,
+HolographicScreenshotCaption12,461,Text,,,,,,,,,
+HolographicScreenshotCaption13,462,Text,,,,,,,,,
+HolographicScreenshotCaption14,463,Text,,,,,,,,,
+HolographicScreenshotCaption15,464,Text,,,,,,,,,
+HolographicScreenshotCaption16,465,Text,,,,,,,,,
+HolographicScreenshotCaption17,466,Text,,,,,,,,,
+HolographicScreenshotCaption18,467,Text,,,,,,,,,
+HolographicScreenshotCaption19,468,Text,,,,,,,,,
+HolographicScreenshotCaption20,469,Text,,,,,,,,,
+HolographicScreenshotCaption21,470,Text,,,,,,,,,
+HolographicScreenshotCaption22,471,Text,,,,,,,,,
+HolographicScreenshotCaption23,472,Text,,,,,,,,,
+HolographicScreenshotCaption24,473,Text,,,,,,,,,
+HolographicScreenshotCaption25,474,Text,,,,,,,,,
+HolographicScreenshotCaption26,475,Text,,,,,,,,,
+HolographicScreenshotCaption27,476,Text,,,,,,,,,
+HolographicScreenshotCaption28,477,Text,,,,,,,,,
+HolographicScreenshotCaption29,478,Text,,,,,,,,,
+HolographicScreenshotCaption30,479,Text,,,,,,,,,
+SurfaceHubScreenshot11,510,Relative path (or URL to file in Partner Center),,,,,,,,,
+SurfaceHubScreenshot12,511,Relative path (or URL to file in Partner Center),,,,,,,,,
+SurfaceHubScreenshot13,512,Relative path (or URL to file in Partner Center),,,,,,,,,
+SurfaceHubScreenshot14,513,Relative path (or URL to file in Partner Center),,,,,,,,,
+SurfaceHubScreenshot15,514,Relative path (or URL to file in Partner Center),,,,,,,,,
+SurfaceHubScreenshot16,515,Relative path (or URL to file in Partner Center),,,,,,,,,
+SurfaceHubScreenshot17,516,Relative path (or URL to file in Partner Center),,,,,,,,,
+SurfaceHubScreenshot18,517,Relative path (or URL to file in Partner Center),,,,,,,,,
+SurfaceHubScreenshot19,518,Relative path (or URL to file in Partner Center),,,,,,,,,
+SurfaceHubScreenshot20,519,Relative path (or URL to file in Partner Center),,,,,,,,,
+SurfaceHubScreenshot21,520,Relative path (or URL to file in Partner Center),,,,,,,,,
+SurfaceHubScreenshot22,521,Relative path (or URL to file in Partner Center),,,,,,,,,
+SurfaceHubScreenshot23,522,Relative path (or URL to file in Partner Center),,,,,,,,,
+SurfaceHubScreenshot24,523,Relative path (or URL to file in Partner Center),,,,,,,,,
+SurfaceHubScreenshot25,524,Relative path (or URL to file in Partner Center),,,,,,,,,
+SurfaceHubScreenshot26,525,Relative path (or URL to file in Partner Center),,,,,,,,,
+SurfaceHubScreenshot27,526,Relative path (or URL to file in Partner Center),,,,,,,,,
+SurfaceHubScreenshot28,527,Relative path (or URL to file in Partner Center),,,,,,,,,
+SurfaceHubScreenshot29,528,Relative path (or URL to file in Partner Center),,,,,,,,,
+SurfaceHubScreenshot30,529,Relative path (or URL to file in Partner Center),,,,,,,,,
+SurfaceHubScreenshotCaption11,560,Text,,,,,,,,,
+SurfaceHubScreenshotCaption12,561,Text,,,,,,,,,
+SurfaceHubScreenshotCaption13,562,Text,,,,,,,,,
+SurfaceHubScreenshotCaption14,563,Text,,,,,,,,,
+SurfaceHubScreenshotCaption15,564,Text,,,,,,,,,
+SurfaceHubScreenshotCaption16,565,Text,,,,,,,,,
+SurfaceHubScreenshotCaption17,566,Text,,,,,,,,,
+SurfaceHubScreenshotCaption18,567,Text,,,,,,,,,
+SurfaceHubScreenshotCaption19,568,Text,,,,,,,,,
+SurfaceHubScreenshotCaption20,569,Text,,,,,,,,,
+SurfaceHubScreenshotCaption21,570,Text,,,,,,,,,
+SurfaceHubScreenshotCaption22,571,Text,,,,,,,,,
+SurfaceHubScreenshotCaption23,572,Text,,,,,,,,,
+SurfaceHubScreenshotCaption24,573,Text,,,,,,,,,
+SurfaceHubScreenshotCaption25,574,Text,,,,,,,,,
+SurfaceHubScreenshotCaption26,575,Text,,,,,,,,,
+SurfaceHubScreenshotCaption27,576,Text,,,,,,,,,
+SurfaceHubScreenshotCaption28,577,Text,,,,,,,,,
+SurfaceHubScreenshotCaption29,578,Text,,,,,,,,,
+SurfaceHubScreenshotCaption30,579,Text,,,,,,,,,
+StoreLogo720x1080,600,Relative path (or URL to file in Partner Center),,,,,,,,,
+StoreLogo1080x1080,601,Relative path (or URL to file in Partner Center),,,,,,,,,
+StoreLogo300x300,602,Relative path (or URL to file in Partner Center),,,,,,,,,
+OverrideLogosForWin10,603,True/False,,False,False,False,False,False,False,False,False
+StoreLogoOverride150x150,604,Relative path (or URL to file in Partner Center),,,,,,,,,
+StoreLogoOverride71x71,605,Relative path (or URL to file in Partner Center),,,,,,,,,
+PromoImage1920x1080,606,Relative path (or URL to file in Partner Center),,,,,,,,,
+PromoImage2400x1200,607,Relative path (or URL to file in Partner Center),,,,,,,,,
+XboxBrandedKeyArt584x800,608,Relative path (or URL to file in Partner Center),,,,,,,,,
+XboxTitledHero1920x1080,609,Relative path (or URL to file in Partner Center),,,,,,,,,
+XboxFeaturedPromo1080x1080,610,Relative path (or URL to file in Partner Center),,,,,,,,,
+OptionalPromo358x358,611,Relative path (or URL to file in Partner Center),,,,,,,,,
+OptionalPromo1000x800,612,Relative path (or URL to file in Partner Center),,,,,,,,,
+OptionalPromo414x180,613,Relative path (or URL to file in Partner Center),,,,,,,,,
+Feature1,700,Text,,"Stays on top of the game, shown and hidden with a keyboard shortcut (Win+F10 by default)","Resta sopra il gioco, si mostra e si nasconde con una scorciatoia da tastiera (Win+F10 di default)","Bleibt über dem Spiel, ein- und ausgeblendet mit einer Tastenkombination (standardmäßig Win+F10)","Se queda encima del juego, se muestra y se oculta con un atajo de teclado (Win+F10 por defecto)","Reste au-dessus du jeu, affiché et masqué avec un raccourci clavier (Win+F10 par défaut)","Fica por cima do jogo, mostrado e ocultado com um atalho de teclado (Win+F10 por padrão)","Остаётся поверх игры, показывается и скрывается сочетанием клавиш (по умолчанию Win+F10)",始终显示在游戏上方，可通过快捷键显示和隐藏（默认 Win+F10）
+Feature2,701,Text,,"One list of bookmarks per game, chosen automatically from the game you show it over","Una lista di segnalibri per ogni gioco, scelta automaticamente in base al gioco sopra cui lo mostri","Eine Lesezeichenliste pro Spiel, automatisch nach dem Spiel gewählt, über dem du ihn anzeigst","Una lista de marcadores para cada juego, elegida automáticamente según el juego sobre el que lo muestras","Une liste de marque-pages par jeu, choisie automatiquement selon le jeu au-dessus duquel vous l'affichez","Uma lista de favoritos para cada jogo, escolhida automaticamente pelo jogo sobre o qual você o mostra","Свой список закладок для каждой игры, выбирается автоматически по игре, поверх которой вы его показали",每款游戏一个书签列表，根据你将其显示在其上方的游戏自动选择
+Feature3,702,Text,,Tabs keep their page and position when you switch tab or hide Overlay Browser,Le schede conservano pagina e posizione quando cambi scheda o nascondi Overlay Browser,"Tabs behalten Seite und Position, wenn du den Tab wechselst oder Overlay Browser ausblendest",Las pestañas conservan su página y posición al cambiar de pestaña u ocultar Overlay Browser,Les onglets conservent leur page et leur position quand vous changez d'onglet ou masquez Overlay Browser,As abas mantêm a página e a posição quando você troca de aba ou oculta o Overlay Browser,"Вкладки сохраняют страницу и позицию, когда вы переключаете вкладку или скрываете Overlay Browser",切换标签页或隐藏 Overlay Browser 时，标签页会保留其页面和位置
+Feature4,703,Text,,Adjustable window opacity to see the game behind the window,Opacità della finestra regolabile per vedere il gioco dietro la finestra,"Einstellbare Deckkraft, um das Spiel hinter dem Fenster zu sehen",Opacidad de la ventana ajustable para ver el juego detrás de la ventana,Opacité de la fenêtre réglable pour voir le jeu derrière la fenêtre,Opacidade da janela ajustável para ver o jogo atrás da janela,"Настраиваемая прозрачность окна, чтобы видеть игру за окном",可调节窗口不透明度，以便看到窗口后面的游戏
+Feature5,704,Text,,"Saved window positions and sizes, back with a click, on any screen","Posizioni e dimensioni della finestra salvate, da ritrovare con un clic, su qualsiasi schermo","Gespeicherte Fensterpositionen und -größen, mit einem Klick wiederhergestellt, auf jedem Bildschirm","Posiciones y tamaños de la ventana guardados, recuperados con un clic, en cualquier pantalla","Positions et tailles de la fenêtre enregistrées, retrouvées d'un clic, sur n'importe quel écran","Posições e tamanhos da janela salvos, recuperados com um clique, em qualquer tela","Сохранённые положения и размеры окна, к которым можно вернуться одним щелчком, на любом экране",保存窗口的位置和大小，单击即可恢复，适用于任意屏幕
+Feature6,705,Text,,Browse tab to open any address or search with your favorite search engine,Scheda Naviga per aprire qualsiasi indirizzo o cercare con il tuo motore di ricerca preferito,"Tab „Surfen“, um jede Adresse zu öffnen oder mit deiner Lieblingssuchmaschine zu suchen",Pestaña Navegar para abrir cualquier dirección o buscar con tu buscador favorito,Onglet Naviguer pour ouvrir n'importe quelle adresse ou rechercher avec votre moteur préféré,Aba Navegar para abrir qualquer endereço ou pesquisar com seu buscador favorito,"Вкладка «Обзор», чтобы открыть любой адрес или искать в любимой поисковой системе",“浏览”标签页，可打开任意地址或用你喜欢的搜索引擎搜索
+Feature7,706,Text,,Address suggestions from your bookmarks and history as you type,Suggerimenti dai segnalibri e dalla cronologia mentre scrivi un indirizzo,Vorschläge aus deinen Lesezeichen und deinem Verlauf beim Tippen einer Adresse,Sugerencias de tus marcadores y tu historial mientras escribes una dirección,Suggestions de vos marque-pages et de votre historique pendant la saisie d'une adresse,Sugestões dos seus favoritos e do seu histórico enquanto você digita um endereço,Подсказки из закладок и истории при вводе адреса,输入地址时推荐书签和历史记录中的页面
+Feature8,707,Text,,"History tab with the pages you visited, grouped by site","Scheda Cronologia con le pagine visitate, raggruppate per sito","Tab „Verlauf“ mit den besuchten Seiten, nach Website gruppiert","Pestaña Historial con las páginas visitadas, agrupadas por sitio","Onglet Historique avec les pages visitées, regroupées par site","Aba Histórico com as páginas visitadas, agrupadas por site","Вкладка «История» с посещёнными страницами, сгруппированными по сайтам",“历史记录”标签页，按网站分组显示访问过的页面
+Feature9,708,Text,,"Downloads without leaving the game, with their progress and a download history","Download senza uscire dal gioco, con il loro avanzamento e la cronologia dei download","Downloads, ohne das Spiel zu verlassen, mit ihrem Fortschritt und einem Download-Verlauf","Descargas sin salir del juego, con su progreso y un historial de descargas","Téléchargements sans quitter le jeu, avec leur progression et un historique des téléchargements","Downloads sem sair do jogo, com o progresso e um histórico de downloads","Загрузки без выхода из игры, с ходом загрузки и историей загрузок",下载无需离开游戏，可查看下载进度和下载历史记录
+Feature10,709,Text,,"Add any page to the bookmarks of the game's list, or a bookmark to another list","Aggiungi qualsiasi pagina ai segnalibri della lista del gioco, o un segnalibro a un'altra lista","Jede Seite als Lesezeichen der Liste des Spiels hinzufügen, oder ein Lesezeichen zu einer anderen Liste","Añade cualquier página a los marcadores de la lista del juego, o un marcador a otra lista","Ajoutez n'importe quelle page aux marque-pages de la liste du jeu, ou un marque-page à une autre liste","Adicione qualquer página aos favoritos da lista do jogo, ou um favorito a outra lista",Добавьте любую страницу в закладки списка игры или закладку в другой список,将任意页面添加到游戏列表的书签中，或将书签添加到其他列表
+Feature11,710,Text,,Open a tab or a link in your default browser,Apri una scheda o un link nel browser predefinito,Einen Tab oder einen Link im Standardbrowser öffnen,Abre una pestaña o un enlace en el navegador predeterminado,Ouvrez un onglet ou un lien dans le navigateur par défaut,Abra uma aba ou um link no navegador padrão,Откройте вкладку или ссылку в браузере по умолчанию,在默认浏览器中打开标签页或链接
+Feature12,711,Text,,Import bookmarks from your browsers or a bookmark file; export lists as bookmarks,Importa i segnalibri dei browser o da un file di segnalibri; esporta le liste come segnalibri,Lesezeichen aus den Browsern oder aus einer Lesezeichendatei importieren; Listen als Lesezeichen exportieren,Importa marcadores de los navegadores o de un archivo; exporta las listas como marcadores,Importez les marque-pages des navigateurs ou d'un fichier de marque-pages ; exportez les listes en marque-pages,Importe os favoritos dos navegadores ou de um arquivo de favoritos; exporte as listas como favoritos,Импорт закладок из браузеров или из файла закладок; экспорт списков в закладки,从浏览器或书签文件导入书签；将列表导出为书签
+Feature13,712,Text,,"The memory of unused pages is freed after a while, and they reload where you left them","La memoria delle pagine non usate viene liberata dopo un po', e si ricaricano dove le avevi lasciate","Der Speicher unbenutzter Seiten wird nach einer Weile freigegeben, und sie laden dort neu, wo du sie verlassen hast","La memoria de las páginas sin usar se libera al cabo de un tiempo, y se vuelven a cargar donde las dejaste","La mémoire des pages inutilisées est libérée au bout d'un moment, et elles se rechargent là où vous les avez laissées","A memória das páginas sem uso é liberada depois de um tempo, e elas recarregam onde você as deixou","Память неиспользуемых страниц через некоторое время освобождается, и они загружаются снова там, где вы их оставили",未使用页面的内存会在一段时间后释放，并在你离开的位置重新加载
+Feature14,713,Text,,"Can start when you sign in to Windows, hidden until you show it","Può avviarsi quando accedi a Windows, nascosto finché non lo mostri","Kann sich bei der Anmeldung an Windows starten, ausgeblendet, bis du ihn anzeigst","Puede iniciarse al iniciar sesión en Windows, oculto hasta que lo muestres","Peut se lancer à l'ouverture de session Windows, masqué jusqu'à ce que vous l'affichiez","Pode iniciar quando você entra no Windows, oculto até você mostrá-lo","Может запускаться при входе в Windows и оставаться скрытым, пока вы его не покажете",可在登录 Windows 时启动，在你显示它之前一直隐藏
+Feature15,714,Text,,"Sign-in windows such as ""Sign in with Google"" work","Le finestre di accesso come ""Accedi con Google"" funzionano",Anmeldefenster wie „Mit Google anmelden“ funktionieren,"Las ventanas de inicio de sesión como ""Iniciar sesión con Google"" funcionan",Les fenêtres de connexion comme « Se connecter avec Google » fonctionnent,"Janelas de login como ""Fazer login com o Google"" funcionam","Окна входа, например «Войти через Google», работают",“使用 Google 账号登录”等登录窗口可正常工作
+Feature16,715,Text,,Accent color and compact tabs,Colore di evidenziazione e schede compatte,Akzentfarbe und kompakte Tabs,Color de acento y pestañas compactas,Couleur d'accentuation et onglets compacts,Cor de destaque e abas compactas,Цвет акцента и компактные вкладки,强调色和紧凑标签页
+Feature17,716,Text,,Available in 8 languages,Disponibile in 8 lingue,In 8 Sprachen verfügbar,Disponible en 8 idiomas,Disponible en 8 langues,Disponível em 8 idiomas,Доступен на 8 языках,提供 8 种语言
+Feature18,717,Text,,"No account, no ads, no tracking; free and open source","Nessun account, nessuna pubblicità, nessun tracciamento; gratuito e open source","Kein Konto, keine Werbung, kein Tracking; kostenlos und Open Source","Sin cuenta, sin anuncios, sin seguimiento; gratuito y de código abierto","Pas de compte, pas de publicité, pas de pistage ; gratuit et open source","Sem conta, sem anúncios, sem rastreamento; gratuito e de código aberto","Без аккаунта, без рекламы, без отслеживания; бесплатно и с открытым исходным кодом",无需账号，无广告，无跟踪；免费且开源
+Feature19,718,Text,,,,,,,,,
+Feature20,719,Text,,,,,,,,,
+MinimumHardwareReq1,800,Text,,,,,,,,,
+MinimumHardwareReq2,801,Text,,,,,,,,,
+MinimumHardwareReq3,802,Text,,,,,,,,,
+MinimumHardwareReq4,803,Text,,,,,,,,,
+MinimumHardwareReq5,804,Text,,,,,,,,,
+MinimumHardwareReq6,805,Text,,,,,,,,,
+MinimumHardwareReq7,806,Text,,,,,,,,,
+MinimumHardwareReq8,807,Text,,,,,,,,,
+MinimumHardwareReq9,808,Text,,,,,,,,,
+MinimumHardwareReq10,809,Text,,,,,,,,,
+MinimumHardwareReq11,810,Text,,,,,,,,,
+RecommendedHardwareReq1,850,Text,,,,,,,,,
+RecommendedHardwareReq2,851,Text,,,,,,,,,
+RecommendedHardwareReq3,852,Text,,,,,,,,,
+RecommendedHardwareReq4,853,Text,,,,,,,,,
+RecommendedHardwareReq5,854,Text,,,,,,,,,
+RecommendedHardwareReq6,855,Text,,,,,,,,,
+RecommendedHardwareReq7,856,Text,,,,,,,,,
+RecommendedHardwareReq8,857,Text,,,,,,,,,
+RecommendedHardwareReq9,858,Text,,,,,,,,,
+RecommendedHardwareReq10,859,Text,,,,,,,,,
+RecommendedHardwareReq11,860,Text,,,,,,,,,
+SearchTerm1,900,Text,,game overlay,overlay gioco,Spiel Overlay,overlay juegos,overlay jeu,overlay jogos,оверлей для игр,游戏浮窗
+SearchTerm2,901,Text,,overlay browser,overlay browser,Overlay Browser,overlay browser,overlay browser,overlay browser,overlay browser,悬浮浏览器
+SearchTerm3,902,Text,,gaming browser,browser per giocare,Gaming Browser,navegador para jugar,navigateur gaming,navegador para jogos,браузер для игр,游戏浏览器
+SearchTerm4,903,Text,,game wiki,wiki gioco,Spiel Wiki,wiki juego,wiki jeu,wiki jogo,вики игры,游戏 wiki
+SearchTerm5,904,Text,,always on top,sempre in primo piano,immer im Vordergrund,siempre visible,toujours au premier plan,sempre visível,поверх всех окон,始终置顶
+SearchTerm6,905,Text,,in-game browser,browser in gioco,Browser im Spiel,navegador en juego,navigateur en jeu,navegador no jogo,браузер в игре,游戏内浏览器
+SearchTerm7,906,Text,,second screen,secondo schermo,zweiter Bildschirm,segunda pantalla,second écran,segunda tela,второй экран,第二屏幕
+TrailerToPlayAtTopOfListing,999,Relative path (or URL to file in Partner Center),,,,,,,,,
+Trailer1,1000,Relative path (or URL to file in Partner Center),,,,,,,,,
+Trailer2,1001,Relative path (or URL to file in Partner Center),,,,,,,,,
+Trailer3,1002,Relative path (or URL to file in Partner Center),,,,,,,,,
+Trailer4,1003,Relative path (or URL to file in Partner Center),,,,,,,,,
+Trailer5,1004,Relative path (or URL to file in Partner Center),,,,,,,,,
+Trailer6,1005,Relative path (or URL to file in Partner Center),,,,,,,,,
+Trailer7,1006,Relative path (or URL to file in Partner Center),,,,,,,,,
+Trailer8,1007,Relative path (or URL to file in Partner Center),,,,,,,,,
+Trailer9,1008,Relative path (or URL to file in Partner Center),,,,,,,,,
+Trailer10,1009,Relative path (or URL to file in Partner Center),,,,,,,,,
+Trailer11,1010,Relative path (or URL to file in Partner Center),,,,,,,,,
+Trailer12,1011,Relative path (or URL to file in Partner Center),,,,,,,,,
+Trailer13,1012,Relative path (or URL to file in Partner Center),,,,,,,,,
+Trailer14,1013,Relative path (or URL to file in Partner Center),,,,,,,,,
+Trailer15,1014,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerTitle1,1020,Text,,,,,,,,,
+TrailerTitle2,1021,Text,,,,,,,,,
+TrailerTitle3,1022,Text,,,,,,,,,
+TrailerTitle4,1023,Text,,,,,,,,,
+TrailerTitle5,1024,Text,,,,,,,,,
+TrailerTitle6,1025,Text,,,,,,,,,
+TrailerTitle7,1026,Text,,,,,,,,,
+TrailerTitle8,1027,Text,,,,,,,,,
+TrailerTitle9,1028,Text,,,,,,,,,
+TrailerTitle10,1029,Text,,,,,,,,,
+TrailerTitle11,1030,Text,,,,,,,,,
+TrailerTitle12,1031,Text,,,,,,,,,
+TrailerTitle13,1032,Text,,,,,,,,,
+TrailerTitle14,1033,Text,,,,,,,,,
+TrailerTitle15,1034,Text,,,,,,,,,
+TrailerThumbnail1,1040,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerThumbnail2,1041,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerThumbnail3,1042,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerThumbnail4,1043,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerThumbnail5,1044,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerThumbnail6,1045,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerThumbnail7,1046,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerThumbnail8,1047,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerThumbnail9,1048,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerThumbnail10,1049,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerThumbnail11,1050,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerThumbnail12,1051,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerThumbnail13,1052,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerThumbnail14,1053,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerThumbnail15,1054,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerClosedCaption1,1055,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerClosedCaption2,1056,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerClosedCaption3,1057,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerClosedCaption4,1058,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerClosedCaption5,1059,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerClosedCaption6,1060,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerClosedCaption7,1061,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerClosedCaption8,1062,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerClosedCaption9,1063,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerClosedCaption10,1064,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerClosedCaption11,1065,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerClosedCaption12,1066,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerClosedCaption13,1067,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerClosedCaption14,1068,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerClosedCaption15,1069,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerAudioDescription1,1070,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerAudioDescription2,1071,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerAudioDescription3,1072,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerAudioDescription4,1073,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerAudioDescription5,1074,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerAudioDescription6,1075,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerAudioDescription7,1076,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerAudioDescription8,1077,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerAudioDescription9,1078,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerAudioDescription10,1079,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerAudioDescription11,1080,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerAudioDescription12,1081,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerAudioDescription13,1082,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerAudioDescription14,1083,Relative path (or URL to file in Partner Center),,,,,,,,,
+TrailerAudioDescription15,1084,Relative path (or URL to file in Partner Center),,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,

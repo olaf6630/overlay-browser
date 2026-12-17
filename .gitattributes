@@ -1,0 +1,3 @@
+# The Store listings CSV is imported into Partner Center as it is: records end
+# with CRLF and line breaks inside a cell are LF, as in Partner Center's export.
+store/listings.csv -text

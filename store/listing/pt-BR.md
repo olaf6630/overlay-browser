@@ -16,18 +16,23 @@ O Overlay Browser reconhece o jogo sobre o qual você o mostra e mostra os favor
 FEITO PARA NÃO ATRAPALHAR
 - Sempre por cima do jogo, mostrado e ocultado com o atalho de teclado que você escolher.
 - Opacidade da janela ajustável, para ver o jogo atrás da janela.
-- Nenhum botão na barra de tarefas: o Overlay Browser espera na área de notificação.
-- A memória das páginas que você não está olhando é liberada depois de um tempo, e elas recarregam onde você as deixou.
+- Salve posições e tamanhos da janela e recupere-os com um clique, até em outra tela.
+- Nenhum botão na barra de tarefas: o Overlay Browser espera na área de notificação, e pode iniciar sozinho quando você entra no Windows.
+- Os arquivos são baixados sem sair do jogo: o botão Downloads mostra o progresso e os abre.
+- A memória das páginas que você não está olhando é liberada depois de um tempo, e elas recarregam onde você as deixou; ou mantenha todas na memória, se preferir.
 
 UM NAVEGADOR DE VERDADE
 - Abas que mantêm a página, o histórico e o seu login.
 - Uma aba Navegar para abrir qualquer endereço ou pesquisar com o buscador que você preferir.
-- Adicione qualquer página aos favoritos da lista do jogo, na sua própria aba.
+- A barra de endereço sugere seus favoritos e as páginas visitadas enquanto você digita.
+- Uma aba Histórico com as páginas visitadas, por site, guardadas no seu computador pelos dias que você escolher.
+- Adicione qualquer página aos favoritos da lista do jogo, na sua própria aba, e adicione também um favorito a outra lista.
+- Abra uma aba ou um link no navegador padrão, ou arraste um link dele para o Overlay Browser.
 - Janelas de login como "Fazer login com o Google" funcionam.
 - Importe os favoritos do Chrome, Edge, Firefox, Brave, Opera, Vivaldi e outros navegadores, ou de um arquivo de favoritos; exporte suas listas como arquivo de favoritos.
 
 PRIVADO E GRATUITO
-Sem conta, sem anúncios, sem rastreamento: suas listas e configurações ficam no seu computador. O Overlay Browser é gratuito e de código aberto (Apache License 2.0).
+Sem conta, sem anúncios, sem rastreamento: suas listas, seu histórico e suas configurações ficam no seu computador. O Overlay Browser é gratuito e de código aberto (Apache License 2.0).
 
 Disponível em português, inglês, espanhol, francês, alemão, italiano, russo e chinês simplificado.
 
@@ -35,12 +40,16 @@ Dica: jogos em tela cheia exclusiva podem cobrir qualquer janela. Se o Overlay B
 
 ## What's new in this version
 
-A importação de favoritos encontra mais navegadores e mais favoritos.
-- Agora o Firefox instalado pela Microsoft Store também é encontrado.
-- Agora aparecem também os perfis criados com o novo gerenciador de perfis do Firefox.
-- Se você entrou no Chrome com uma conta do Google, os favoritos salvos na conta também são importados, não só os do computador.
-- Agora aparecem também o Chrome Beta, Dev e Canary, e os perfis do Chrome e de navegadores semelhantes que ficam em pastas com nomes personalizados.
-- Se ainda faltar um navegador, o log detalhado (Configurações, Diagnóstico) ajuda a descobrir o motivo. Ele nunca contém seus favoritos.
+Novidades da versão 1.1:
+- Histórico: a barra de endereço sugere as páginas visitadas enquanto você digita, e a aba Histórico as mostra por site. Elas ficam no seu computador, pelos dias que você escolher.
+- Downloads sem sair do jogo: o botão Downloads mostra o progresso, e o histórico de downloads lista todos eles.
+- Posições da janela: o botão na extremidade direita da barra de abas maximiza ou restaura a janela; mantenha-o pressionado para salvar a posição e o tamanho e recuperá-los com um clique.
+- O Overlay Browser pode iniciar sozinho quando você entra no Windows, oculto até você mostrá-lo.
+- Menu da aba (clique direito): recarregar, abrir no navegador padrão, copiar o endereço, adicionar a outra lista, liberar memória.
+- Abra um link no navegador padrão; arraste um link para a página Favoritos ou para a aba Navegar.
+- Uma opção para nunca liberar a memória das páginas não usadas.
+- Chinês simplificado, e textos e ícones mais claros.
+- Ctrl+W, Ctrl+R e teclas semelhantes não fecham nem recarregam mais o Overlay Browser por engano.
 
 ## Product features
 
@@ -48,23 +57,29 @@ A importação de favoritos encontra mais navegadores e mais favoritos.
 2. Uma lista de favoritos para cada jogo, escolhida automaticamente pelo jogo sobre o qual você o mostra
 3. As abas mantêm a página e a posição quando você troca de aba ou oculta o Overlay Browser
 4. Opacidade da janela ajustável para ver o jogo atrás da janela
-5. Aba Navegar para abrir qualquer endereço ou pesquisar com seu buscador favorito
-6. Adicione qualquer página aos favoritos da lista do jogo
-7. Importe os favoritos dos navegadores ou de um arquivo de favoritos; exporte as listas como favoritos
-8. A memória das páginas sem uso é liberada depois de um tempo, e elas recarregam onde você as deixou
-9. Janelas de login como "Fazer login com o Google" funcionam
-10. Cor de destaque e abas compactas
-11. Disponível em 8 idiomas
-12. Sem conta, sem anúncios, sem rastreamento; gratuito e de código aberto
+5. Posições e tamanhos da janela salvos, recuperados com um clique, em qualquer tela
+6. Aba Navegar para abrir qualquer endereço ou pesquisar com seu buscador favorito
+7. Sugestões dos seus favoritos e do seu histórico enquanto você digita um endereço
+8. Aba Histórico com as páginas visitadas, agrupadas por site
+9. Downloads sem sair do jogo, com o progresso e um histórico de downloads
+10. Adicione qualquer página aos favoritos da lista do jogo, ou um favorito a outra lista
+11. Abra uma aba ou um link no navegador padrão
+12. Importe os favoritos dos navegadores ou de um arquivo de favoritos; exporte as listas como favoritos
+13. A memória das páginas sem uso é liberada depois de um tempo, e elas recarregam onde você as deixou
+14. Pode iniciar quando você entra no Windows, oculto até você mostrá-lo
+15. Janelas de login como "Fazer login com o Google" funcionam
+16. Cor de destaque e abas compactas
+17. Disponível em 8 idiomas
+18. Sem conta, sem anúncios, sem rastreamento; gratuito e de código aberto
 
 ## Screenshots
 
 Legendas, na ordem dos arquivos em `screenshots/pt-BR/`:
 
-1. `1-site.png`: A wiki do jogo, a uma tecla de distância do jogo
-2. `2-map.png`: Cada jogo tem suas abas: wiki, mapa, calculadoras
-3. `3-home.png`: Uma lista de favoritos para cada jogo, escolhida automaticamente
-4. `4-settings.png`: Seu atalho de teclado, opacidade, cor de destaque e mais
+1. `1-bookmarks.png`: Uma lista de favoritos para cada jogo, escolhida automaticamente
+2. `2-browse.png`: A wiki do jogo, a uma tecla de distância do jogo
+3. `3-history.png`: O histórico por site e as posições salvas da janela
+4. `4-settings.png`: Libere a memória das páginas sem uso, ou mantenha todas carregadas
 
 ## Short description
 
