@@ -26,6 +26,25 @@ function windowsEntryMoved(launchItems, executable) {
   return !!item && item.enabled && !sameWindowsPath(item.path, executable);
 }
 
+// Microsoft Store version: the package's startup task (StartupTask of the
+// WinRT API, see platform/startup-task.js), with this TaskId in the
+// manifest (build/appx-extensions.xml).
+const STARTUP_TASK_ID = 'OverlayBrowserStartup';
+
+// Its state is a StartupTaskState. The app turns it on and off only from
+// Disabled and Enabled; turned off by the user in Windows Settings
+// (DisabledByUser), the app can no longer turn it on (only the user, there),
+// and a policy decides for both (DisabledByPolicy, EnabledByPolicy): the
+// page offers the link to Windows Settings instead of the checkbox
+// ({ manual: true }).
+const STARTUP_TASK_STATE = { disabled: 0, disabledByUser: 1, enabled: 2, disabledByPolicy: 3, enabledByPolicy: 4 };
+
+function startupTaskLoginItem(state) {
+  if (state === STARTUP_TASK_STATE.disabled) return { enabled: false };
+  if (state === STARTUP_TASK_STATE.enabled) return { enabled: true };
+  return { manual: true };
+}
+
 // Linux: the file of the XDG Autostart specification that starts the app at
 // login (in $XDG_CONFIG_HOME/autostart, ~/.config/autostart by default).
 const AUTOSTART_FILE = 'overlay-browser.desktop';
@@ -68,5 +87,6 @@ function autostartEnabled(text) {
 module.exports = {
   LOGIN_ITEM_NAME, AUTOSTART_FILE,
   windowsExecutable, sameWindowsPath, windowsEntryMoved,
+  STARTUP_TASK_ID, STARTUP_TASK_STATE, startupTaskLoginItem,
   autostartDir, autostartEntry, autostartEnabled,
 };

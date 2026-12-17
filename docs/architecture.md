@@ -147,7 +147,7 @@ Kept out of `main.js` and the overlay page so that they can be unit tested:
 - `data-dir.js`: `userDataDir` (the data folder of the packages, of the app run from the sources, of a test), `seedDevData` (the first development folder, from the packaged app's preferences).
 - `window-zoom.js`: the window's saved positions (`loadPositions`, `addPosition`, `removePosition`, `sameBounds`, `isValidBounds`), the names of the screens by where they are compared with the primary one (`screenNames`), the drawing of a position on its screen (`screenPreview`) and the content of the zoom button's menu (`zoomMenuState`).
 - `context-menu.js`: `contextMenuItems` and `tabMenuItems`, which items the context menus of the pages and of the tabs have, turned into the menus by `main.js`.
-- `platform/login-item.js`: the pure logic of start at login (see [platforms.md](platforms.md)): `windowsExecutable` (the portable file, not its extraction folder), `windowsEntryMoved`, `autostartDir`, `autostartEntry` (the XDG Autostart file) and `autostartEnabled`.
+- `platform/login-item.js`: the pure logic of start at login (see [platforms.md](platforms.md)): `windowsExecutable` (the portable file, not its extraction folder), `windowsEntryMoved`, `startupTaskLoginItem` (the state of the Microsoft Store version's startup task for the page), `autostartDir`, `autostartEntry` (the XDG Autostart file) and `autostartEnabled`.
 - `permissions.js`: `permissionDecision` (allow, deny or ask the user, for the permissions asked by the site pages), `permissionGranted` (the synchronous checks), `linkScheme` and `requestingHost` (shown in the confirmation of a link to another application).
 
 New modules must be added to `build.files` in `package.json`.

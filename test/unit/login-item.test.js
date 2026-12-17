@@ -2,6 +2,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const {
   LOGIN_ITEM_NAME, windowsExecutable, sameWindowsPath, windowsEntryMoved,
+  STARTUP_TASK_STATE, startupTaskLoginItem,
   autostartDir, autostartEntry, autostartEnabled,
 } = require('../../platform/login-item');
 
@@ -9,6 +10,16 @@ test('windowsExecutable: the portable file, not the folder it runs from', () => 
   const execPath = 'C:\\Users\\me\\AppData\\Local\\Temp\\2abc\\Overlay Browser.exe';
   assert.equal(windowsExecutable({}, execPath), execPath);
   assert.equal(windowsExecutable({ PORTABLE_EXECUTABLE_FILE: 'D:\\Tools\\Overlay Browser.exe' }, execPath), 'D:\\Tools\\Overlay Browser.exe');
+});
+
+test('startupTaskLoginItem: a checkbox only where the app can change the task', () => {
+  assert.deepEqual(startupTaskLoginItem(STARTUP_TASK_STATE.disabled), { enabled: false });
+  assert.deepEqual(startupTaskLoginItem(STARTUP_TASK_STATE.enabled), { enabled: true });
+  // Turned off by the user, or decided by a policy: Windows Settings only.
+  assert.deepEqual(startupTaskLoginItem(STARTUP_TASK_STATE.disabledByUser), { manual: true });
+  assert.deepEqual(startupTaskLoginItem(STARTUP_TASK_STATE.disabledByPolicy), { manual: true });
+  assert.deepEqual(startupTaskLoginItem(STARTUP_TASK_STATE.enabledByPolicy), { manual: true });
+  assert.deepEqual(startupTaskLoginItem(undefined), { manual: true });
 });
 
 test('sameWindowsPath: letter case does not matter', () => {

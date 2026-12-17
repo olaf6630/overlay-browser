@@ -26,8 +26,10 @@ function testPrefs({ settings, ...rest } = {}) {
 // otherwise, see WELCOME_ENABLED in main.js); `install`: no prefs.json, as
 // after an install (the language is then the system's). `loginItem`: start
 // at login as the system would offer it (see testLoginItem in main.js):
-// 'off', 'on', 'approval', 'manual', 'development' (not offered, as when run
-// from the sources: shown disabled), or '' not offered.
+// 'off', 'on', 'approval', 'manual', 'store' (the startup task of the
+// Microsoft Store version), 'unreadable' (its state cannot be read),
+// 'development' (not offered, as when run from the sources: shown
+// disabled), or '' not offered.
 async function launch({ prefs, prefsText, history, downloads, dir, foregroundApp = null, show = true, presets = false, welcome = false, install = false, loginItem = '' } = {}) {
   if (!dir) {
     dir = fs.mkdtempSync(path.join(os.tmpdir(), 'overlay-e2e-'));

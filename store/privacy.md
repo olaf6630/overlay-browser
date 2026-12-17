@@ -52,7 +52,7 @@ What it saves stays on your computer.
 - **Start at login**, only if you turn it on (when the app is first
   started, or in the settings): an entry in your system's list of the
   programs started at login (Windows: the `Run` key of your user in the
-  registry, or Windows Settings for the Microsoft Store version; macOS: the
+  registry, or the startup task of the Microsoft Store version; macOS: the
   login items; Linux: a file in `~/.config/autostart`). Turning the option
   off removes it.
 

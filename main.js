@@ -2,6 +2,7 @@ const { app, BrowserWindow, clipboard, dialog, globalShortcut, ipcMain, Menu, na
 const fs = require('fs');
 const path = require('path');
 const platform = require('./platform');
+const { STARTUP_TASK_STATE, startupTaskLoginItem } = require('./platform/login-item');
 const bookmarks = require('./bookmarks');
 const { OPACITY_RANGE, UNLOAD_RANGE, HISTORY_DAYS, isValidSetting, loadSettings } = require('./settings');
 const history = require('./history');
@@ -1572,7 +1573,7 @@ function on(channel, listener) {
 }
 
 
-handle('state:load', () => ({
+handle('state:load', async () => ({
   lists: prefs.lists,
   pinnedList: prefs.pinnedList,
   presetsApplied: prefs.presetsApplied,
@@ -1600,7 +1601,7 @@ handle('state:load', () => ({
   update: updateState(),       // newer version to tell about, or null
   welcome,                     // content of the welcome panel to show, or null
   welcomeIntro: introSteps(),  // steps of the introduction opened from About
-  loginItem: loginItemState(), // start at login, null where not offered
+  loginItem: await loginItemState(), // start at login, null where not offered
 }));
 handle('tab:menu', (_e, tab) => showTabMenu(tab));
 const validIndex = (i) => Number.isInteger(i) && i >= 0 && i < prefs.windowPositions.length;
@@ -1710,21 +1711,23 @@ function initLoginItem() {
   } catch (err) {
     logError(`login item: ERROR ${loginItemError(err)}`);
   }
-  log(`login item: ${loginItemLog(loginItemState())}`);
+  loginItemState().then((state) => log(`login item: ${loginItemLog(state)}`));
 }
 // Run from the sources (npm start) it is never offered: the Settings show
 // the option disabled, saying why (in test mode as the test asks).
 const LOGIN_ITEM_DEVELOPMENT = TEST_DIR ? process.env.OVERLAY_TEST_LOGIN_ITEM === 'development' : !app.isPackaged;
 // For the page: { enabled, approval }, { manual: true }, { development:
-// true } (run from the sources) or null (not offered).
-function loginItemState() {
+// true } (run from the sources) or null (not offered). get and set may be
+// asynchronous (Microsoft Store version). A state that cannot be read
+// leaves only the system's settings, where they can be opened.
+async function loginItemState() {
   if (!loginItem) return LOGIN_ITEM_DEVELOPMENT ? { development: true } : null;
   try {
-    const state = loginItem.get();
+    const state = await loginItem.get();
     return state.manual ? { manual: true } : { enabled: !!state.enabled, approval: !!state.approval };
   } catch (err) {
     logError(`login item: ERROR reading the state: ${loginItemError(err)}`);
-    return null;
+    return loginItem.openSettings ? { manual: true } : null;
   }
 }
 const loginItemLog = (state) => (!state ? 'unsupported' : state.development ? 'unsupported (development)' : state.manual ? 'system settings only'
@@ -1733,14 +1736,14 @@ const loginItemLog = (state) => (!state ? 'unsupported' : state.development ? 'u
 // Read again when the page shows the option: it may have changed outside.
 handle('loginItem:get', () => loginItemState());
 // Applied at once, from the panel or the Settings; returns the new state.
-handle('loginItem:set', (_e, enabled) => {
+handle('loginItem:set', async (_e, enabled) => {
   if (typeof enabled !== 'boolean' || !loginItem?.set) return loginItemState();
   try {
-    loginItem.set(enabled);
+    await loginItem.set(enabled);
   } catch (err) {
     logError(`login item: ERROR ${enabled ? 'enabling' : 'disabling'}: ${loginItemError(err)}`);
   }
-  const state = loginItemState();
+  const state = await loginItemState();
   log(`login item: ${loginItemLog(state)}`);
   return state;
 });
@@ -1758,10 +1761,30 @@ handle('loginItem:openSettings', () => {
 // (see test/e2e/helpers.js): '' not offered; 'development' not offered,
 // as when run from the sources; 'off' or 'on' its state;
 // 'approval' turned on only after the user allows it (macOS); 'manual'
-// only the system's settings (Microsoft Store version).
+// only the system's settings (Microsoft Store version without the WinRT
+// API); 'store' the startup task of the Microsoft Store version,
+// asynchronous, off (turned off in the system's settings it is
+// DisabledByUser); 'unreadable' a state that cannot be read.
 function testLoginItem(mode) {
   if (!mode || mode === 'development') return null;
   if (mode === 'manual') return { get: () => ({ manual: true }), update() {}, openSettings() {} };
+  if (mode === 'unreadable') {
+    return { get: async () => { throw Object.assign(new Error('test'), { code: 'HRESULT 0x80070490' }); }, update() {}, openSettings() {} };
+  }
+  if (mode === 'store') {
+    const item = {
+      enabled: false,
+      byUser: false,
+      state: () => (item.enabled ? STARTUP_TASK_STATE.enabled : item.byUser ? STARTUP_TASK_STATE.disabledByUser : STARTUP_TASK_STATE.disabled),
+      get: async () => startupTaskLoginItem(item.state()),
+      // As RequestEnableAsync and Disable: no change once the user turned it off.
+      async set(enabled) { if (!item.byUser) item.enabled = enabled; },
+      fromSystem(enabled) { item.enabled = enabled; item.byUser = !enabled; },
+      update() {},
+      openSettings() {},
+    };
+    return item;
+  }
   const item = {
     enabled: mode === 'on',
     get: () => ({ enabled: item.enabled, approval: mode === 'approval' && item.enabled }),
@@ -2448,7 +2471,10 @@ if (TEST_DIR) {
     // system's settings were opened.
     loginItem: () => loginItem && { enabled: loginItem.enabled ?? null, settingsOpened: loginItem.settingsOpened ?? 0 },
     // Changes it as the user would from the system's settings.
-    setLoginItem: (enabled) => { loginItem.enabled = enabled; },
+    setLoginItem: (enabled) => {
+      if (loginItem.fromSystem) loginItem.fromSystem(enabled);
+      else loginItem.enabled = enabled;
+    },
     history: () => historyEntries,
     historyIcons: () => historyIcons,
     // Writes history.json now instead of after the delay.

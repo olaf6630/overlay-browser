@@ -46,4 +46,19 @@ Generated from the drawing at each size: `build/icon.ico` (Windows, 16–256 px)
 
 The Store version (`process.windowsStore`) has no update checks (the option is hidden) and its `userData` is redirected under `%LOCALAPPDATA%\Packages\…`.
 
-The package's manifest declares a startup task (`windows.startupTask`, `TaskId` `OverlayBrowserStartup`, `Enabled="false"`: the app never starts at login without the user's consent), from `build/appx-extensions.xml` (`appx.customExtensionsPath`; electron-builder's `addAutoLaunchExtension` would turn it on, with a task id of its own). The user turns it on in Windows Settings → Apps → Startup, which the app opens (see [Start at login](features.md#start-at-login)). To check on an installed package.
+The package's manifest declares a startup task (`windows.startupTask`, `TaskId` `OverlayBrowserStartup`, `Enabled="false"`: the app never starts at login without the user's consent), from `build/appx-extensions.xml` (`appx.customExtensionsPath`; electron-builder's `addAutoLaunchExtension` would turn it on, with a task id of its own). The app turns it on and off through the WinRT API (see [Start at login](features.md#start-at-login)); the user can do it in Windows Settings → Apps → Startup too.
+
+To try the Store version before submitting it, install the package signed with a test certificate whose subject is the manifest's `Publisher` (`appx.publisher`), trusted by the computer:
+
+```powershell
+# once: the certificate, trusted (TrustedPeople: as administrator)
+$cert = New-SelfSignedCertificate -Type Custom -Subject "CN=F4A96C79-99CB-40F5-86E9-BAF8F73389BF" -KeyUsage DigitalSignature -FriendlyName "Overlay Browser (test Store)" -CertStoreLocation Cert:\CurrentUser\My -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3", "2.5.29.19={text}")
+Export-Certificate -Cert $cert -FilePath overlay-test.cer
+Import-Certificate -FilePath overlay-test.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople
+# each package: a signed copy (the unsigned one goes to Partner Center)
+signtool sign /fd SHA256 /sha1 <thumbprint> "<copy>.appx"
+Add-AppxPackage "<copy>.appx"
+Get-AppxPackage FabrizioDiGiuseppe.overlaybrowser | Remove-AppxPackage
+```
+
+`signtool` is in the Windows SDK (`Windows Kits\10\bin\<version>\x64`). Registering the unpacked package in Developer Mode does not do: run from outside `WindowsApps`, Electron does not set `process.windowsStore`.

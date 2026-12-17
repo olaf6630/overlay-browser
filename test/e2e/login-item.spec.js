@@ -162,6 +162,43 @@ test('only the system settings (Microsoft Store): a text and a button instead of
   await expect(settingBox(page).locator('.login-item-open')).toBeVisible();
 });
 
+test('Microsoft Store: the startup task, a checkbox until the user turns it off in Windows Settings', async () => {
+  o = await launch({ loginItem: 'store' });
+  const { page } = o;
+  await page.locator('#settings-btn').click();
+  const box = settingBox(page);
+  const check = box.locator('.login-item-check');
+  await expect(check).not.toBeChecked();
+  await expect(box.locator('.login-item-open')).toBeHidden();
+  await check.check();
+  await expect.poll(enabled).toBe(true);
+  await expect(check).toBeChecked();
+  await check.uncheck();
+  await expect.poll(enabled).toBe(false);
+  // Turned off by the user in Windows Settings (DisabledByUser): only there
+  // can it be turned on again.
+  await o.test('setLoginItem', true);
+  await o.test('setLoginItem', false);
+  await o.hide();
+  await o.show();
+  await expect(box.locator('.login-item-switch')).toBeHidden();
+  await expect(box.locator('.login-item-open')).toBeVisible();
+  // Turned on there: the checkbox again.
+  await o.test('setLoginItem', true);
+  await o.hide();
+  await o.show();
+  await expect(check).toBeChecked();
+});
+
+test('a state that cannot be read: the link to the system settings', async () => {
+  o = await launch({ loginItem: 'unreadable' });
+  await o.page.locator('#settings-btn').click();
+  const box = settingBox(o.page);
+  await expect(box.locator('.login-item-switch')).toBeHidden();
+  await expect(box.locator('.login-item-open')).toBeVisible();
+  expect(logText()).toContain('login item: ERROR reading the state: HRESULT 0x80070490');
+});
+
 test('approval asked by the system (macOS): said below the checkbox, with a link', async () => {
   o = await launch({ loginItem: 'approval' });
   const { page } = o;
